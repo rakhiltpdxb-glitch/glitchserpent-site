@@ -1,0 +1,30 @@
+# Style: Serpent Constellation — two healthy static-site replicas, observable via K3s and Helm-installed monitoring.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glitchserpent-web
+  labels: { app: glitchserpent-web }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: glitchserpent-web } }
+  template:
+    metadata: { labels: { app: glitchserpent-web } }
+    spec:
+      containers:
+        - name: website
+          image: glitchserpent-multipage:dev
+          imagePullPolicy: Never
+          ports: [{ containerPort: 80 }]
+          readinessProbe: { httpGet: { path: /, port: 80 }, initialDelaySeconds: 3, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /, port: 80 }, initialDelaySeconds: 10, periodSeconds: 20 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: glitchserpent-web }
+spec:
+  selector: { app: glitchserpent-web }
+  ports: [{ port: 80, targetPort: 80 }]
+  type: ClusterIP

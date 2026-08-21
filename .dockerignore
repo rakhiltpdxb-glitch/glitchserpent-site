@@ -1,0 +1,10 @@
+.git
+.github
+.manus-logs
+node_modules
+dist
+infra
+k8s
+monitoring
+docs
+*.md
