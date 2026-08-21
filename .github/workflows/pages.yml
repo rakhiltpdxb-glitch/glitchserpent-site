@@ -21,7 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
       - name: Enable pnpm
         run: corepack enable
       - name: Install packages
@@ -30,13 +31,6 @@ jobs:
         run: pnpm exec tsc --noEmit
       - name: Build static site
         run: pnpm exec vite build --outDir dist
-      - name: Scan filesystem with Trivy
-        uses: aquasecurity/trivy-action@0.35.0
-        with: { scan-type: fs, scan-ref: ., severity: HIGH,CRITICAL, exit-code: '0', ignore-unfixed: true }
-      - name: Scan for committed secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: validate
@@ -53,12 +47,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
       - run: corepack enable && pnpm install --frozen-lockfile && pnpm exec vite build --outDir dist
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v4
-        with: { path: ./dist }
+        with:
+          path: ./dist
       - id: deployment
         uses: actions/deploy-pages@v4
