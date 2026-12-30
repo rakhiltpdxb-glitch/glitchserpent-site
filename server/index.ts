@@ -1,33 +1,34 @@
 import express from "express";
-import { createServer } from "http";
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
+import { createApi } from "./api";
+import { openStore } from "./store";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-async function startServer() {
-  const app = express();
-  const server = createServer(app);
-
-  // Serve static files from dist/public in production
-  const staticPath =
-    process.env.NODE_ENV === "production"
-      ? path.resolve(__dirname, "public")
-      : path.resolve(__dirname, "..", "dist", "public");
-
-  app.use(express.static(staticPath));
-
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+const app = express();
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set({
+    "Content-Security-Policy":
+      "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
   });
-
-  const port = process.env.PORT || 3000;
-
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
-  });
-}
-
-startServer().catch(console.error);
+  next();
+});
+const db = openStore();
+app.get("/api/health", (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    db.prepare("SELECT id FROM users LIMIT 1").get();
+    res.json({ service: "liftkit" });
+  } catch {
+    res.status(503).json({ error: "Storage unavailable" });
+  }
+});
+const api = createApi(db);
+if (process.env.LIFTKIT_TRUST_PROXY === "1") api.set("trust proxy", 1);
+app.use("/api", api);
+app.use(express.static(path.resolve("dist/public")));
+const port = Number(process.env.PORT || 3000);
+app.listen(port, () =>
+  console.log(`LiftKit listening on port ${port}. Use HTTPS for sessions.`)
+);

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 145" fill="none">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#83b5e0" stroke-opacity=".14"/></pattern>
+    <g id="wheel" fill="#102943" stroke="#cee6ff"><circle r="10"/><circle r="5"/><circle r="1"/></g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h460v145H0z"/>
+  <g stroke="#698bab" stroke-width=".9">
+    <path d="M21 129h418M122 15v113M320 89v40M38 123h28m320 0h36"/>
+    <path stroke-dasharray="4 4" d="M122 19H352M320 89H122M236 89A84 84 0 0 1 242 58M122 84v37"/>
+  </g>
+  <g stroke="#c2def5" stroke-width="1.35" stroke-linejoin="round">
+    <path d="M210 114v-11h9V90l13-11h22v24h113v11zM222 98h27V82h-15l-12 10zM240 82v16m18 8h96"/>
+    <path d="M259 103V90l12-14h13v14h60v13zM264 91l8-12h8v12zM289 90v13m24-12v12m14-12v12m-34-8h15m-15 4h15M210 107h12"/>
+    <path d="M268 114v13h-6m6 0h6m82-13v13h-6m6 0h6M123 23v47m6-48v48m-3-48v48"/>
+    <use href="#wheel" x="233" y="118"/><use href="#wheel" x="256" y="118"/><use href="#wheel" x="300" y="118"/><use href="#wheel" x="323" y="118"/><use href="#wheel" x="346" y="118"/>
+  </g>
+  <g stroke="#ffbf19" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M128 18l194 59-4 11L126 22zm46 14-2 7m46 6-3 9m44 4-3 10m-22-7 50 23h18"/>
+    <circle cx="126" cy="19" r="5" fill="#142b45"/>
+    <path d="M120 70h12l-4 9h-4z" fill="#ffbf19"/>
+    <path d="M126 79v4a4 4 0 1 1-4 4"/>
+  </g>
+</svg>

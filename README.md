@@ -1,3 +1,10 @@
+# LiftKit Engineering
+
+See [setup, release and owner access](LIFTKIT.md) and the [progress checklist](LIFTKIT_CHECKLIST.md).
+The private drafting workspace needs a Node server, persistent storage and HTTPS.
+The documentation below describes the previous portfolio and its labs. Its hosting
+instructions do not apply to LiftKit.
+
 # GlitchSerpent Multi-Page DevOps Portfolio
 
 This package contains the complete copy-paste multi-page website and its DevOps laboratory files.

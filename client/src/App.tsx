@@ -1,32 +1,55 @@
-/** Style: Serpent Constellation — dark multi-page portfolio routes with an explicit global shell. */
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Skills from "./pages/Skills";
-import Projects from "./pages/Projects";
-import Activities from "./pages/Activities";
-import DevOpsLab from "./pages/DevOpsLab";
-import Contact from "./pages/Contact";
-
-function Router() {
-  return <Switch>
-    <Route path="/" component={Home} />
-    <Route path="/about" component={About} />
-    <Route path="/skills" component={Skills} />
-    <Route path="/projects" component={Projects} />
-    <Route path="/activities" component={Activities} />
-    <Route path="/devops-lab" component={DevOpsLab} />
-    <Route path="/contact" component={Contact} />
-    <Route path="/404" component={NotFound} />
-    <Route component={NotFound} />
-  </Switch>;
-}
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { User } from "@shared/liftkit";
+import { Access } from "./liftkit/Access";
+import { request, message, RequestError } from "./liftkit/api";
+const Workspace = lazy(() => import("./liftkit/Workspace"));
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider defaultTheme="dark"><TooltipProvider><Toaster /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
+  const [user, setUser] = useState<User | null>();
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    function expired() {
+      setNotice("Your session ended. Please sign in again.");
+      setUser(null);
+    }
+    window.addEventListener("session-ended", expired);
+    request<User>("session")
+      .then(setUser)
+      .catch(error => {
+        if (!(error instanceof RequestError && error.status === 401))
+          setNotice(message(error));
+        setUser(null);
+      });
+    return () => window.removeEventListener("session-ended", expired);
+  }, []);
+  useEffect(() => {
+    if (!user) return;
+    const refresh = () => {
+      void request("session", undefined, user.id).catch(() => {});
+    };
+    const timer = setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [user]);
+  const loading = (
+    <div className="loading" role="status">
+      Opening LiftKit…
+    </div>
+  );
+  if (user === undefined) return loading;
+  if (!user) return <Access notice={notice} onLogin={setUser} />;
+  return (
+    <Suspense fallback={loading}>
+      <Workspace
+        user={user}
+        onLogout={() => {
+          setUser(null);
+          setNotice("");
+        }}
+      />
+    </Suspense>
+  );
 }
