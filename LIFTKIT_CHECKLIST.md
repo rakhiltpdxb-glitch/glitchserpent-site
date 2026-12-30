@@ -51,5 +51,8 @@ The owner requested replacing the live GlitchSerpent website with LiftKit and me
 - [x] Confirm GitHub main baseline 3b4918d and retest the app locally.
 - [x] Replace static runtime with a Node 24 container and add a database health endpoint.
 - [x] Verify container, TLS proxy configuration and production workflow syntax locally.
-- [ ] Merge into main and verify its remote SHA.
-- [ ] Check GitHub Actions and verify the public HTTPS homepage and API. A push alone does not establish a live release.
+- [x] Fast-forward main to 6909448 and verify the remote SHA.
+- [x] GitHub Actions [release 52745258294](https://github.com/rakhiltpdxb-glitch/glitchserpent-site/actions/runs/52745258294) passed install, type check, API tests, production build and container checks. It created the release artifact.
+- [ ] Publish the app. The deploy step stopped before SSH because the workflow did not receive one or both of ORACLE_HOST and ORACLE_SSH_KEY. No host was updated by that run.
+- [ ] Confirm the live provider. For direct Oracle hosting, check DNS and the repository's Actions secrets, then rerun the failed job. For another provider, adapt the deployment target before running it. See LIFTKIT.md.
+- [ ] Verify the public HTTPS homepage and /api/health, then provision the owner privately. No live URL has been verified.
