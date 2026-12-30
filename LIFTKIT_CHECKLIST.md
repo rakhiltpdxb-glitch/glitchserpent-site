@@ -17,7 +17,8 @@ ask for passwords or codes in chat. Keep the lifting repository disconnected.
 
 ## Live setup still to verify
 
-- [ ] Establish approved access to the Supabase and Cloudflare dashboards. The current cloud network blocked both. An access draft was saved for review.
+- [x] Verify the cloud network can reach the Supabase and Cloudflare sign-in pages.
+- [ ] Establish authenticated dashboard access. The shared browser opened Supabase sign-in. Cloudflare reported a verification error after one reload. No live project settings have been changed.
 - [ ] Run supabase/setup.sql in the dedicated project. Check email confirmation is enabled and set up mail delivery for external members.
 - [ ] Link Cloudflare Pages to this repository only. Set the two public variables in LIFTKIT.md and verify the Pages deployment.
 - [ ] Set the exact Supabase redirect URLs. Confirm the owner's email on the website and run supabase/owner.sql privately.
