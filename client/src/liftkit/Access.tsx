@@ -12,23 +12,34 @@ import {
 } from "lucide-react";
 import type { User } from "@shared/liftkit";
 import { Brand } from "./Brand";
-import { message, request } from "./api";
+import { message, register, signIn, sendReset, setPassword } from "./api";
 
-type Screen = "login" | "signup" | "pending" | "help";
+type Screen =
+  | "login"
+  | "signup"
+  | "pending"
+  | "help"
+  | "sent"
+  | "reset"
+  | "changed";
 export function Access({
   onLogin,
   notice,
+  resetLink,
 }: {
   onLogin: (user: User) => void;
   notice: string;
+  resetLink: boolean;
 }) {
-  const [screen, setScreen] = useState<Screen>("login");
+  const [screen, setScreen] = useState<Screen>(resetLink ? "reset" : "login");
   const [email, setEmail] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(notice);
   const signingUp = screen === "signup";
   const pending = screen === "pending";
+  const help = screen === "help";
+  const reset = screen === "reset";
   function go(next: Screen) {
     setShow(false);
     setScreen(next);
@@ -41,12 +52,20 @@ export function Access({
     setBusy(true);
     setError("");
     try {
-      if (signingUp) {
-        await request("signup", { ...data, name: fields.get("name") });
+      if (help) {
+        await sendReset(email);
+        go("sent");
+      } else if (reset) {
+        if (data.password !== fields.get("confirmation"))
+          throw new Error("Passwords do not match.");
+        await setPassword(String(data.password));
+        go("changed");
+      } else if (signingUp) {
+        await register({ ...data, name: fields.get("name") });
         go("pending");
       } else {
         onLogin(
-          await request<User>("login", {
+          await signIn({
             ...data,
             remember: fields.has("remember"),
           })
@@ -73,16 +92,20 @@ export function Access({
       </section>
       <section className="gate">
         <div className="auth">
-          {pending || screen === "help" ? (
+          {pending || screen === "sent" || screen === "changed" ? (
             <>
               <div className="state-icon">
                 {pending ? <Clock3 /> : <LockKeyhole />}
               </div>
-              <h2>{pending ? "Awaiting approval" : "Reset your password"}</h2>
+              <h2>
+                {screen === "changed" ? "Password updated" : "Check your email"}
+              </h2>
               <p>
                 {pending
-                  ? "New accounts stay inactive until the workspace owner approves them. If you already have an account, your existing access and password are unchanged."
-                  : "Contact your workspace owner to verify your identity and request a password reset. Never share your existing password."}
+                  ? "Confirm your email using the link in your inbox. Your workspace stays locked until the owner approves your account."
+                  : screen === "changed"
+                    ? "Sign in with your new password."
+                    : "If an account exists for that email, you’ll receive a password reset link."}
               </p>
               <button className="primary" onClick={() => go("login")}>
                 <ArrowLeft />
@@ -91,11 +114,23 @@ export function Access({
             </>
           ) : (
             <>
-              <h2>{signingUp ? "Create account" : "Welcome back"}</h2>
+              <h2>
+                {help
+                  ? "Reset your password"
+                  : reset
+                    ? "New password"
+                    : signingUp
+                      ? "Create account"
+                      : "Welcome back"}
+              </h2>
               <p>
-                {signingUp
-                  ? "Request access to the lifting plan workspace."
-                  : "Sign in to your LiftKit Engineering account."}
+                {help
+                  ? "Enter your account email to receive a reset link."
+                  : reset
+                    ? "Choose a new password for your account."
+                    : signingUp
+                      ? "Request access to the lifting plan workspace."
+                      : "Sign in to your LiftKit Engineering account."}
               </p>
               <form key={screen} onSubmit={submit}>
                 <fieldset disabled={busy}>
@@ -114,52 +149,74 @@ export function Access({
                       </span>
                     </label>
                   )}
-                  <label>
-                    Email address
-                    <span className="field">
-                      <Mail />
-                      <input
-                        type="email"
-                        autoComplete="email"
-                        required
-                        maxLength={254}
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        placeholder="you@company.com"
-                      />
-                    </span>
-                  </label>
-                  <div>
-                    <label htmlFor="password">Password</label>
-                    <span className="field">
-                      <LockKeyhole />
-                      <input
-                        id="password"
-                        name="password"
-                        autoComplete={
-                          signingUp ? "new-password" : "current-password"
-                        }
-                        type={show ? "text" : "password"}
-                        minLength={12}
-                        maxLength={128}
-                        required
-                        placeholder={
-                          signingUp
-                            ? "At least 12 characters"
-                            : "Enter your password"
-                        }
-                      />
-                      <button
-                        className="reveal"
-                        type="button"
-                        aria-label={show ? "Hide password" : "Show password"}
-                        onClick={() => setShow(!show)}
-                      >
-                        {show ? <EyeOff /> : <Eye />}
-                      </button>
-                    </span>
-                  </div>
-                  {!signingUp && (
+                  {!reset && (
+                    <label>
+                      Email address
+                      <span className="field">
+                        <Mail />
+                        <input
+                          type="email"
+                          autoComplete="email"
+                          required
+                          maxLength={254}
+                          value={email}
+                          onChange={e => setEmail(e.target.value)}
+                          placeholder="you@company.com"
+                        />
+                      </span>
+                    </label>
+                  )}
+                  {!help && (
+                    <div>
+                      <label htmlFor="password">Password</label>
+                      <span className="field">
+                        <LockKeyhole />
+                        <input
+                          id="password"
+                          name="password"
+                          autoComplete={
+                            signingUp || reset
+                              ? "new-password"
+                              : "current-password"
+                          }
+                          type={show ? "text" : "password"}
+                          minLength={12}
+                          maxLength={128}
+                          required
+                          placeholder={
+                            signingUp || reset
+                              ? "At least 12 characters"
+                              : "Enter your password"
+                          }
+                        />
+                        <button
+                          className="reveal"
+                          type="button"
+                          aria-label={show ? "Hide password" : "Show password"}
+                          onClick={() => setShow(!show)}
+                        >
+                          {show ? <EyeOff /> : <Eye />}
+                        </button>
+                      </span>
+                    </div>
+                  )}
+                  {reset && (
+                    <label>
+                      Confirm password
+                      <span className="field">
+                        <LockKeyhole />
+                        <input
+                          name="confirmation"
+                          type="password"
+                          autoComplete="new-password"
+                          required
+                          minLength={12}
+                          maxLength={128}
+                        />
+                      </span>
+                    </label>
+                  )}
+                  {screen === "login" && (
                     <div className="auth-options">
                       <label>
                         <input type="checkbox" name="remember" />
@@ -178,25 +235,41 @@ export function Access({
                   <button type="submit" className="primary">
                     {busy
                       ? "Please wait…"
-                      : signingUp
-                        ? "Request access"
-                        : "Sign in"}
+                      : help
+                        ? "Send reset link"
+                        : reset
+                          ? "Save password"
+                          : signingUp
+                            ? "Request access"
+                            : "Sign in"}
                     <ArrowRight />
                   </button>
                 </fieldset>
               </form>
-              <div className="switch">
-                {signingUp
-                  ? "Already have an account?"
-                  : "Don’t have an account?"}{" "}
-                <button
-                  className="link"
-                  disabled={busy}
-                  onClick={() => go(signingUp ? "login" : "signup")}
-                >
-                  {signingUp ? "Sign in" : "Sign up"}
-                </button>
-              </div>
+              {help || reset ? (
+                <div className="switch">
+                  <button
+                    className="link"
+                    disabled={busy}
+                    onClick={() => go("login")}
+                  >
+                    Back to sign in
+                  </button>
+                </div>
+              ) : (
+                <div className="switch">
+                  {signingUp
+                    ? "Already have an account?"
+                    : "Don’t have an account?"}{" "}
+                  <button
+                    className="link"
+                    disabled={busy}
+                    onClick={() => go(signingUp ? "login" : "signup")}
+                  >
+                    {signingUp ? "Sign in" : "Sign up"}
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>

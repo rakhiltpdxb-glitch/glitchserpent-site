@@ -8,10 +8,11 @@ export const credentials = z.strictObject({
 export const signup = credentials.extend({ name: label });
 export const login = credentials.extend({ remember: z.boolean().optional() });
 
-export type User = { id: number; email: string; name: string; owner: boolean };
+export type User = { id: string; email: string; name: string; owner: boolean };
 export const decision = z.enum(["approved", "rejected", "revoked"]);
 export type Member = Omit<User, "owner"> & {
   status: "pending" | z.infer<typeof decision>;
+  verified: boolean;
   created: number;
 };
 
@@ -29,7 +30,7 @@ export const plan = z.strictObject({
   rigging: z.string().trim().max(100),
 });
 export type Draft = z.infer<typeof plan>;
-export type SavedPlan = { id: number; draft: Draft; updated: number };
+export type SavedPlan = { id: string; draft: Draft; updated: number };
 const labels = z
   .array(label)
   .max(200)

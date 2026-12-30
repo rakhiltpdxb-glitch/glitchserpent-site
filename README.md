@@ -1,9 +1,9 @@
 # LiftKit Engineering
 
-See [setup, release and owner access](LIFTKIT.md) and the [progress checklist](LIFTKIT_CHECKLIST.md).
-The private drafting workspace needs a Node server, persistent storage and HTTPS.
-The documentation below describes the previous portfolio and its labs. Its hosting
-instructions do not apply to LiftKit.
+A private drafting workspace built with React, Cloudflare Pages and Supabase.
+See [setup and owner access](LIFTKIT.md) and the [progress checklist](LIFTKIT_CHECKLIST.md).
+Engineering calculations and exports are disabled. The old portfolio labs below
+are historical and their deployment instructions do not apply to LiftKit.
 
 # GlitchSerpent Multi-Page DevOps Portfolio
 

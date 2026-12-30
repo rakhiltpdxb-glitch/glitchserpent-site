@@ -31,7 +31,16 @@ import type {
   User,
 } from "@shared/liftkit";
 import { Brand } from "./Brand";
-import { request, message } from "./api";
+import {
+  message,
+  decide,
+  members as listMembers,
+  getEquipment,
+  importEquipment,
+  savePlan,
+  getPlans,
+  logout,
+} from "./api";
 import drawing from "./crane.svg";
 
 const blank: Draft = {
@@ -75,7 +84,7 @@ function Modal({
   );
 }
 
-function Members({ account }: { account: number }) {
+function Members() {
   const [members, setMembers] = useState<Member[]>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -85,8 +94,8 @@ function Members({ account }: { account: number }) {
     setBusy(true);
     setError("");
     try {
-      if (member) await request("members/" + member.id, { status }, account);
-      setMembers(await request<Member[]>("members", undefined, account));
+      if (member && status) await decide(member.id, status);
+      setMembers(await listMembers());
     } catch (e) {
       setError(message(e));
     } finally {
@@ -100,7 +109,7 @@ function Members({ account }: { account: number }) {
     <>
       <p>
         Confirm each person’s identity independently before granting access.
-        Email addresses are self-reported.
+        Only verified accounts can be approved.
       </p>
       <button className="secondary" onClick={() => update()} disabled={busy}>
         <RefreshCw />
@@ -112,7 +121,7 @@ function Members({ account }: { account: number }) {
         <div key={member.id} className="member">
           <div className="line">
             <strong>{member.name}</strong>
-            <small>{member.status}</small>
+            <small>{member.verified ? member.status : "Unverified"}</small>
           </div>
           <p>
             {member.email} · {new Date(member.created).toLocaleDateString()}
@@ -129,7 +138,7 @@ function Members({ account }: { account: number }) {
             ) : (
               <button
                 className="primary"
-                disabled={busy}
+                disabled={busy || !member.verified}
                 onClick={() => update(member, "approved")}
               >
                 <Check />
@@ -156,7 +165,7 @@ function ImportEquipment({
   account,
   onImport,
 }: {
-  account: number;
+  account: string;
   onImport: (value: Equipment) => void;
 }) {
   const [file, setFile] = useState<File>();
@@ -170,7 +179,7 @@ function ImportEquipment({
       const data = JSON.parse(await file.text());
       if (!data || typeof data !== "object")
         throw new Error("Use the JSON template.");
-      onImport(await request<Equipment>("equipment", data, account));
+      onImport(await importEquipment(account, data));
     } catch (e) {
       setError(
         e instanceof SyntaxError
@@ -300,7 +309,7 @@ export default function Workspace({
   const name = useRef<HTMLInputElement>(null);
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved?.draft ?? blank);
   useEffect(() => {
-    request<Equipment>("equipment", undefined, user.id)
+    getEquipment(user.id)
       .then(setEquipment)
       .catch(e => setError(message(e)));
   }, [user.id]);
@@ -343,11 +352,7 @@ export default function Workspace({
   function save(event: FormEvent) {
     event.preventDefault();
     void perform(async () => {
-      const result = await request<SavedPlan>(
-        saved ? "plans/" + saved.id : "plans",
-        draft,
-        user.id
-      );
+      const result = await savePlan(user.id, draft, saved?.id);
       select(result);
       setFeedback("Draft saved");
     });
@@ -370,7 +375,7 @@ export default function Workspace({
               onClick={() => {
                 if (canLeave())
                   void perform(async () => {
-                    await request("logout", {}, user.id);
+                    await logout();
                     onLogout();
                   });
               }}
@@ -393,9 +398,7 @@ export default function Workspace({
               disabled={busy}
               onClick={() =>
                 perform(async () => {
-                  setPlans(
-                    await request<SavedPlan[]>("plans", undefined, user.id)
-                  );
+                  setPlans(await getPlans(user.id));
                   setModal("open");
                 })
               }
@@ -529,7 +532,7 @@ export default function Workspace({
           }
         >
           {modal === "members" ? (
-            <Members account={user.id} />
+            <Members />
           ) : modal === "import" ? (
             <ImportEquipment
               account={user.id}

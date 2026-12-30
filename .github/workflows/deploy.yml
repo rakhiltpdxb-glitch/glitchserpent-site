@@ -1,5 +1,4 @@
-name: LiftKit release
-
+name: LiftKit website checks
 on:
   pull_request:
   push:
@@ -14,74 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version: 22
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm run check
       - run: corepack pnpm test
-      - run: corepack pnpm run build
-      - name: Verify production container
-        run: |
-          docker build --build-arg ARTIFACT_SOURCE=prebuilt -t liftkit:check .
-          bash ops/liftkit/smoke.sh liftkit:check
-          LIFTKIT_IMAGE=liftkit:check docker compose -f ops/liftkit/compose.yaml config -q
-          docker run --rm -i caddy:2-alpine caddy validate --config - --adapter caddyfile < ops/liftkit/Caddyfile
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: tar -czf release.tar.gz Dockerfile dist ops/liftkit
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: liftkit-release
-          path: release.tar.gz
-          retention-days: 7
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency: liftkit-production
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: liftkit-release
-      - name: Deploy to the configured Oracle host
+      - name: Verify Pages build with non-production public settings
         env:
-          HOST: ${{ secrets.ORACLE_HOST }}
-          KEY: ${{ secrets.ORACLE_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.ORACLE_KNOWN_HOSTS }}
-        shell: bash
+          CF_PAGES: "1"
+          VITE_SUPABASE_URL: https://liftkit-test.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_test_only
         run: |
-          set -euo pipefail
-          if [[ -z "$HOST" || -z "$KEY" ]]; then
-            echo "::error::Configure ORACLE_HOST and ORACLE_SSH_KEY in GitHub Actions before deploying."
-            exit 1
-          fi
-          # Never switch a lab server that does not serve the public domain.
-          if ! comm -12 <(getent ahostsv4 glitchserpent.com | awk '{print $1}' | sort -u) \
-                        <(getent ahostsv4 "$HOST" | awk '{print $1}' | sort -u) | grep -q .; then
-            echo "::error::glitchserpent.com must point directly to the configured Oracle host for this deployment."
-            exit 1
-          fi
-          umask 077
-          key_file=$(mktemp)
-          trap 'rm -f "$key_file"' EXIT
-          printf '%s\n' "$KEY" > "$key_file"
-          unset KEY
-          host_check=accept-new
-          if [[ -n "$KNOWN_HOSTS" ]]; then
-            mkdir -p ~/.ssh
-            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-            host_check=yes
-          fi
-          ssh -o BatchMode=yes -o ConnectTimeout=15 -o "StrictHostKeyChecking=$host_check" \
-            -i "$key_file" "ubuntu@$HOST" \
-            "set -eu; mkdir -p liftkit/releases/$GITHUB_SHA; cd liftkit/releases/$GITHUB_SHA; tar -xzf -; bash ops/liftkit/publish.sh $GITHUB_SHA" < release.tar.gz
-      - name: Check public HTTPS site and API
-        run: |
-          curl -fsS --max-time 20 https://glitchserpent.com/ | grep -q '<title>LiftKit Engineering'
-          curl -fsS --max-time 20 https://glitchserpent.com/api/health | grep -q '"service":"liftkit"'
+          corepack pnpm run build
+          test -f dist/public/_headers
+          grep -q "LiftKit Engineering" dist/public/index.html
