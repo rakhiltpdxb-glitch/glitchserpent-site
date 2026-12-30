@@ -56,3 +56,14 @@ The owner requested replacing the live GlitchSerpent website with LiftKit and me
 - [ ] Publish the app. The deploy step stopped before SSH because the workflow did not receive one or both of ORACLE_HOST and ORACLE_SSH_KEY. No host was updated by that run.
 - [ ] Confirm the live provider. For direct Oracle hosting, check DNS and the repository's Actions secrets, then rerun the failed job. For another provider, adapt the deployment target before running it. See LIFTKIT.md.
 - [ ] Verify the public HTTPS homepage and /api/health, then provision the owner privately. No live URL has been verified.
+
+## Current phase — Cloudflare Pages and Supabase
+
+The owner has both accounts. Migrate only the website in glitchserpent-site. Leave the separate lifting engine disconnected. Supersede the Oracle deployment instructions above.
+- [x] Confirm Supabase project name and both accounts. Dashboard sessions remain private to the owner.
+- [x] Test Supabase SQL permissions and repeatability against local PostgreSQL 17.
+- [ ] Run supabase/setup.sql in the dedicated Supabase project and confirm success.
+- [ ] Implement verified accounts, password recovery, owner review, and private drafts with Supabase.
+- [ ] Configure a static Cloudflare Pages build and remove the Oracle deployment job.
+- [ ] Test locally, document the dashboard steps, and publish the website code to main.
+- [ ] Connect the actual Supabase project and Cloudflare account, then test on the Pages URL before DNS cutover.
