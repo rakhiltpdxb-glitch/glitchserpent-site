@@ -82,7 +82,7 @@ export function Access({
       <section className="photo">
         <Brand />
         <div className="hero">
-          <span className="eyebrow">ADNOC CP19</span>
+          <span className="eyebrow">Developed by Rakhil TP</span>
           <h1>
             Lifting Plan
             <br />
