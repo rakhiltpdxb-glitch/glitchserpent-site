@@ -391,18 +391,32 @@ header .buttons button:hover {
   color: var(--gold);
 }
 .identity {
-  color: #c4cede;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e0e7f0;
   font-size: 14px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  max-width: 210px;
   border-right: 1px solid #ffffff38;
   padding-right: 24px;
 }
+.identity span:first-child {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: #263d59;
+  color: #fff;
+  font-weight: 650;
+}
+.identity span:last-child {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 190px;
+}
 .title {
-  margin: 44px 0 30px;
-  align-items: flex-end;
+  margin: 36px 0 26px;
 }
 .title .eyebrow {
   font-size: 11px;
@@ -413,15 +427,15 @@ header .buttons button:hover {
   width: 25px;
 }
 .title h1 {
-  font-size: 40px;
-  margin-top: 9px;
+  font-size: 39px;
+  margin-top: 8px;
 }
 .workspace [role="alert"] {
   margin: 14px 0;
 }
 .work-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(318px, 1fr);
+  grid-template-columns: minmax(0, 1.62fr) minmax(370px, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -433,10 +447,10 @@ dialog {
   box-shadow: 0 4px 12px #18294506;
   overflow: hidden;
 }
-.editor,
-.engine > div,
+.editor-content,
+.outputs,
 dialog {
-  padding: clamp(20px, 2.3vw, 36px);
+  padding: clamp(20px, 2.2vw, 32px);
 }
 .workspace h2 {
   font-size: 22px;
@@ -445,53 +459,329 @@ dialog {
   align-items: center;
   gap: 10px;
 }
-.editor h2 svg {
-  width: 23px;
-  height: 23px;
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f8fafc;
+  border-bottom: 1px solid #e1e6ed;
+}
+.modes button {
+  font-size: 15px;
+  min-height: 62px;
+  color: #58687e;
+  position: relative;
+}
+.modes button + button {
+  border-left: 1px solid #e1e6ed;
+}
+.modes button:hover {
+  background: #f0f4f9;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--navy);
+  background: white;
+  font-weight: 720;
+}
+.modes button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 3px;
+  inset-inline: 0;
+  background: var(--gold);
+}
+.modes button:focus-visible {
+  outline-offset: -4px;
 }
 .editor .link {
   font-size: 13px;
   color: #405778;
 }
-.editor > .line {
-  border-bottom: 1px solid #e5e9ef;
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+.editor .link svg {
+  width: 16px;
+}
+.editor-content > .line:first-child {
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
-.measurements {
+.editor fieldset {
+  gap: 20px;
+}
+.editor .field {
+  min-height: 48px;
+}
+.editor .field input {
+  height: 46px;
+}
+.measurements,
+.equipment-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+.equipment-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.measurements .field {
+  background: linear-gradient(
+    90deg,
+    #fff calc(100% - 42px),
+    #edf0f4 calc(100% - 42px),
+    #f6f8fb calc(100% - 41px)
+  );
+}
+.measurements .field input {
+  margin-right: 12px;
+}
 .save {
-  padding-top: 24px;
+  padding-top: 22px;
   border-top: 1px solid #e5e9ef;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 13px;
+  flex-wrap: wrap;
+}
+.save .secondary {
+  color: var(--navy);
+}
+.save .buttons {
+  margin-left: auto;
+}
+.save span[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.save span[role="status"]:before,
+.connection span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #90a1b5;
 }
 .engine img {
   display: block;
   width: 100%;
   background: #112a46;
 }
-.engine p,
+.outputs {
+  padding: 24px clamp(18px, 2vw, 28px);
+}
+.outputs > .line {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.outputs h2 {
+  font-size: 20px;
+}
+.connection,
+.connection span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #586980;
+  font-weight: 550;
+  font-size: 12px;
+}
+.connection span.ready:before {
+  background: #0f8b67;
+}
+.connection button {
+  height: 30px;
+  width: 30px;
+  margin-left: -6px;
+  border-radius: 6px;
+}
+.connection button:hover {
+  background: #f1f5f9;
+  color: var(--navy);
+}
+.connection button svg {
+  width: 14px;
+  height: 14px;
+}
+.documents {
+  margin: 9px 0 0;
+  list-style: none;
+  padding: 0;
+}
+.documents li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e6eaf0;
+}
+.doc-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 9px;
+  background: #edf3f9;
+  color: #33547a;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.doc-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.documents strong {
+  font-size: 14px;
+  font-weight: 670;
+}
+.documents small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.pdf,
+.download {
+  margin-left: auto;
+  color: #53647b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid #dce2eb;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+.download {
+  border: none;
+  color: var(--navy);
+  background: var(--gold);
+  padding: 10px;
+  gap: 5px;
+}
+.download:hover {
+  background: #ffb400;
+}
+.outputs p {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.outputs .safety {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.upload-plan {
+  display: grid;
+  gap: 20px;
+}
+.upload-plan p {
+  margin-top: 7px;
+  font-size: 14px;
+}
+.dropzone {
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  border: 1.5px dashed #97abc4;
+  background: #f7fafd;
+  border-radius: 12px;
+}
+.dropzone.dragging {
+  border-color: #244970;
+  background: #ecf4ff;
+}
+.dropzone > svg {
+  width: 38px;
+  height: 38px;
+  color: #345a83;
+  margin-bottom: 14px;
+  stroke-width: 1.55;
+}
+.dropzone strong,
+.source-file strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.dropzone > span {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+}
+.dropzone .buttons {
+  justify-content: center;
+  gap: 18px;
+}
+.workspace .upload-plan [role="alert"] {
+  margin: 0;
+}
+.local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+}
+.local svg {
+  width: 16px;
+}
+.review dl,
+.source-file {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f5f8fb;
+  font-size: 14px;
+}
+.review dl div,
+.source-file {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.review dl div + div {
+  margin-top: 14px;
+}
+.review dt,
+.source-file span {
+  color: var(--muted);
+  flex: none;
+}
+.review dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.source-file strong {
+  margin-right: auto;
+}
+.review .buttons,
+.review > .primary {
+  margin-top: 24px;
+}
+.review .buttons {
+  justify-content: flex-end;
+}
+.review .buttons button {
+  flex: auto;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
 dialog p {
   font-size: 14px;
   margin: 12px 0 20px;
-}
-.engine button {
-  display: flex;
-  width: 100%;
-  justify-content: flex-start;
-  margin-top: 10px;
-  background: #f6f8fb;
-  color: #344356;
-}
-.engine button svg:last-child {
-  margin-left: auto;
-  width: 15px;
 }
 dialog {
   width: min(510px, 94%);
@@ -559,7 +849,7 @@ dialog input[type="file"] {
   }
   .work-grid {
     gap: 16px;
-    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
   .wrap {
     width: 94%;
@@ -576,6 +866,15 @@ dialog input[type="file"] {
   }
   .title {
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 860px) {
+  .work-grid {
+    grid-template-columns: 100%;
+  }
+  .engine img {
+    max-height: 220px;
+    object-fit: contain;
   }
 }
 @media (max-width: 760px) {
@@ -637,9 +936,6 @@ dialog input[type="file"] {
   .field input {
     font-size: 16px;
   }
-  .work-grid {
-    grid-template-columns: 100%;
-  }
   header .wrap {
     flex-wrap: wrap;
     gap: 8px;
@@ -672,18 +968,153 @@ dialog input[type="file"] {
     font-size: 12px;
     flex: auto;
   }
+  .title .buttons {
+    flex-wrap: nowrap;
+  }
+  .title .buttons svg {
+    width: 16px;
+  }
+  .title button {
+    gap: 6px;
+  }
+  .editor .link {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .editor h2 {
+    font-size: 20px;
+  }
+  .modes button {
+    font-size: 14px;
+    min-height: 55px;
+    gap: 7px;
+  }
+  .engine img {
+    max-height: 190px;
+  }
+  .save {
+    gap: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .equipment-row {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .editor fieldset {
+    gap: 16px;
+  }
+  .editor-content > .line:first-child {
+    margin-bottom: 18px;
+    gap: 10px;
+  }
+  .editor .field {
+    margin-top: 6px;
+  }
+  .editor .measurements {
+    gap: 8px;
+  }
+  .measurements .field {
+    background: white;
+    padding: 0 9px;
+    gap: 4px;
+  }
+  .measurements label {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+  }
+  .measurements .field input {
+    margin-right: 0;
+  }
+  .save .buttons,
+  .upload-plan .save button {
+    width: 100%;
+    gap: 8px;
+  }
+  .save .buttons button {
+    padding: 0 10px;
+    flex: 1;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .save {
+    padding-top: 16px;
+  }
+  .editor-content,
+  .outputs {
+    padding: 19px;
+  }
+  .documents li {
+    gap: 10px;
+  }
+  .documents small {
+    font-size: 12px;
+  }
+  .outputs h2 {
+    font-size: 19px;
+  }
+  .title .buttons {
+    flex-wrap: wrap;
+  }
+  .dropzone {
+    padding: 20px;
+    min-height: 225px;
+  }
+  header .buttons {
+    gap: 10px;
+  }
+  header .buttons button {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 410px) {
+  .measurements label {
+    font-size: 11px;
+  }
+  .editor .measurements {
+    gap: 6px;
+  }
+  .editor-content,
+  .outputs {
+    padding: 16px;
+  }
+  .title button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .modes button {
+    font-size: 13px;
+  }
+  header .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 365px) {
   .measurements {
     grid-template-columns: 100%;
-    gap: 18px;
+  }
+  .editor .measurements {
+    gap: 16px;
   }
   .measurements label {
     font-size: 14px;
   }
-  .measurements .field {
-    padding: 0 15px;
+  .save .buttons button {
+    flex: auto;
   }
-  .engine img {
-    max-height: 145px;
+  .modes button {
+    font-size: 12px;
+  }
+  .modes svg {
+    width: 16px;
+  }
+  .documents .doc-icon {
+    display: none;
+  }
+  .title .buttons button {
+    width: 100%;
+    font-size: 12px;
   }
 }
 @media (max-width: 390px) {
@@ -695,8 +1126,5 @@ dialog input[type="file"] {
   }
   .auth-options {
     gap: 5px;
-  }
-  .title button {
-    width: 100%;
   }
 }

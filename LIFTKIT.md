@@ -1,9 +1,25 @@
 # LiftKit Engineering website
 
-The website runs on Cloudflare Pages with Supabase Auth and PostgreSQL. This phase
-covers accounts, approval and private drafting. Keep the lifting engine separate.
-The ADNOC CP19 label is a reference only. Drafts are unchecked and must never be
-used to perform a lift. No load checks, drawings, PDF or CAD/3D exports are enabled.
+The site targets Cloudflare Pages with Supabase Auth and PostgreSQL. The private
+engine is disconnected. The ADNOC CP19 label is a reference only. Drafts and the
+static crane illustration are unchecked and must never be used to perform a lift.
+
+## Approved user workflows
+
+- **Enter lift details** allows incomplete drafts with a name. Review requires a
+  name, crane model, rigging and positive load weight (metric tonnes), working
+  radius and boom length (metres). The requested outputs are a lifting drawing,
+  a calculation report and the full plan containing both, each as a PDF.
+- **Upload plan** accepts one PDF up to 10 MiB. Selection, basic format checks,
+  replacement, removal and review happen locally. The intended result is one
+  drawing PDF only. This file is separate from equipment JSON and saved drafts.
+- **Review** lets the user check inputs before sending anything to the engine.
+  Generation is disabled while offline. Once connected, only the Generate button
+  sends the selected input. Downloads are held in memory. Editing, changing modes,
+  signing out or reloading clears the results. Download any needed copies first.
+
+Keep the private lifting repository separate. No generated output can be treated
+as permission to lift. Have a qualified engineer review the results.
 
 ## Supabase setup
 
@@ -47,6 +63,11 @@ or use an isolated test project for previews. A Pages build fails if the setting
 are absent or malformed. Redeploy after changing build settings. GitHub Actions
 runs checks with fixture values. Cloudflare builds from Git with the actual values.
 
+Pages builds the server function from the repository's `functions/` directory.
+Use a current Workers compatibility date and make both public Supabase settings
+available to the Pages Function at runtime as well as to Vite at build time.
+Leave the engine binding unset. The site can run with accounts and drafting only.
+
 ## Bootstrap the owner
 
 1. Copy the actual HTTPS Pages URL. Set it as Supabase Authentication → URL
@@ -77,6 +98,42 @@ Do not switch nameservers until all existing records have been checked and prese
 After HTTPS works, update the Supabase Site URL and exact redirect allowlist for
 production. Retest sign-in, email confirmation and password reset on the final host.
 
+## Private engine interface for a later phase
+
+The only generation route is [the Pages Function](functions/api/liftkit.ts) at
+`/api/liftkit`. The browser uses the current Supabase access token as a bearer
+token. Without the private Cloudflare Service Binding `LIFTKIT_ENGINE`, the route
+returns 503 without reading the body. When configured, each request checks the
+user with Supabase Auth and reads their current profile under row level security.
+Only a confirmed, verified and approved user can generate. The same checks run
+again before releasing any result.
+
+`GET` checks authorization and binding availability. It does not render anything.
+`POST` routes solely by content type. No user token, original filename or cookies
+go to the renderer. The designated internal hostname is used only inside the
+Service Binding. Never put the engine URL, code, keys or load charts in Vite.
+
+| Browser POST body | Private service route | Required PDF parts |
+| --- | --- | --- |
+| `application/json` with exactly the six fields in [plan](shared/liftkit.ts), up to 8 KiB | POST /full | drawing, report, full |
+| `application/pdf` binary, up to 10 MiB | POST /drawing | drawing |
+
+The proposed adapter must return HTTP 200 and `multipart/form-data` with a
+boundary, exactly one file per required part, each `application/pdf`, up to
+16 MiB combined including multipart framing. Return 422 for unusable input.
+Unexpected files and partial outputs fail closed. The website rebuilds the
+response with fixed filenames and disables caching. No upstream errors,
+source files, raw calculation data or extra metadata are returned. The browser
+times out after two minutes. Revisit these provisional limits with the engine
+owner before binding a real renderer.
+
+Before enabling the binding, validate units, required inputs and engineering
+checks against independent test cases. Isolate untrusted PDF parsing, enforce
+resource and request limits, and reject incomplete or ambiguous plans. Basic
+PDF header and trailer checks are only format hints. The private service must
+produce fresh, safe PDFs without active content, attachments or secrets.
+Verify both workflows with staging data and check revocation during rendering.
+
 ## Development
 
 Use Node 22 and pnpm 10.4.1. Copy .env.example to .env.local and fill in the two
@@ -91,7 +148,9 @@ corepack pnpm run build
 corepack pnpm run dev
 ```
 
-The database tests run a disposable Docker PostgreSQL 17 container with mock
-Auth roles and no network. They never read production credentials. A local build
-without public configuration displays an unavailable message and sends no requests.
-Only dist/public belongs on Pages. No Oracle server, SSH secrets or API proxy are needed.
+Tests use simulated Auth and private service responses plus a disposable
+PostgreSQL 17 Docker container with mock roles. No production credentials are
+required. Vite serves the frontend only. Without public settings the sign-in
+screen reports missing configuration. Without the Pages Function the workflow
+remains offline. Only `dist/public` is served as static content. The top-level
+`functions/` directory is compiled separately by Pages.

@@ -2,7 +2,8 @@
 
 A private drafting workspace built with React, Cloudflare Pages and Supabase.
 See [setup and owner access](LIFTKIT.md) and the [progress checklist](LIFTKIT_CHECKLIST.md).
-Engineering calculations and exports are disabled. The old portfolio labs below
+Enter details for a full lifting plan or select a PDF to request a drawing only.
+Generation stays disabled until the private engine is connected. The old portfolio labs below
 are historical and their deployment instructions do not apply to LiftKit.
 
 # GlitchSerpent Multi-Page DevOps Portfolio

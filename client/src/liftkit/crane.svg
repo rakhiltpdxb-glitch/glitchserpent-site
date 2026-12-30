@@ -1,23 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 145" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 205" fill="none">
   <defs>
-    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#83b5e0" stroke-opacity=".14"/></pattern>
-    <g id="wheel" fill="#102943" stroke="#cee6ff"><circle r="10"/><circle r="5"/><circle r="1"/></g>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16V0H16" stroke="#8cbeed" stroke-opacity=".16"/>
+    </pattern>
+    <pattern id="grade" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 7 7 0" stroke="#7daacd" stroke-width=".8"/>
+    </pattern>
+    <g id="wheel" fill="#102943" stroke="#c0def4" stroke-width="1.25">
+      <circle r="11.5"/><circle r="7.5"/><circle r="3"/>
+      <circle r="5" stroke-dasharray="1 3"/>
+    </g>
+    <g id="stabilizer" stroke="#c2def5" stroke-width="1.2" fill="#122f50">
+      <path d="M-5 0H5V12H-5zM-3 12V23H3V12M-10 25v-2l7-1h6l7 1v2z"/>
+      <path stroke="#ffbf19" d="m-5 5 5-5m-5 10L5 0m-2 7-5 5"/>
+    </g>
   </defs>
-  <path fill="url(#grid)" d="M0 0h460v145H0z"/>
-  <g stroke="#698bab" stroke-width=".9">
-    <path d="M21 129h418M122 15v113M320 89v40M38 123h28m320 0h36"/>
-    <path stroke-dasharray="4 4" d="M122 19H352M320 89H122M236 89A84 84 0 0 1 242 58M122 84v37"/>
+  <path fill="url(#grid)" d="M0 0h460v205H0z"/>
+  <!-- Reference lines and ground -->
+  <g stroke="#79a2c6" stroke-width=".85">
+    <path d="M21 181h418M60 24h53M58 116h46M67 28v84M64 31l6-6m-6 94 6-6M107 160v18m205-11v11"/>
+    <path stroke-dasharray="5 4" d="M110 24H337M111 116h218M107 27v138M331 24v132M175 123a93 93 0 0 1 8-56"/>
+    <path d="M27 181h406v6H27" stroke="none" fill="url(#grade)" opacity=".6"/>
+    <path d="M33 34v-9h9m376 0h9v9M33 156v9h9m376 0h9v-9"/>
   </g>
-  <g stroke="#c2def5" stroke-width="1.35" stroke-linejoin="round">
-    <path d="M210 114v-11h9V90l13-11h22v24h113v11zM222 98h27V82h-15l-12 10zM240 82v16m18 8h96"/>
-    <path d="M259 103V90l12-14h13v14h60v13zM264 91l8-12h8v12zM289 90v13m24-12v12m14-12v12m-34-8h15m-15 4h15M210 107h12"/>
-    <path d="M268 114v13h-6m6 0h6m82-13v13h-6m6 0h6M123 23v47m6-48v48m-3-48v48"/>
-    <use href="#wheel" x="233" y="118"/><use href="#wheel" x="256" y="118"/><use href="#wheel" x="300" y="118"/><use href="#wheel" x="323" y="118"/><use href="#wheel" x="346" y="118"/>
+  <!-- Hoist, slings and suspended vessel -->
+  <g stroke="#c2def5" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M102 24v59m3-58v57m4-57v57m3-58v59"/>
+    <path stroke="#ffbf19" fill="#183650" d="M100 81h14l-4 10h-6zM102 84h10m-10 3h9"/>
+    <path stroke="#ffbf19" stroke-width="1.65" d="M107 91v4c7 0 5 8 0 8-3 0-5-2-5-5"/>
+    <path d="m107 102-21 26m21-26 21 26M86 130v-4m42 4v-4"/>
+    <g fill="#112b49">
+      <rect x="67" y="130" width="80" height="24" rx="12"/>
+      <path d="M77 130v24m60-24v24m-54-24h6v24h-6zm42 0h6v24h-6zM101 130v-5h12v5m-14-5h16M80 154l-3 5h17l-3-5m32 0-3 5h17l-3-5"/>
+    </g>
+    <path d="M60 142h94" stroke="#92aecb" stroke-dasharray="7 3 1 3"/>
   </g>
-  <g stroke="#ffbf19" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M128 18l194 59-4 11L126 22zm46 14-2 7m46 6-3 9m44 4-3 10m-22-7 50 23h18"/>
-    <circle cx="126" cy="19" r="5" fill="#142b45"/>
-    <path d="M120 70h12l-4 9h-4z" fill="#ffbf19"/>
-    <path d="M126 79v4a4 4 0 1 1-4 4"/>
+  <!-- Carrier, cab, axles and outriggers -->
+  <g stroke="#c2def5" stroke-linejoin="round" stroke-width="1.3" fill="#112a46">
+    <path d="M197 156h9v-19l10-13h30v31h145v12H197z"/>
+    <path d="M210 138l8-11h23v14h-31zm16-11v25m8-7h6m-34 1h9m-18 14h12m3-29h-8v7h-3v-9h4M196 163h6m58-4h35m77 1h19M250 151h131"/>
+    <path d="M212 167q14-23 28-8 15-14 26 8m32 0q13-22 29-8 13-12 26 0 14-13 28 8"/>
+    <use href="#wheel" x="227" y="169"/><use href="#wheel" x="253" y="169"/>
+    <use href="#wheel" x="313" y="169"/><use href="#wheel" x="339" y="169"/><use href="#wheel" x="365" y="169"/>
+    <use href="#stabilizer" x="278" y="155"/><use href="#stabilizer" x="392" y="155"/>
+    <path d="M292 155v-6h59v6M257 149v-14l12-17h24v13h69v18z"/>
+    <path d="m261 135 10-14h17v14zm18-13v13m-10 6h6m15 7v-12m8-5v18m22-18v18m19-18v18m-36-13h12m-12 4h12m-12 4h12m11-8h7m-7 4h7m-7 4h7"/>
+    <path d="M352 127h24v22h-24zM352 132h24m-24 5h24m-24 6h24M352 127v-7h17v7"/>
+  </g>
+  <!-- Telescoping boom and ram -->
+  <g stroke="#ffbf19" stroke-linejoin="round" stroke-width="1.55" fill="#1d354e">
+    <path d="m204 68 76 57 5-6-75-52zm25 23 46 37 6-8-48-34z"/>
+    <path d="M108 20 340 112l-7 16L105 27z"/>
+    <path d="m149 36-4 9m7-8-4 9m49 9-5 10m8-9-5 10m54 9-5 13m8-12-5 13m47 5-6 13m10-12-6 14M111 16l225 89m-21-5 4-10m-41-5 3-7"/>
+    <path d="m109 16-8 2-4 9 11 8 8-12z"/>
+    <circle cx="107" cy="24" r="5"/><circle cx="331" cy="118" r="5"/><circle cx="331" cy="118" r="2"/>
   </g>
 </svg>

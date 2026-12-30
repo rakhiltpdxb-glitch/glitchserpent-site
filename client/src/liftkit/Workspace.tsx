@@ -7,18 +7,16 @@ import {
 } from "react";
 import {
   ArrowDownToLine,
-  Box,
+  ArrowRight,
+  CloudUpload,
+  PencilLine,
   Check,
-  ClipboardCheck,
-  FileDown,
   FileText,
   FolderOpen,
-  LockKeyhole,
   LogOut,
   Plus,
   RefreshCw,
   Save,
-  ScanLine,
   Upload,
   Users,
   X,
@@ -41,7 +39,14 @@ import {
   getPlans,
   logout,
 } from "./api";
-import drawing from "./crane.svg";
+import { completePlan, type Mode, type Documents } from "@shared/generation";
+import {
+  PlanUpload,
+  ResultsPanel,
+  Review,
+  useEngine,
+  type GenerationInput,
+} from "./Generation";
 
 const blank: Draft = {
   name: "",
@@ -225,33 +230,6 @@ function ImportEquipment({
   );
 }
 
-function Engine() {
-  return (
-    <aside className="panel engine">
-      <img src={drawing} alt="" />
-      <div>
-        <h2>Engineering tools</h2>
-        <p>
-          The lifting engine is not connected. Drafts are unchecked and must not
-          be used for lifting.
-        </p>
-        {[
-          { icon: ClipboardCheck, title: "Check engineering" },
-          { icon: ScanLine, title: "Preview drawing" },
-          { icon: FileDown, title: "Generate full PDF" },
-          { icon: Box, title: "Export CAD & 3D" },
-        ].map(({ icon: Icon, title }) => (
-          <button className="secondary" key={title} disabled>
-            <Icon />
-            {title}
-            <LockKeyhole />
-          </button>
-        ))}
-      </div>
-    </aside>
-  );
-}
-
 function Suggestions({
   label,
   options,
@@ -270,12 +248,13 @@ function Suggestions({
       <span className="field">
         <input
           list={listId}
+          required
+          pattern=".*\S.*"
+          title="Enter a name"
           maxLength={100}
           value={value}
           placeholder={
-            options.length
-              ? "Select or type a name"
-              : "Enter a name or import equipment"
+            options.length ? "Select or type a name" : "Enter crane model"
           }
           onChange={e => set(e.target.value)}
         />
@@ -299,6 +278,11 @@ export default function Workspace({
   const [modal, setModal] = useState<"members" | "import" | "open" | null>(
     null
   );
+  const [mode, setMode] = useState<Mode>("full");
+  const [file, setFile] = useState<File>();
+  const [review, setReview] = useState<GenerationInput>();
+  const [documents, setDocuments] = useState<Documents>();
+  const engine = useEngine(user.id);
   const [saved, setSaved] = useState<SavedPlan>();
   const [draft, setDraft] = useState<Draft>(blank);
   const [equipment, setEquipment] = useState<Equipment>(empty);
@@ -326,11 +310,21 @@ export default function Workspace({
     return !dirty || confirm("Discard your unsaved changes?");
   }
   function change(key: keyof Draft, value: string) {
+    setDocuments(undefined);
     setDraft({ ...draft, [key]: value });
     setFeedback("");
     setError("");
   }
+  function switchMode(next: Mode) {
+    if (mode === next) return;
+    setMode(next);
+    setDocuments(undefined);
+    setError("");
+  }
   function select(item?: SavedPlan) {
+    switchMode("full");
+    setDocuments(undefined);
+    setFile(undefined);
     setSaved(item);
     setDraft(item?.draft ?? blank);
     setModal(null);
@@ -349,11 +343,25 @@ export default function Workspace({
       setBusy(false);
     }
   }
-  function save(event: FormEvent) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    if (submitter?.getAttribute("value") !== "save") {
+      const result = completePlan.safeParse(draft);
+      if (result.success) {
+        setError("");
+        setReview({ mode: "full", draft: result.data });
+      } else {
+        setError(
+          "Complete all six fields with positive measurements before reviewing."
+        );
+      }
+      return;
+    }
     void perform(async () => {
       const result = await savePlan(user.id, draft, saved?.id);
-      select(result);
+      setDraft(result.draft);
+      setSaved(result);
       setFeedback("Draft saved");
     });
   }
@@ -363,7 +371,12 @@ export default function Workspace({
         <div className="wrap line">
           <Brand />
           <div className="buttons">
-            <span className="identity">{user.name}</span>
+            <span className="identity">
+              <span aria-hidden="true">
+                {user.name.slice(0, 1).toUpperCase()}
+              </span>
+              <span>{user.name}</span>
+            </span>
             {user.owner && (
               <button onClick={() => setModal("members")}>
                 <Users />
@@ -412,7 +425,7 @@ export default function Workspace({
               onClick={() => {
                 if (canLeave()) {
                   select();
-                  name.current?.focus();
+                  requestAnimationFrame(() => name.current?.focus());
                   setFeedback("New draft started");
                 }
               }}
@@ -424,102 +437,156 @@ export default function Workspace({
         </div>
         {error && <div role="alert">{error}</div>}
         <div className="work-grid">
-          <form className="panel editor" onSubmit={save}>
-            <div className="line">
-              <h2>
-                <FileText />
-                Plan details
-              </h2>
+          <div className="panel editor">
+            <div className="modes" role="group" aria-label="Plan source">
               <button
-                className="link"
                 disabled={busy}
-                type="button"
-                onClick={() => setModal("import")}
+                aria-pressed={mode === "full"}
+                onClick={() => switchMode("full")}
               >
-                <Upload />
-                Import equipment data
+                <PencilLine />
+                Enter lift details
+              </button>
+              <button
+                disabled={busy}
+                aria-pressed={mode === "drawing"}
+                onClick={() => switchMode("drawing")}
+              >
+                <CloudUpload />
+                Upload plan
               </button>
             </div>
-            <fieldset disabled={busy}>
-              <label>
-                Plan name
-                <span className="field">
-                  <input
-                    ref={name}
-                    required
-                    maxLength={100}
-                    placeholder="Enter a plan name"
-                    value={draft.name}
-                    onChange={e => change("name", e.target.value)}
-                  />
-                </span>
-              </label>
-              <Suggestions
-                label="Crane model"
-                value={draft.craneModel}
-                options={equipment.craneModels}
-                set={value => change("craneModel", value)}
+            {mode === "drawing" ? (
+              <PlanUpload
+                file={file}
+                onChange={next => {
+                  setFile(next);
+                  setDocuments(undefined);
+                }}
+                onReview={() => {
+                  if (file) setReview({ mode: "drawing", file });
+                }}
               />
-              <div className="measurements">
-                {(
-                  [
-                    ["loadWeight", "Load weight", "t"],
-                    ["workingRadius", "Working radius", "m"],
-                    ["boomLength", "Boom length", "m"],
-                  ] as const
-                ).map(([key, label, unit]) => (
-                  <label key={key}>
-                    {label}
+            ) : (
+              <form className="editor-content" onSubmit={submit}>
+                <div className="line">
+                  <h2>Lift details</h2>
+                  <button
+                    className="link"
+                    disabled={busy}
+                    type="button"
+                    onClick={() => setModal("import")}
+                  >
+                    <Upload />
+                    Import equipment data
+                  </button>
+                </div>
+                <fieldset disabled={busy}>
+                  <label>
+                    Plan name
                     <span className="field">
                       <input
-                        type="text"
-                        inputMode="decimal"
-                        placeholder="0.00"
-                        pattern="[0-9]+([.][0-9]+)?"
-                        title="Enter a positive decimal number"
-                        maxLength={24}
-                        value={draft[key]}
-                        onChange={e => change(key, e.target.value)}
+                        ref={name}
+                        required
+                        pattern=".*\S.*"
+                        title="Enter a plan name"
+                        maxLength={100}
+                        placeholder="Enter a plan name"
+                        value={draft.name}
+                        onChange={e => change("name", e.target.value)}
                       />
-                      {unit}
                     </span>
                   </label>
-                ))}
-              </div>
-              <Suggestions
-                label="Rigging"
-                value={draft.rigging}
-                options={
-                  equipment.rigging.length
-                    ? equipment.rigging
-                    : [
-                        "Wire rope sling",
-                        "Chain sling",
-                        "Webbing sling",
-                        "Round sling",
-                      ]
-                }
-                set={value => change("rigging", value)}
-              />
-              <div className="line save">
-                <span role="status">
-                  {feedback ||
-                    (dirty
-                      ? "Unsaved changes"
-                      : saved
-                        ? "Saved draft"
-                        : "New draft")}
-                </span>
-                <button className="primary">
-                  <Save />
-                  Save draft
-                </button>
-              </div>
-            </fieldset>
-          </form>
-          <Engine />
+                  <div className="equipment-row">
+                    <Suggestions
+                      label="Crane model"
+                      value={draft.craneModel}
+                      options={equipment.craneModels}
+                      set={value => change("craneModel", value)}
+                    />
+                    <Suggestions
+                      label="Rigging"
+                      value={draft.rigging}
+                      options={
+                        equipment.rigging.length
+                          ? equipment.rigging
+                          : [
+                              "Wire rope sling",
+                              "Chain sling",
+                              "Webbing sling",
+                              "Round sling",
+                            ]
+                      }
+                      set={value => change("rigging", value)}
+                    />
+                  </div>
+                  <div className="measurements">
+                    {(
+                      [
+                        ["loadWeight", "Load weight", "t"],
+                        ["workingRadius", "Working radius", "m"],
+                        ["boomLength", "Boom length", "m"],
+                      ] as const
+                    ).map(([key, label, unit]) => (
+                      <label key={key}>
+                        {label}
+                        <span className="field">
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="0.00"
+                            pattern="(?=.*[1-9])[0-9]+([.][0-9]+)?"
+                            required
+                            title="Enter a positive decimal number"
+                            maxLength={24}
+                            value={draft[key]}
+                            onChange={e => change(key, e.target.value)}
+                          />
+                          {unit}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  <div className="line save">
+                    <span role="status">
+                      {feedback ||
+                        (dirty
+                          ? "Unsaved changes"
+                          : saved
+                            ? "Saved draft"
+                            : "New draft")}
+                    </span>
+                    <div className="buttons">
+                      <button
+                        className="secondary"
+                        type="submit"
+                        value="save"
+                        formNoValidate
+                      >
+                        <Save /> Save draft
+                      </button>
+                      <button className="primary" type="submit" value="review">
+                        Review plan <ArrowRight />
+                      </button>
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+            )}
+          </div>
+          <ResultsPanel mode={mode} documents={documents} engine={engine} />
         </div>
       </main>
+      {review && (
+        <Review
+          account={user.id}
+          input={review}
+          engine={engine}
+          documents={documents}
+          onResult={setDocuments}
+          close={() => setReview(undefined)}
+        />
+      )}
       {modal && (
         <Modal
           close={() => setModal(null)}

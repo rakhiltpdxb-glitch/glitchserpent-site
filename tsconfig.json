@@ -1,5 +1,11 @@
 {
-  "include": ["client/src/**/*", "shared/**/*", "vite.config.ts"],
+  "include": [
+    "client/src/**/*",
+    "shared/**/*",
+    "functions/**/*",
+    "tests/**/*.ts",
+    "vite.config.ts"
+  ],
   "exclude": ["node_modules", "build", "dist"],
   "compilerOptions": {
     "incremental": true,

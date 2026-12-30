@@ -16,7 +16,7 @@ export type Member = Omit<User, "owner"> & {
   created: number;
 };
 
-// These are unverified, user-entered draft values. The engine contract is still pending.
+// These are unverified, user-entered values. Drafts may have empty fields.
 const dimension = z
   .string()
   .max(24)

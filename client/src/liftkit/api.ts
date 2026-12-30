@@ -225,3 +225,35 @@ export function message(error: unknown) {
     ? error.message
     : "Something went wrong. Try again.";
 }
+
+// Only the same-origin Pages Function receives the Supabase access token.
+// Check the account again in case another tab has changed the session.
+export async function requestEngine(
+  account: string,
+  signal: AbortSignal,
+  body?: File | string
+) {
+  const { data, error } = await db().auth.getSession();
+  check(error);
+  const session = data.session;
+  if (!session || session.user.id !== account) return ended();
+  const response = await fetch("/api/liftkit", {
+    method: body === undefined ? "GET" : "POST",
+    redirect: "error",
+    mode: "same-origin",
+    cache: "no-store",
+    signal,
+    body,
+    headers: {
+      Authorization: "Bearer " + session.access_token,
+      ...(body === undefined
+        ? {}
+        : {
+            "Content-Type":
+              typeof body === "string" ? "application/json" : "application/pdf",
+          }),
+    },
+  });
+  if (response.status === 401 || response.status === 403) return ended();
+  return response;
+}
