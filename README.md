@@ -1,6 +1,8 @@
 # LiftKit Engineering
 
-A private drafting workspace built with React, Cloudflare Pages and Supabase.
+Rakhil TP’s public portfolio and the approved-user LiftKit workspace run on
+React, Cloudflare Pages and Supabase. Signed-out visitors see the portfolio.
+Use **Log in** or **Sign up** in the header to access LiftKit.
 See [setup and owner access](LIFTKIT.md) and the [progress checklist](LIFTKIT_CHECKLIST.md).
 Enter details for a full lifting plan or select a PDF, Excel (.xlsx) or Word (.docx) file to request a drawing-only PDF.
 Generation stays disabled until the private engine is connected. The old portfolio labs below

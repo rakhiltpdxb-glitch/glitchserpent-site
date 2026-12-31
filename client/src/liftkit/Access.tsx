@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,10 +9,18 @@ import {
   Mail,
   ShieldCheck,
   UserRound,
+  X,
 } from "lucide-react";
 import type { User } from "@shared/liftkit";
 import { Brand } from "./Brand";
-import { message, register, signIn, sendReset, setPassword } from "./api";
+import {
+  logout,
+  message,
+  register,
+  signIn,
+  sendReset,
+  setPassword,
+} from "./api";
 
 type Screen =
   | "login"
@@ -22,16 +30,24 @@ type Screen =
   | "sent"
   | "reset"
   | "changed";
-export function Access({
+export default function Access({
   onLogin,
   notice,
-  resetLink,
+  initialScreen,
+  onClose,
 }: {
   onLogin: (user: User) => void;
   notice: string;
-  resetLink: boolean;
+  initialScreen: "login" | "signup" | "reset";
+  onClose: () => void;
 }) {
-  const [screen, setScreen] = useState<Screen>(resetLink ? "reset" : "login");
+  const [screen, setScreen] = useState<Screen>(initialScreen);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
   const [email, setEmail] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -40,6 +56,21 @@ export function Access({
   const pending = screen === "pending";
   const help = screen === "help";
   const reset = screen === "reset";
+  async function close() {
+    if (busy) return;
+    if (reset) {
+      setBusy(true);
+      try {
+        await logout();
+      } catch (e) {
+        setError(message(e));
+        return;
+      } finally {
+        setBusy(false);
+      }
+    }
+    onClose();
+  }
   function go(next: Screen) {
     setShow(false);
     setScreen(next);
@@ -78,18 +109,21 @@ export function Access({
     }
   }
   return (
-    <main className="access">
-      <section className="photo">
+    <dialog
+      ref={dialog}
+      className="access"
+      aria-labelledby="access-title"
+      onCancel={event => {
+        event.preventDefault();
+        void close();
+      }}
+    >
+      <div className="access-heading">
         <Brand />
-        <div className="hero">
-          <span className="eyebrow">Developed by Rakhil TP</span>
-          <h1>
-            Lifting Plan
-            <br />
-            Workspace<span>.</span>
-          </h1>
-        </div>
-      </section>
+        <button aria-label="Close" disabled={busy} onClick={close}>
+          <X />
+        </button>
+      </div>
       <section className="gate">
         <div className="auth">
           {pending || screen === "sent" || screen === "changed" ? (
@@ -97,7 +131,7 @@ export function Access({
               <div className="state-icon">
                 {pending ? <Clock3 /> : <LockKeyhole />}
               </div>
-              <h2>
+              <h2 id="access-title">
                 {screen === "changed" ? "Password updated" : "Check your email"}
               </h2>
               <p>
@@ -114,7 +148,7 @@ export function Access({
             </>
           ) : (
             <>
-              <h2>
+              <h2 id="access-title">
                 {help
                   ? "Reset your password"
                   : reset
@@ -277,6 +311,6 @@ export function Access({
           <ShieldCheck /> New accounts require owner approval
         </div>
       </section>
-    </main>
+    </dialog>
   );
 }

@@ -4,4 +4,6 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  X-Robots-Tag: noindex, nofollow
+
+/Rakhil-TP-CV.pdf
+  X-Robots-Tag: noindex

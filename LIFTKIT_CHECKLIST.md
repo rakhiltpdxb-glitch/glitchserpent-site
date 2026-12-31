@@ -1,11 +1,11 @@
 # LiftKit Engineering handoff
 
-**Resume prompt** Read this checklist and LIFTKIT.md in glitchserpent-site. The
-interfaces are ready. The owner deferred provider and engine connections. When
-asked to resume hosting, start with the first open live setup item. Confirm the
-current state and keep this file updated. Handle as much setup as possible. Do
-not ask for passwords or codes in chat. Keep the lifting repository disconnected
-until the owner explicitly requests engine integration.
+**Resume prompt** Read this checklist and LIFTKIT.md in glitchserpent-site.
+Fetch the latest main before changes. The public homepage is Rakhil TP’s
+portfolio. Preserve the approved-user LiftKit workspace and existing Cloudflare
+deployment. Confirm the actual state before changing any live configuration.
+Keep this file updated. Do not request passwords or codes in chat. Leave the
+private lifting repository disconnected until the owner requests integration.
 
 ## Completed locally
 
@@ -26,16 +26,24 @@ until the owner explicitly requests engine integration.
 - [x] Run the Pages Function in a local Workers simulator against test doubles. Verify both routes, approval and output filtering. Check revocation during rendering, the 40 MiB upload limit and multi-block Office directories.
 - [x] Record the proposed private service contract and provisional limits in LIFTKIT.md. The upload interface currently assumes one PDF, .xlsx or .docx file up to 40 MiB.
 
-## Live setup deferred by owner
+## Public portfolio
 
-- [x] Verify the cloud network can reach the Supabase and Cloudflare sign-in pages.
-- [x] Signed into the free Supabase project and ran a read-only preflight. It showed zero public tables, accounts and custom Auth triggers. No migration was run.
-- [ ] Recheck dashboard access when resuming. Cloudflare last showed a verification error. No live project settings have been changed.
-- [ ] Run supabase/setup.sql in the dedicated project. Check email confirmation is enabled and set up mail delivery for external members.
-- [ ] Link Cloudflare Pages to this repository only. Set the two public variables in LIFTKIT.md and verify the Pages deployment.
-- [ ] Set the exact Supabase redirect URLs. Confirm the owner's email on the website and run supabase/owner.sql privately.
-- [ ] Test real delivery, approvals, private drafts, password reset and revocation on Pages.
-- [ ] Review DNS and preserve all existing records before moving glitchserpent.com. Verify HTTPS and account flows after cutover.
+- [x] Check the owner’s CV, current site and remote main. Preserve the existing 40 MiB PDF, Excel and Word upload workflow.
+- [x] Introduce a public professional profile with the CV photo, experience, credentials and email contact. Keep the original CV and personal phone number private.
+- [x] Put Log in and Sign up at the top and verify approved users go directly to LiftKit.
+- [x] Check desktop and phone layouts, navigation, CV download and privacy. Test authentication, approval, recovery, sign-out, draft editing and both plan flows with simulated accounts and engine responses.
+- [x] Integrate the latest equipment PDF workflow. Run type checking, the production build, 13 automated tests and the isolated database permissions suite.
+
+For every release, verify both GitHub checks and the Cloudflare Pages check for
+the latest main commit. Confirm the homepage, public CV, login and signup on
+https://glitchserpent.com after Pages finishes.
+
+## Live setup
+
+- [x] Confirm the existing deployment on https://glitchserpent.com uses Cloudflare Pages and the deployed frontend has public Supabase configuration. Leave DNS and provider settings intact.
+- [x] Earlier Supabase preflight was read-only. It showed an empty project at that time. Deployment has changed since that check.
+- [ ] When requested, confirm actual production tables, RLS, email delivery, redirects and owner status before running any database setup. Do not assume the project is still empty.
+- [ ] Verify real account approval, private drafts, password reset and revocation with designated test users. Local tests used simulated accounts.
 
 ## Separate future phase
 

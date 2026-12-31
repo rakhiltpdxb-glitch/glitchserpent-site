@@ -1,0 +1,809 @@
+.portfolio {
+  --ink: #09182a;
+  --bar-height: 82px;
+  --gold: #ffbf23;
+  color: var(--ink);
+}
+.portfolio :is(section, footer) {
+  scroll-margin-top: var(--bar-height);
+}
+.folio-width {
+  margin: 0 auto;
+  width: min(86%, 1270px);
+}
+.portfolio-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--ink);
+  border-bottom: 1px solid #ffffff1a;
+}
+.portfolio-nav,
+.portfolio-nav nav,
+.account-links,
+.hero-links,
+.profile-strip li,
+.location,
+.site,
+.contact-main,
+.credit,
+.email-block {
+  display: flex;
+  align-items: center;
+}
+.portfolio-nav {
+  min-height: calc(var(--bar-height) - 1px);
+  justify-content: space-between;
+  gap: 25px;
+}
+.portfolio-nav .brand {
+  font-size: 24px;
+}
+.portfolio-nav nav {
+  gap: clamp(20px, 2.65vw, 46px);
+  height: calc(var(--bar-height) - 1px);
+}
+.portfolio-nav nav a {
+  position: relative;
+  height: 100%;
+  color: #e2e7ef;
+  font-size: 15px;
+  font-weight: 510;
+}
+.portfolio-nav nav a[aria-current],
+.portfolio-nav nav a:hover,
+.account-links button:first-child:hover {
+  color: var(--gold);
+}
+.portfolio-nav nav a[aria-current]:after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  bottom: 17px;
+  inset-inline: 0;
+  background: var(--gold);
+}
+.account-links {
+  gap: 26px;
+}
+.account-links button {
+  min-height: 42px;
+  font-size: 15px;
+}
+.account-links .primary {
+  min-height: 44px;
+  padding: 0 21px;
+  border-radius: 7px;
+}
+.account-links .menu-toggle {
+  display: none;
+}
+.portfolio :is(button, a):focus-visible,
+.portfolio summary:focus-visible {
+  outline: 3px solid #61aafa;
+  outline-offset: 4px;
+}
+.portfolio-hero {
+  background:
+    linear-gradient(
+      90deg,
+      #061528f7 0%,
+      #07182ce8 21%,
+      #08192fb8 37%,
+      #07192c30 59%,
+      transparent 75%
+    ),
+    linear-gradient(0deg, #06152755 0%, transparent 32%),
+    url("./refinery.webp") center center/cover no-repeat,
+    var(--ink);
+  color: #fff;
+}
+.portfolio-hero .folio-width {
+  min-height: clamp(540px, 39vw, 765px);
+  display: flex;
+  align-items: center;
+  padding-block: 70px;
+}
+.intro {
+  width: 57%;
+}
+.location {
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: #f4f7fc;
+  font-size: 13px;
+  font-weight: 650;
+}
+.location svg {
+  color: var(--gold);
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.2;
+}
+.portfolio h1 {
+  font-size: clamp(76px, 7vw, 110px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  word-spacing: 0.055em;
+  margin: 18px 0 16px;
+  font-weight: 800;
+}
+.portfolio h1 span,
+.portfolio footer h2 span {
+  color: var(--gold);
+}
+.position {
+  font-size: clamp(22px, 1.85vw, 30px);
+  color: var(--gold);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+}
+.summary {
+  color: #e0e7ef;
+  max-width: 29em;
+  text-wrap: pretty;
+  margin-top: 18px;
+  line-height: 1.67;
+  font-size: clamp(17px, 1.27vw, 21px);
+}
+.hero-links {
+  gap: 16px;
+  margin-top: 33px;
+}
+.hero-links a {
+  padding: 0 24px;
+  min-height: 52px;
+  border-radius: 7px;
+  gap: 10px;
+  font-size: 15px;
+}
+.hero-links .primary:hover {
+  background: #ffcf55;
+}
+.hero-links .primary svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.1;
+}
+.cv-link {
+  border: 1px solid #ffffff8c;
+  color: white;
+  background: #0c203971;
+}
+.cv-link:hover {
+  background: #ffffff26;
+}
+.profile-strip {
+  background: #0c1d32;
+  color: white;
+  border-top: 1px solid #ffffff1c;
+}
+.profile-strip ul {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1.05fr 1fr;
+  padding: 37px 0;
+  list-style: none;
+}
+.profile-strip li {
+  gap: clamp(14px, 1.3vw, 22px);
+}
+.profile-strip li + li {
+  border-left: 1px solid #ffffff29;
+  padding-left: clamp(30px, 3.2vw, 52px);
+}
+.profile-strip svg {
+  width: 36px;
+  height: 36px;
+  color: var(--gold);
+  stroke-width: 1.65;
+}
+.profile-strip strong {
+  display: block;
+  font-family: Manrope, Inter, sans-serif;
+  line-height: 1.28;
+  font-weight: 800;
+  font-size: clamp(19px, 1.5vw, 24px);
+  letter-spacing: -0.02em;
+}
+.profile-strip li span {
+  display: block;
+  color: #bac6d6;
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.38;
+}
+.folio-section {
+  padding-block: clamp(70px, 7.5vw, 112px);
+}
+.portfolio .eyebrow {
+  font-size: 12px;
+  color: #51627b;
+  text-transform: uppercase;
+  gap: 12px;
+  letter-spacing: 0.16em;
+}
+.portfolio .eyebrow:before {
+  width: 30px;
+}
+.portfolio h2 {
+  font-size: clamp(36px, 3.15vw, 52px);
+  margin: 15px 0 0;
+  line-height: 1.18;
+}
+.folio-section p,
+.portfolio footer p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #516075;
+  margin-top: 15px;
+}
+.bio,
+.split-section {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8.5%;
+}
+.bio {
+  align-items: center;
+}
+.portrait {
+  width: min(95%, 380px);
+  position: relative;
+  justify-self: center;
+}
+.portrait:before {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: -15px;
+  width: 42%;
+  height: 42%;
+  border: solid var(--gold);
+  border-width: 0 0 5px 5px;
+  border-bottom-left-radius: 17px;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+  border: 1px solid #e1e6ed;
+}
+.skills {
+  margin-top: 27px;
+}
+.skills details {
+  border-top: 1px solid var(--line);
+}
+.skills details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.skills summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 0;
+  font-size: 17px;
+  font-weight: 650;
+  cursor: pointer;
+  line-height: 1.45;
+  gap: 12px;
+}
+.skills summary::-webkit-details-marker {
+  display: none;
+}
+.skills details p {
+  margin: 0 0 22px;
+}
+.skills svg {
+  height: 21px;
+  width: 21px;
+  transition: transform 0.2s;
+}
+.skills details[open] svg {
+  transform: rotate(45deg);
+}
+.portfolio #experience {
+  background: #f3f6f9;
+}
+.roles article {
+  position: relative;
+  padding: 0 0 46px 36px;
+  border-left: 1px solid #ccd5e1;
+}
+.roles article:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.roles article:before {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  left: -6px;
+  top: 4px;
+  border-radius: 50%;
+  background: #76889d;
+  outline: 5px solid #f3f6f9;
+}
+.roles article:first-child:before {
+  background: #efa900;
+  outline-color: #ffecb8;
+}
+.role-dates {
+  color: #4c5e74;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.portfolio h3 {
+  font-family: Manrope, Inter, sans-serif;
+  font-size: clamp(20px, 1.65vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.36;
+  margin: 10px 0;
+}
+.company {
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.site {
+  color: #516075;
+  font-size: 14px;
+  gap: 6px;
+  margin-top: 10px;
+}
+.site svg {
+  width: 16px;
+  height: 16px;
+}
+.credential-link {
+  margin-top: 25px;
+  padding: 0 0 5px;
+  border-bottom: 2px solid var(--gold);
+}
+.credentials-list > div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 24px;
+  border-bottom: 1px solid #dfe5ec;
+  padding: 24px 0;
+}
+.credentials-list > div:first-child {
+  padding-top: 0;
+}
+.credentials-list > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.credentials-list span {
+  font-weight: 620;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #50617a;
+  margin-top: 3px;
+}
+.credentials-list svg {
+  color: #cc9006;
+  stroke-width: 2.5;
+  margin-top: 2px;
+}
+.credentials-list h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.credentials-list p {
+  margin-top: 5px;
+}
+.portfolio footer {
+  background: var(--ink);
+  color: white;
+}
+.contact-main {
+  justify-content: space-between;
+  gap: 50px;
+  padding: 76px 0;
+}
+.portfolio footer .eyebrow {
+  color: var(--gold);
+}
+.portfolio footer p {
+  color: #c9d3df;
+  max-width: 450px;
+}
+.email-block {
+  gap: 16px;
+  position: relative;
+}
+.email-block small {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color: var(--gold);
+  margin-top: 5px;
+}
+.email-block a {
+  font-size: clamp(18px, 1.75vw, 28px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  gap: 14px;
+}
+.email-block a svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--gold);
+}
+.email-block button {
+  color: #c9d3df;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff45;
+  border-radius: 6px;
+}
+.portfolio footer a:hover,
+.email-block button:hover {
+  color: var(--gold);
+}
+.credit {
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 0;
+  border-top: 1px solid #ffffff26;
+  font-size: 13px;
+  color: #bcc9d8;
+  line-height: 1.65;
+}
+.credit a {
+  font-size: 13px;
+  white-space: nowrap;
+  color: white;
+}
+@media (max-width: 1150px) {
+  .folio-width {
+    width: 90%;
+  }
+  .portfolio-nav .brand {
+    font-size: 22px;
+  }
+  .portfolio-nav nav a,
+  .account-links button {
+    font-size: 14px;
+  }
+  .account-links {
+    gap: 20px;
+  }
+  .profile-strip li + li {
+    padding-left: 24px;
+  }
+  .profile-strip svg {
+    width: 32px;
+    height: 32px;
+  }
+  .profile-strip li span {
+    font-size: 13px;
+  }
+  .portfolio-hero {
+    background-position: 58% center;
+  }
+  .intro {
+    width: 54%;
+  }
+  .bio,
+  .split-section {
+    gap: 6%;
+  }
+  .bio {
+    align-items: start;
+  }
+}
+@media (max-width: 960px) {
+  .portfolio {
+    --bar-height: 72px;
+  }
+  .portfolio-nav nav {
+    display: none;
+  }
+  .portfolio-nav nav.expanded {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    background: var(--ink);
+    top: 100%;
+    inset-inline: 0;
+    gap: 0;
+    padding: 4px 5% 18px;
+    height: auto;
+    box-shadow: 0 20px 28px #09182a22;
+  }
+  .portfolio-nav nav a {
+    height: 48px;
+    justify-content: start;
+    border-top: 1px solid #ffffff21;
+  }
+  .portfolio-nav nav a[aria-current]:after {
+    display: none;
+  }
+  .account-links .menu-toggle {
+    display: inline-flex;
+    width: 36px;
+  }
+  .menu-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+  .portfolio-hero {
+    background-size:
+      cover,
+      cover,
+      auto 100%;
+    background-position: 48% center;
+  }
+  .portfolio-hero .folio-width {
+    min-height: 510px;
+    padding-block: 54px;
+  }
+  .portfolio h1 {
+    font-size: clamp(60px, 8vw, 80px);
+  }
+  .position {
+    font-size: 21px;
+  }
+  .hero-links {
+    gap: 12px;
+  }
+  .hero-links a {
+    padding: 0 17px;
+    font-size: 14px;
+    min-height: 49px;
+  }
+  .summary {
+    font-size: 16px;
+  }
+  .profile-strip ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 0;
+    padding-block: 28px;
+  }
+  .profile-strip li:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+  .split-section {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .bio {
+    grid-template-columns: 32% 1fr;
+  }
+  .contact-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+}
+@media (max-width: 720px) {
+  .portfolio {
+    --bar-height: 66px;
+  }
+  .portfolio-nav {
+    gap: 12px;
+  }
+  .portfolio-nav .brand {
+    font-size: 19px;
+  }
+  .account-links {
+    gap: 15px;
+  }
+  .account-links .primary {
+    min-height: 38px;
+    padding: 0 14px;
+    gap: 5px;
+  }
+  .account-links .menu-toggle {
+    width: 26px;
+  }
+  .folio-width {
+    width: 89%;
+  }
+  .portfolio-hero {
+    background:
+      linear-gradient(
+        0deg,
+        var(--ink) 0%,
+        var(--ink) calc(100% - 52vw),
+        transparent calc(100% - 27vw)
+      ),
+      url("./refinery.webp") right top / auto 54vw no-repeat,
+      var(--ink);
+  }
+  .portfolio-hero .folio-width {
+    min-height: 0;
+    padding: 46vw 0 40px;
+  }
+  .intro {
+    width: 100%;
+  }
+  .location {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .location svg {
+    width: 16px;
+    height: 16px;
+  }
+  .portfolio h1 {
+    font-size: clamp(54px, 14vw, 78px);
+    margin: 15px 0 13px;
+  }
+  .position {
+    font-size: clamp(21px, 4.8vw, 26px);
+    max-width: 19em;
+    text-wrap: balance;
+  }
+  .summary {
+    margin-top: 15px;
+    line-height: 1.6;
+  }
+  .hero-links {
+    margin-top: 26px;
+  }
+  .hero-links a {
+    min-height: 48px;
+  }
+  .profile-strip ul {
+    gap: 24px 0;
+  }
+  .profile-strip li {
+    align-items: start;
+    gap: 10px;
+  }
+  .profile-strip li + li {
+    padding-left: 16px;
+  }
+  .profile-strip svg {
+    width: 25px;
+    height: 25px;
+  }
+  .profile-strip strong {
+    font-size: 16px;
+  }
+  .profile-strip li span {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .folio-section {
+    padding-block: 56px;
+  }
+  .portfolio h2 {
+    font-size: 34px;
+    margin-top: 12px;
+  }
+  .bio {
+    display: block;
+  }
+  .portrait {
+    width: 30%;
+    float: right;
+    margin: 0 0 13px 16px;
+  }
+  .portrait:before {
+    bottom: -5px;
+    left: -5px;
+    border-width: 0 0 3px 3px;
+  }
+  .folio-section p,
+  .portfolio footer p {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+  .skills summary {
+    font-size: 15px;
+  }
+  .roles article {
+    padding-left: 24px;
+    padding-bottom: 34px;
+  }
+  .company {
+    font-size: 15px;
+  }
+  .credentials-list > div {
+    display: block;
+  }
+  .credentials-list span {
+    margin-bottom: 10px;
+  }
+  .email-block {
+    gap: 10px;
+  }
+  .email-block a {
+    font-size: clamp(16px, 4.5vw, 21px);
+    gap: 10px;
+  }
+  .email-block button {
+    width: 38px;
+    height: 38px;
+  }
+  .contact-main {
+    padding-block: 52px;
+  }
+  .credit span {
+    text-wrap: balance;
+  }
+  .credit,
+  .credit a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 510px) {
+  .hero-links a {
+    padding: 0 8px;
+    gap: 7px;
+    flex: 1 1 auto;
+  }
+  .profile-strip li {
+    display: block;
+  }
+  .profile-strip li + li {
+    padding-left: 20px;
+  }
+  .profile-strip svg {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .profile-strip li span {
+    font-size: 11.5px;
+  }
+  .profile-strip strong {
+    font-size: 16px;
+  }
+  .portfolio .bio h2 {
+    font-size: clamp(25px, 6.8vw, 32px);
+  }
+}
+@media (max-width: 390px) {
+  .portfolio-nav .brand {
+    font-size: 17px;
+  }
+  .account-links .primary {
+    padding: 0 12px;
+  }
+  .account-links .primary svg {
+    display: none;
+  }
+  .account-links {
+    gap: 12px;
+  }
+  .account-links button,
+  .hero-links a {
+    font-size: 13px;
+  }
+  .hero-links {
+    gap: 9px;
+  }
+  .hero-links a {
+    gap: 5px;
+    padding: 0 6px;
+  }
+  .profile-strip li + li {
+    padding-left: 14px;
+  }
+  .profile-strip strong {
+    font-size: 14px;
+  }
+  .profile-strip li span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio) {
+    scroll-behavior: smooth;
+  }
+}

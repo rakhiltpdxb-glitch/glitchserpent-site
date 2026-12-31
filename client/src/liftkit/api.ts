@@ -51,6 +51,7 @@ const client =
   url && key
     ? createClient(url, key, { auth: { storage, flowType: "implicit" } })
     : null;
+export const configured = client !== null;
 function db() {
   if (!client)
     throw new Error(
