@@ -17,8 +17,12 @@ import {
 } from "lucide-react";
 import type { Draft } from "@shared/liftkit";
 import {
-  looksLikePdf,
+  looksLikePlan,
   maxPlanBytes,
+  planAccept,
+  planFileType,
+} from "@shared/planFiles";
+import {
   outputs,
   readDocuments,
   type Documents,
@@ -227,16 +231,14 @@ export function PlanUpload({
     onChange();
     try {
       if (files.length !== 1) throw new Error("Select a single lifting plan.");
-      if (
-        !/\.pdf$/i.test(plan.name) ||
-        (plan.type && plan.type !== "application/pdf")
-      )
-        throw new Error("Choose a PDF file.");
+      const type = planFileType(plan);
+      if (!type)
+        throw new Error("Choose a PDF, Excel (.xlsx) or Word (.docx) plan.");
       if (plan.size > maxPlanBytes)
-        throw new Error("Choose a PDF up to 10 MB.");
-      if (!plan.size || !(await looksLikePdf(plan)))
+        throw new Error("Choose a plan up to 10 MB.");
+      if (!(await looksLikePlan(plan, type)))
         throw new Error(
-          "This file appears to be empty or incomplete. Choose another PDF."
+          "This file is incomplete or unsupported. Export a new PDF, .xlsx or .docx file without a password or macros."
         );
       if (id === sequence.current) onChange(plan);
     } catch (e) {
@@ -256,8 +258,8 @@ export function PlanUpload({
         ref={input}
         hidden
         type="file"
-        aria-label="Lifting plan PDF"
-        accept=".pdf,application/pdf"
+        aria-label="Lifting plan file"
+        accept={planAccept}
         onChange={event => {
           void select(event.target.files);
           event.target.value = "";
@@ -292,7 +294,7 @@ export function PlanUpload({
                 className="secondary"
                 onClick={() => input.current?.click()}
               >
-                Replace PDF
+                Replace file
               </button>
               <button className="danger" onClick={() => onChange()}>
                 <Trash2 />
@@ -306,13 +308,13 @@ export function PlanUpload({
             <strong>
               {checking ? "Checking file…" : "Drop your plan here"}
             </strong>
-            <span>One PDF up to 10 MB</span>
+            <span>PDF, Excel (.xlsx) or Word (.docx) · Up to 10 MB</span>
             <button
               className="secondary"
               disabled={checking}
               onClick={() => input.current?.click()}
             >
-              Choose PDF
+              Choose file
             </button>
           </>
         )}

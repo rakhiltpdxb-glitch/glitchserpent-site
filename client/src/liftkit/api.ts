@@ -1,3 +1,4 @@
+import { planFileType } from "@shared/planFiles";
 import { createClient } from "@supabase/supabase-js";
 import {
   equipment,
@@ -237,6 +238,9 @@ export async function requestEngine(
   check(error);
   const session = data.session;
   if (!session || session.user.id !== account) return ended();
+  const type =
+    typeof body === "string" ? "application/json" : body && planFileType(body);
+  if (body !== undefined && !type) throw new Error("Unsupported plan file.");
   const response = await fetch("/api/liftkit", {
     method: body === undefined ? "GET" : "POST",
     redirect: "error",
@@ -246,12 +250,7 @@ export async function requestEngine(
     body,
     headers: {
       Authorization: "Bearer " + session.access_token,
-      ...(body === undefined
-        ? {}
-        : {
-            "Content-Type":
-              typeof body === "string" ? "application/json" : "application/pdf",
-          }),
+      ...(type ? { "Content-Type": type } : {}),
     },
   });
   if (response.status === 401 || response.status === 403) return ended();

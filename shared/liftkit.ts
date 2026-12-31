@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Use the CSP-compatible validator in both the browser and Pages Function.
+z.config({ jitless: true });
+
 const label = z.string().trim().min(1).max(100);
 export const credentials = z.strictObject({
   email: z.string().trim().toLowerCase().max(254).email(),

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequest } from "../functions/api/liftkit";
-import { maxPlanBytes } from "../shared/generation";
+import { maxPlanBytes, planFileType, planTypes } from "../shared/planFiles";
 
 const plan = {
   name: "Example",
@@ -15,7 +15,7 @@ const json = JSON.stringify(plan);
 const pdf = "%PDF-1.6\nfixture only\n%%EOF";
 
 function request(
-  body?: string,
+  body?: string | Blob,
   type = "application/json",
   token = "Bearer fixture"
 ) {
@@ -210,4 +210,84 @@ test("withhold results if the owner revokes access during generation", async t =
   const result = await send(request(pdf, "application/pdf"));
   assert.equal(result.status, 403);
   assert.equal(await result.text(), "");
+});
+
+// Minimal stored ZIP entries exercise the container check without including
+// any user plans, actual calculations or an Office parser in the public site.
+function office(...paths: string[]) {
+  const parts: Buffer[] = [];
+  const directory: Buffer[] = [];
+  let offset = 0;
+  for (const path of ["[Content_Types].xml", ...paths]) {
+    const name = Buffer.from(path);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(name.length, 26);
+    parts.push(local, name);
+    const record = Buffer.alloc(46);
+    record.writeUInt32LE(0x02014b50);
+    record.writeUInt16LE(20, 4);
+    record.writeUInt16LE(20, 6);
+    record.writeUInt16LE(name.length, 28);
+    record.writeUInt32LE(offset, 42);
+    directory.push(record, name);
+    offset += local.length + name.length;
+  }
+  const index = Buffer.concat(directory);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50);
+  end.writeUInt16LE(paths.length + 1, 8);
+  end.writeUInt16LE(paths.length + 1, 10);
+  end.writeUInt32LE(index.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return new Blob([Buffer.concat([...parts, index, end])]);
+}
+
+test("Excel and Word plans request only a drawing and preserve the document type", async t => {
+  const { send, service, forwarded } = fixture(t);
+  for (const [extension, source] of [
+    ["xlsx", office("xl/workbook.xml")],
+    ["docx", office("word/document.xml")],
+  ] as const) {
+    const type = planTypes[extension];
+    const file = new File([source], "plan." + extension, {
+      type: "application/zip",
+    });
+    assert.equal(planFileType(file), type);
+    service.response = () => results("drawing");
+    const response = await send(request(file, type));
+    assert.equal(response.status, 200);
+    assert.deepEqual(Array.from((await response.formData()).keys()), [
+      "drawing",
+    ]);
+    const forwardedPlan = forwarded.at(-1)!;
+    assert.equal(new URL(forwardedPlan.url).pathname, "/drawing");
+    assert.equal(forwardedPlan.headers.get("Content-Type"), type);
+    assert.deepEqual(
+      await forwardedPlan.arrayBuffer(),
+      await file.arrayBuffer()
+    );
+    service.response = () => results("drawing", "report");
+    assert.equal((await send(request(file, type))).status, 502);
+  }
+});
+
+test("reject unsupported, mislabeled and incomplete Office plans before rendering", async t => {
+  const { send, forwarded } = fixture(t);
+  const sheet = office("xl/workbook.xml");
+  assert.equal(planFileType(new File([sheet], "plan.xlsm")), undefined);
+  assert.equal(
+    planFileType(new File([sheet], "plan.pdf", { type: planTypes.xlsx })),
+    undefined
+  );
+  for (const source of [
+    sheet,
+    sheet.slice(0, 35),
+    office("word/document.xml", "word/vbaProject.bin"),
+    new Blob([pdf]),
+  ])
+    assert.equal((await send(request(source, planTypes.docx))).status, 400);
+  assert.equal((await send(request(sheet, "application/zip"))).status, 415);
+  assert.equal(forwarded.length, 0);
 });

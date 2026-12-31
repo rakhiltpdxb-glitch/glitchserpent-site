@@ -10,9 +10,10 @@ static crane illustration are unchecked and must never be used to perform a lift
   name, crane model, rigging and positive load weight (metric tonnes), working
   radius and boom length (metres). The requested outputs are a lifting drawing,
   a calculation report and the full plan containing both, each as a PDF.
-- **Upload plan** accepts one PDF up to 10 MiB. Selection, basic format checks,
-  replacement, removal and review happen locally. The intended result is one
-  drawing PDF only. This file is separate from equipment JSON and saved drafts.
+- **Upload plan** accepts one PDF, Excel (.xlsx) or Word (.docx) file up to 10 MiB.
+  Selection, basic format checks, replacement, removal and review happen
+  locally. The intended result is one drawing PDF only. This file is separate
+  from equipment JSON and saved drafts.
 - **Review** lets the user check inputs before sending anything to the engine.
   Generation is disabled while offline. Once connected, only the Generate button
   sends the selected input. Downloads are held in memory. Editing, changing modes,
@@ -116,7 +117,7 @@ Service Binding. Never put the engine URL, code, keys or load charts in Vite.
 | Browser POST body | Private service route | Required PDF parts |
 | --- | --- | --- |
 | `application/json` with exactly the six fields in [plan](shared/liftkit.ts), up to 8 KiB | POST /full | drawing, report, full |
-| `application/pdf` binary, up to 10 MiB | POST /drawing | drawing |
+| PDF, XLSX or DOCX binary with its [document MIME type](shared/planFiles.ts), up to 10 MiB | POST /drawing | drawing |
 
 The proposed adapter must return HTTP 200 and `multipart/form-data` with a
 boundary, exactly one file per required part, each `application/pdf`, up to
@@ -128,9 +129,10 @@ times out after two minutes. Revisit these provisional limits with the engine
 owner before binding a real renderer.
 
 Before enabling the binding, validate units, required inputs and engineering
-checks against independent test cases. Isolate untrusted PDF parsing, enforce
-resource and request limits, and reject incomplete or ambiguous plans. Basic
-PDF header and trailer checks are only format hints. The private service must
+checks against independent test cases. Isolate PDF and Office parsing, limit
+decompression and requests, and reject incomplete or ambiguous plans. Never run
+embedded code, evaluate formulas or follow external references. PDF markers and
+Office ZIP directory checks are only format hints. The private service must
 produce fresh, safe PDFs without active content, attachments or secrets.
 Verify both workflows with staging data and check revocation during rendering.
 

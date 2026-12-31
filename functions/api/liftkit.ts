@@ -1,11 +1,15 @@
 import {
   completePlan,
-  looksLikePdf,
-  maxPlanBytes,
   outputs,
   readDocuments,
   type Mode,
 } from "../../shared/generation";
+
+import {
+  isPlanType,
+  looksLikePlan,
+  maxPlanBytes,
+} from "../../shared/planFiles";
 
 // Cloudflare Pages Function. No engine host, credentials or implementation
 // are exposed to the browser. The optional binding is private to the worker.
@@ -104,11 +108,11 @@ export async function onRequest({
     const type = request.headers.get("Content-Type")?.split(";")[0].trim();
     let mode: Mode;
     let body: Blob | string;
-    if (type === "application/pdf") {
+    if (isPlanType(type)) {
       mode = "drawing";
       const raw = await limitedBody(request, maxPlanBytes);
       if (!raw) return error(413);
-      if (!(await looksLikePdf(raw))) return error(400);
+      if (!(await looksLikePlan(raw, type))) return error(400);
       body = raw;
     } else if (type === "application/json") {
       mode = "full";

@@ -20,11 +20,11 @@ until the owner explicitly requests engine integration.
 ## LiftKit interfaces
 
 - [x] Reconcile with main, including the sign-in credit for Rakhil TP.
-- [x] Add full-plan entry, PDF upload for a drawing only, review and separate result downloads.
+- [x] Add full-plan entry, PDF, Excel and Word uploads for a drawing only, review and separate result downloads.
 - [x] Add a same-origin API boundary that remains offline without a private service binding.
 - [x] Verify both workflows on phone and desktop layouts with simulated accounts and PDF responses. Check offline review, no automatic uploads, download counts, failed requests and clearing old results after edits.
-- [x] Run the Pages Function in a local Workers simulator against test doubles. Verify both routes, approval and output filtering. Add six automated API tests, including revocation during rendering.
-- [x] Record the proposed private service contract and provisional limits in LIFTKIT.md. The upload interface currently assumes a single PDF up to 10 MiB.
+- [x] Run the Pages Function in a local Workers simulator against test doubles. Verify both routes, approval and output filtering. Add eight automated API tests, including revocation during rendering.
+- [x] Record the proposed private service contract and provisional limits in LIFTKIT.md. The upload interface currently assumes one PDF, .xlsx or .docx file up to 10 MiB.
 
 ## Live setup deferred by owner
 
@@ -40,4 +40,4 @@ until the owner explicitly requests engine integration.
 ## Separate future phase
 
 - [ ] Only when requested, review the private engine repository. Confirm units, formats, missing inputs, limits and runtime needs. Validate each output with independent engineering cases. No compliance or safety approval is implied.
-- [ ] Implement an isolated private adapter with PDF parsing safeguards and rate limits. Verify the full and drawing-only outputs in staging before connecting the LIFTKIT_ENGINE Service Binding. No engine code belongs in the website repository.
+- [ ] Implement an isolated private adapter with PDF and Office parsing safeguards and rate limits. Verify the full and drawing-only outputs in staging before connecting the LIFTKIT_ENGINE Service Binding. No engine code belongs in the website repository.
