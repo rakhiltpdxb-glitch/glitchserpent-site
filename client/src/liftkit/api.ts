@@ -176,7 +176,7 @@ export async function importEquipment(user_id: string, input: unknown) {
   const result = equipment.safeParse(input);
   if (!result.success)
     throw new Error(
-      "Use the JSON template with up to 200 names per list and 100 characters per name."
+      "Enter up to 200 names per list, with a maximum of 100 characters per name."
     );
   const { error } = await db()
     .from("liftkit_equipment")

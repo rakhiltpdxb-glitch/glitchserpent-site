@@ -10,7 +10,7 @@ until the owner explicitly requests engine integration.
 ## Completed locally
 
 - [x] Replace the old portfolio with responsive registration, sign-in, owner review and a private plan editor.
-- [x] Add equipment name imports, draft saving and opening. Keep generation locked while the engine is disconnected.
+- [x] Add equipment PDF imports up to 30 MiB with local preview and editable crane and rigging suggestions. Preserve JSON imports, draft saving and opening. Keep generation locked while the engine is disconnected.
 - [x] Migrate account and data access to Supabase. Require verified email and owner approval for workspace data.
 - [x] Replace Oracle deployment with Cloudflare Pages build settings and GitHub checks. The prior Oracle release stopped before SSH and is no longer needed.
 - [x] Test the database twice on a local PostgreSQL 17 fixture. Anonymous access, privilege escalation, unverified approval, cross-user access and reads after revocation were blocked.

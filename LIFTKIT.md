@@ -13,7 +13,15 @@ static crane illustration are unchecked and must never be used to perform a lift
 - **Upload plan** accepts one PDF, Excel (.xlsx) or Word (.docx) file up to 40 MiB.
   Selection, basic format checks, replacement, removal and review happen
   locally. The intended result is one drawing PDF only. This file is separate
-  from equipment JSON and saved drafts.
+  from equipment imports and saved drafts.
+- **Import equipment data** accepts an equipment PDF up to 30 MiB. The browser
+  reads searchable text and suggests crane models and rigging names. Check the
+  suggestions against the PDF and edit them before saving. For image-only scans,
+  use the page preview and enter names manually. The PDF stays on the device.
+  Only the confirmed name lists are sent to Supabase. Each list can contain up
+  to 200 names of 100 characters each. PDF imports add to existing suggestions
+  unless you select replacement. The original 64 KiB JSON option is still
+  available. Neither workflow imports load ratings or performs calculations.
 - **Review** lets the user check inputs before sending anything to the engine.
   Generation is disabled while offline. Once connected, only the Generate button
   sends the selected input. Downloads are held in memory. Editing, changing modes,

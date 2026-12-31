@@ -6,7 +6,6 @@ import {
   type FormEvent,
 } from "react";
 import {
-  ArrowDownToLine,
   ArrowRight,
   CloudUpload,
   PencilLine,
@@ -29,12 +28,12 @@ import type {
   User,
 } from "@shared/liftkit";
 import { Brand } from "./Brand";
+import { ImportEquipment } from "./EquipmentImport";
 import {
   message,
   decide,
   members as listMembers,
   getEquipment,
-  importEquipment,
   savePlan,
   getPlans,
   logout,
@@ -57,11 +56,6 @@ const blank: Draft = {
   rigging: "",
 };
 const empty: Equipment = { craneModels: [], rigging: [] };
-const template = JSON.stringify(
-  { craneModels: ["Example crane A"], rigging: ["Example sling A"] },
-  null,
-  2
-);
 
 function Modal({
   title,
@@ -162,70 +156,6 @@ function Members() {
           </div>
         </div>
       ))}
-    </>
-  );
-}
-
-function ImportEquipment({
-  account,
-  onImport,
-}: {
-  account: string;
-  onImport: (value: Equipment) => void;
-}) {
-  const [file, setFile] = useState<File>();
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
-  async function upload() {
-    if (!file) return;
-    setSaving(true);
-    try {
-      if (file.size > 65536) throw new Error("Select a JSON file up to 64 KB.");
-      const data = JSON.parse(await file.text());
-      if (!data || typeof data !== "object")
-        throw new Error("Use the JSON template.");
-      onImport(await importEquipment(account, data));
-    } catch (e) {
-      setError(
-        e instanceof SyntaxError
-          ? "Invalid JSON. Check the template and try again."
-          : message(e)
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-  return (
-    <>
-      <p>
-        Replace your crane and rigging suggestions with a JSON file up to 64 KB.
-        Existing drafts stay unchanged. Import names only, without ratings or
-        load charts.
-      </p>
-      <a
-        className="secondary"
-        download="liftkit-equipment.json"
-        href={
-          "data:application/json;charset=utf-8," + encodeURIComponent(template)
-        }
-      >
-        <ArrowDownToLine />
-        Download template
-      </a>
-      <input
-        aria-label="Equipment file"
-        type="file"
-        accept=".json,application/json"
-        onChange={e => {
-          setFile(e.target.files?.[0]);
-          setError("");
-        }}
-      />
-      {error && <div role="alert">{error}</div>}
-      <button disabled={!file || saving} className="primary" onClick={upload}>
-        <Upload />
-        Import equipment
-      </button>
     </>
   );
 }
@@ -603,6 +533,7 @@ export default function Workspace({
           ) : modal === "import" ? (
             <ImportEquipment
               account={user.id}
+              current={equipment}
               onImport={data => {
                 setEquipment(data);
                 setModal(null);
