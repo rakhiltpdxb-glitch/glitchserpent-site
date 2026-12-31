@@ -8,9 +8,10 @@
 }
 .portfolio {
   --ink: #061220;
-  --folio-edge: max(6vw, (100vw - 1460px) / 2);
+  --folio-edge: max(6vw, (100% - 1460px) / 2);
   --display: "Barlow Condensed", Impact, sans-serif;
-  --bar-height: 82px;
+  --bar-height: clamp(76px, 5.6vw, 88px);
+  --strip-height: clamp(108px, 8.4vw, 142px);
   --gold: #ffbf23;
   color: var(--ink);
   min-height: 100svh;
@@ -31,18 +32,16 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #061220fa;
+  background: #071523;
   border-bottom: 1px solid #ffffff1a;
 }
 .portfolio-header.scrolled {
-  background: #061220ed;
+  background: #071523f7;
   backdrop-filter: blur(16px);
   box-shadow: 0 5px 32px #0002;
 }
-.portfolio-nav,
 .portfolio-nav nav,
 .account-links,
-.hero-links,
 .profile-strip li,
 .location,
 .contact-main,
@@ -52,9 +51,17 @@
   align-items: center;
 }
 .portfolio-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   min-height: calc(var(--bar-height) - 1px);
-  justify-content: space-between;
-  gap: 25px;
+  gap: 18px;
+}
+.portfolio-nav > a {
+  justify-self: start;
+}
+.portfolio-nav .account-links {
+  justify-self: end;
 }
 .portfolio-nav .brand {
   font-size: 24px;
@@ -81,7 +88,7 @@
   content: "";
   height: 2px;
   position: absolute;
-  bottom: 17px;
+  bottom: calc(50% - 20px);
   inset-inline: 0;
   background: var(--gold);
 }
@@ -123,28 +130,33 @@
   background:
     linear-gradient(to right, #b6d1ec10 1px, transparent 1px),
     linear-gradient(to bottom, #b6d1ec10 1px, transparent 1px);
-  background-size: clamp(50px, 5vw, 84px) clamp(50px, 5vw, 84px);
+  background-size: 52px 52px;
   background-position: var(--folio-edge) center;
   mask-image: linear-gradient(to right, #000, transparent 53%);
 }
 .portfolio-hero .folio-width {
-  min-height: max(470px, 45vw);
+  /* Keep the four qualifications in view on laptop screens. */
+  min-height: clamp(
+    clamp(440px, 41.5vw, 804px),
+    calc(100svh - var(--bar-height) - var(--strip-height)),
+    min(45.5vw, 864px)
+  );
   position: relative;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   display: flex;
   align-items: center;
-  padding: 48px 0;
+  padding: 36px 0;
 }
 .intro {
-  width: min(49%, 650px);
+  width: min(48%, 620px);
   pointer-events: auto;
 }
 .location {
   gap: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.19em;
-  color: #f3f7fb;
+  letter-spacing: 0.16em;
+  color: #f7fafc;
   font-size: 12px;
   font-weight: 650;
 }
@@ -163,10 +175,10 @@
   stroke-width: 2.3;
 }
 .portfolio-hero h1 {
-  font: 700 clamp(96px, 10.4vw, 177px) / 1 var(--display);
+  font: 700 clamp(96px, 9.8vw, 164px) / 0.98 var(--display);
   text-transform: uppercase;
   letter-spacing: -0.026em;
-  margin: 12px 0 19px -0.027em;
+  margin: 13px 0 21px -0.044em;
   white-space: nowrap;
 }
 .portfolio-hero h1 span,
@@ -175,28 +187,31 @@
 }
 .position {
   font-weight: 650;
-  font-size: clamp(20px, 1.75vw, 30px);
+  font-size: clamp(20px, 1.78vw, 30px);
   letter-spacing: -0.025em;
   color: #f9fafc;
   line-height: 1.3;
   text-wrap: balance;
 }
 .summary {
-  font-size: clamp(16px, 1.22vw, 20px);
+  font-size: clamp(16px, 1.2vw, 20px);
   font-weight: 425;
-  line-height: 1.7;
-  max-width: 30em;
-  margin-top: 15px;
-  color: #c6d2df;
-  text-wrap: pretty;
+  line-height: 1.65;
+  max-width: 29.5em;
+  margin-top: 14px;
+  color: #d1dce7;
+  text-wrap: balance;
 }
 .hero-links {
-  gap: 16px;
-  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 376px);
+  gap: 14px;
+  margin-top: 30px;
 }
 .hero-links a {
-  min-height: 53px;
-  padding: 0 25px;
+  min-height: 52px;
+  padding: 0 10px;
   gap: 12px;
   font-size: 15px;
   border-radius: 6px;
@@ -208,7 +223,7 @@
 }
 .cv-link {
   border: 1px solid #d6e2eb91;
-  background: #0a1729a1;
+  background: #091929cc;
   backdrop-filter: blur(10px);
 }
 .cv-link:hover {
@@ -242,36 +257,45 @@
   border-block: 1px solid #ffffff1f;
 }
 .profile-strip ul {
+  --column-gap: clamp(30px, 5.6vw, 94px);
   display: grid;
   list-style: none;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  padding: clamp(28px, 2.65vw, 46px) 0;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 0 var(--column-gap);
+  min-height: calc(var(--strip-height) - 2px);
+  align-content: center;
+  padding: 20px 0;
 }
 .profile-strip li {
-  gap: clamp(15px, 1.5vw, 26px);
+  position: relative;
+  gap: clamp(12px, 1.25vw, 22px);
 }
-.profile-strip li + li {
-  border-left: 1px solid #ffffff26;
-  padding-left: clamp(26px, 3.3vw, 58px);
+.profile-strip li + li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--column-gap) / -2);
+  height: 90%;
+  width: 1px;
+  background: #ffffff26;
 }
 .profile-strip svg {
-  width: clamp(32px, 3.2vw, 54px);
-  height: clamp(32px, 3.2vw, 54px);
+  width: clamp(32px, 3vw, 50px);
+  height: clamp(32px, 3vw, 50px);
   color: var(--gold);
-  stroke-width: 1.45;
+  stroke-width: 1.5;
 }
 .profile-strip strong {
   display: block;
-  font: 700 clamp(24px, 2vw, 32px) / 1.1 var(--display);
-  letter-spacing: 0.015em;
+  font: 700 clamp(22px, 1.95vw, 32px) / 1.1 var(--display);
+  letter-spacing: 0.012em;
   text-transform: uppercase;
 }
 .profile-strip li span {
   display: block;
   margin-top: 6px;
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(13px, 1.02vw, 16px);
   line-height: 1.4;
-  color: #bdcbd9;
+  color: #c5d1de;
 }
 .portfolio .eyebrow {
   font-size: 12px;
@@ -293,7 +317,8 @@
   font-size: 16px;
   line-height: 1.8;
   color: #c9d3df;
-  max-width: 450px;
+  max-width: 395px;
+  text-wrap: balance;
   margin-top: 15px;
 }
 #contact {
@@ -301,20 +326,24 @@
   display: flex;
   align-items: center;
   background:
-    linear-gradient(90deg, #061220f7, #061220b8 100%),
+    linear-gradient(90deg, #061220fa, #061220ce 100%),
     url("./refinery.webp") right 83% / cover;
   color: white;
 }
 .contact-main {
   justify-content: space-between;
   gap: 50px;
-  padding: 76px 0;
+  padding: clamp(54px, 5vw, 88px) 0;
 }
 #contact .eyebrow {
   color: var(--gold);
 }
 .email-block {
   gap: 16px;
+  background: #071828ba;
+  padding: 12px 12px 12px 22px;
+  border-radius: 8px;
+  border: 1px solid #c8def13d;
   position: relative;
 }
 .email-block small {
@@ -325,7 +354,7 @@
   margin-top: 5px;
 }
 .email-block a {
-  font-size: clamp(18px, 1.75vw, 28px);
+  font-size: clamp(18px, 1.5vw, 24px);
   font-weight: 550;
   letter-spacing: -0.035em;
   gap: 14px;
@@ -339,8 +368,8 @@
   color: #c9d3df;
   width: 44px;
   height: 44px;
-  border: 1px solid #ffffff45;
-  border-radius: 6px;
+  background: #ffffff0f;
+  border-radius: 5px;
 }
 #contact a:hover,
 .email-block button:hover {
@@ -354,6 +383,10 @@
   font-size: 13px;
   color: #bcc9d8;
   line-height: 1.65;
+}
+.credit-name::before {
+  content: "·";
+  margin: 0 6px;
 }
 .credit a {
   font-size: 13px;
@@ -374,29 +407,22 @@
   .account-links {
     gap: 20px;
   }
-  .profile-strip li + li {
-    padding-left: 24px;
-  }
-  .profile-strip svg {
-    width: 32px;
-    height: 32px;
-  }
-  .profile-strip li span {
-    font-size: 13px;
+  .profile-strip ul {
+    --column-gap: 4vw;
   }
   .intro {
-    width: 50%;
+    width: 48%;
   }
-  .hero-links a {
-    padding: 0 19px;
-  }
-  .profile-strip li {
-    gap: 12px;
+  .hero-links {
+    width: min(100%, 350px);
   }
 }
 @media (max-width: 960px) {
   .portfolio {
     --bar-height: 72px;
+  }
+  .portfolio-nav {
+    grid-template-columns: 1fr auto;
   }
   .portfolio-nav nav {
     display: none;
@@ -410,23 +436,24 @@
     top: 100%;
     inset-inline: 0;
     gap: 0;
-    padding: 4px 5% 18px;
+    padding: 4px var(--folio-edge) 18px;
+    max-height: calc(100dvh - var(--bar-height));
+    overflow-y: auto;
     height: auto;
     box-shadow: 0 20px 28px #09182a22;
   }
   .portfolio-nav nav a {
-    height: 48px;
+    min-height: 48px;
     justify-content: start;
     border-top: 1px solid #ffffff21;
   }
   .portfolio-nav nav a:after {
-    transform-origin: left;
-    transform: scaleX(0);
     display: none;
   }
   .account-links .menu-toggle {
     display: inline-flex;
-    width: 36px;
+    width: 34px;
+    justify-content: flex-end;
   }
   .menu-toggle svg {
     width: 24px;
@@ -434,76 +461,67 @@
   }
   .portfolio-hero .folio-width {
     min-height: 420px;
-    padding-block: 30px;
+    padding-block: 32px;
   }
   .portfolio-hero h1 {
-    font-size: clamp(80px, 10.6vw, 100px);
-  }
-  .intro {
-    width: 50%;
+    font-size: clamp(74px, 10.6vw, 100px);
   }
   .position {
-    font-size: 20px;
+    font-size: 19px;
   }
   .hero-links {
     gap: 12px;
     margin-top: 24px;
+    width: min(100%, 326px);
   }
   .hero-links a {
-    padding: 0 15px;
     font-size: 14px;
     min-height: 48px;
-    gap: 6px;
+    gap: 7px;
   }
   .summary {
     font-size: 15px;
-    width: 94%;
   }
   .profile-strip ul {
+    --column-gap: 7vw;
     grid-template-columns: 1fr 1fr;
-    gap: 28px 0;
+    gap: 26px var(--column-gap);
     padding-block: 28px;
   }
-  .profile-strip li:nth-child(3) {
-    padding-left: 0;
-    border: 0;
+  .profile-strip li:nth-child(3)::before {
+    display: none;
   }
   .contact-main {
     flex-direction: column;
     align-items: flex-start;
-    gap: 30px;
+    gap: 26px;
   }
 }
 @media (max-width: 760px) {
   .portfolio {
     --bar-height: 66px;
+    --folio-edge: 5.5vw;
   }
   .portfolio-nav {
-    gap: 12px;
+    gap: 10px;
   }
   .portfolio-nav .brand {
     font-size: 19px;
   }
   .account-links {
-    gap: 15px;
+    gap: 14px;
   }
   .account-links .primary {
-    min-height: 38px;
+    min-height: 40px;
     padding: 0 14px;
     gap: 5px;
   }
-  .account-links .menu-toggle {
-    width: 26px;
-  }
-  .portfolio {
-    --folio-edge: 5.5vw;
-  }
   .portfolio-hero .folio-width {
     min-height: 0;
-    padding: 0 0 36px;
+    padding: clamp(32px, 8vw, 52px) 0 0;
   }
   .portfolio-hero:before {
-    mask-image: linear-gradient(0deg, #000, transparent 63%);
+    mask-image: linear-gradient(180deg, #000, transparent 60%);
   }
   .intro {
     width: 100%;
@@ -517,45 +535,31 @@
     height: 16px;
   }
   .portfolio-hero h1 {
-    font-size: clamp(68px, 19vw, 110px);
-    margin: 9px 0 14px -2px;
+    font-size: clamp(68px, 21vw, 112px);
+    margin-block: 9px 16px;
   }
   .position {
-    font-size: clamp(20px, 4.8vw, 26px);
-    max-width: 19em;
-    text-wrap: balance;
+    font-size: clamp(17px, 4.65vw, 24px);
   }
   .summary {
-    margin-top: 15px;
+    margin-top: 12px;
     line-height: 1.6;
-    width: 100%;
+    max-width: 33em;
+    text-wrap: pretty;
   }
   .hero-links {
-    margin-top: 26px;
-  }
-  .hero-links a {
-    min-height: 48px;
-  }
-  .profile-strip ul {
-    gap: 24px 0;
-  }
-  .profile-strip li {
-    align-items: start;
-    gap: 10px;
-  }
-  .profile-strip li + li {
-    padding-left: 16px;
-  }
-  .profile-strip svg {
-    width: 25px;
-    height: 25px;
+    width: min(100%, 380px);
   }
   .profile-strip strong {
-    font-size: 21px;
+    font-size: clamp(20px, 3.3vw, 23px);
   }
   .profile-strip li span {
-    font-size: 12px;
+    font-size: clamp(12px, 2vw, 14px);
     margin-top: 5px;
+  }
+  .profile-strip svg {
+    width: 28px;
+    height: 28px;
   }
   #contact h2 {
     font-size: 44px;
@@ -564,27 +568,26 @@
   #contact {
     background-position: 70% bottom;
   }
-
   #contact p {
     font-size: 15px;
-    line-height: 1.72;
+    line-height: 1.65;
   }
   .email-block {
-    gap: 10px;
+    width: min(100%, 380px);
+    padding: 8px 8px 8px 14px;
+    justify-content: space-between;
+    gap: 6px;
   }
   .email-block a {
-    font-size: clamp(16px, 4.5vw, 21px);
-    gap: 10px;
+    font-size: clamp(15px, 4.4vw, 19px);
+    gap: 9px;
   }
   .email-block button {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
   .contact-main {
-    padding-block: 52px;
-  }
-  .credit span {
-    text-wrap: balance;
+    padding-block: 42px;
   }
   .credit,
   .credit a {
@@ -593,28 +596,26 @@
 }
 @media (max-width: 510px) {
   .hero-links a {
-    padding: 0 8px;
-    gap: 7px;
-    flex: 1 1 auto;
+    padding: 0 5px;
   }
   .profile-strip li {
     display: block;
   }
-  .profile-strip li + li {
-    padding-left: 20px;
+  .profile-strip li + li::before {
+    height: 100%;
   }
   .profile-strip svg {
     display: block;
     margin-bottom: 10px;
   }
-  .profile-strip li span {
-    font-size: 11.5px;
+  .credit-name {
+    display: block;
   }
-  .profile-strip strong {
-    font-size: 21px;
+  .credit-name::before {
+    content: none;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 400px) {
   .portfolio-nav .brand {
     font-size: 17px;
   }
@@ -625,27 +626,58 @@
     display: none;
   }
   .account-links {
-    gap: 12px;
+    gap: 11px;
   }
   .account-links button,
   .hero-links a {
     font-size: 13px;
   }
   .hero-links {
-    gap: 9px;
+    gap: 10px;
   }
-  .hero-links a {
-    gap: 5px;
-    padding: 0 6px;
-  }
-  .profile-strip li + li {
-    padding-left: 14px;
-  }
-  .profile-strip strong {
-    font-size: 20px;
-  }
+}
+@media (max-width: 355px) {
   .profile-strip li span {
-    font-size: 11px;
+    font-size: 11.5px;
+  }
+  .email-block a svg {
+    display: none;
+  }
+}
+/* Keep the contact address in view below the sticky header in landscape. */
+@media (max-height: 520px) {
+  .contact-main {
+    padding-block: 24px;
+    gap: 18px;
+  }
+  #contact h2 {
+    font-size: 36px;
+    margin-top: 8px;
+  }
+  #contact p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .credit {
+    padding-block: 14px;
+  }
+}
+@media (max-height: 520px) and (min-width: 680px) {
+  .contact-main {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+  .email-block {
+    flex-shrink: 0;
+    width: auto;
+    padding: 8px 8px 8px 14px;
+    gap: 10px;
+  }
+  .email-block a {
+    font-size: 16px;
+    gap: 9px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

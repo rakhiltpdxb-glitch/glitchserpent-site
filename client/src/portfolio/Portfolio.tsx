@@ -46,14 +46,14 @@ const facts = [
   {
     icon: HardHat,
     title: "10+ years",
-    detail: "UAE oil & gas experience",
+    detail: "UAE oil & gas",
   },
   { icon: BadgeCheck, title: "Certified APLO", detail: "Lifting supervisor" },
   { icon: Factory, title: "ADNOC", detail: "Onshore & offshore" },
   {
     icon: GraduationCap,
-    title: "B.E. Mechanical",
-    detail: "Engineering degree",
+    title: "B.E.",
+    detail: "Mechanical engineering",
   },
 ];
 
@@ -64,15 +64,22 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
   const menu = useRef<HTMLButtonElement>(null);
   const home = page.path === "/";
   useEffect(() => {
+    if (!home) return;
+    const contact = document.getElementById("contact");
     function trackContact() {
       const atEnd =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2;
+      // On short screens the footer can fill the view before the page ends.
+      const atFooter =
+        contact &&
+        contact.getBoundingClientRect().top <=
+          (header.current?.offsetHeight ?? 0) + 1;
       setAtContact(
-        atEnd && (window.scrollY > 0 || location.hash === "#contact")
+        !!atFooter ||
+          (atEnd && (window.scrollY > 0 || location.hash === "#contact"))
       );
     }
-    if (!home) return;
     trackContact();
     window.addEventListener("scroll", trackContact, { passive: true });
     window.addEventListener("resize", trackContact);
@@ -230,8 +237,7 @@ function Contact() {
               Get in touch<span>.</span>
             </h2>
             <p>
-              For lifting operations, engineering roles or questions about
-              LiftKit, send me an email.
+              Email me about lifting operations, engineering roles or LiftKit.
             </p>
           </div>
           <div className="email-block">
@@ -250,7 +256,10 @@ function Contact() {
           </div>
         </div>
         <div className="credit">
-          <span>LiftKit Engineering · Developed by Rakhil TP</span>
+          <span>
+            LiftKit Engineering{" "}
+            <span className="credit-name">Developed by Rakhil TP</span>
+          </span>
           <a href="#home">
             Back to top <ArrowUp />
           </a>
@@ -264,20 +273,19 @@ function Home() {
   return (
     <>
       <section className="portfolio-hero" aria-labelledby="profile-name">
-        <LiftScene />
         <div className="folio-width">
           <div className="intro">
             <div className="location">
               <MapPin />
               Abu Dhabi, UAE
             </div>
-            <h1 id="profile-name" aria-label="Rakhil TP.">
+            <h1 id="profile-name">
               Rakhil <span>TP</span>
             </h1>
             <p className="position">Appointed Person for Lifting Operations</p>
             <p className="summary">
               I’m a mechanical engineer and certified lifting supervisor with
-              over 10 years in the UAE oil and gas industry.
+              over 10 years of experience in UAE oil and gas.
             </p>
             <div className="hero-links">
               <a className="primary" href="#contact">
@@ -290,6 +298,7 @@ function Home() {
             </div>
           </div>
         </div>
+        <LiftScene />
       </section>
       <div className="profile-strip">
         <ul className="folio-width">

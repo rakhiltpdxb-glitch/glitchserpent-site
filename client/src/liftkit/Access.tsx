@@ -163,8 +163,8 @@ export default function Access({
                   : reset
                     ? "Choose a new password for your account."
                     : signingUp
-                      ? "Request access to the lifting plan workspace."
-                      : "Sign in to your LiftKit Engineering account."}
+                      ? "Request access to LiftKit."
+                      : "Sign in to your LiftKit workspace."}
               </p>
               <form key={screen} onSubmit={submit}>
                 <fieldset disabled={busy}>
@@ -219,8 +219,8 @@ export default function Access({
                           required
                           placeholder={
                             signingUp || reset
-                              ? "At least 12 characters"
-                              : "Enter your password"
+                              ? "12+ characters"
+                              : "Enter password"
                           }
                         />
                         <button

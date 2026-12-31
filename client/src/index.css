@@ -170,19 +170,51 @@ label {
   border-radius: 8px;
   line-height: 1.55;
 }
+/* Recovery links stay available if the application bundle fails to start. */
+#root:not(:empty) + #startup {
+  display: none;
+}
+#startup,
 .loading {
   min-height: 100svh;
   display: grid;
-  place-items: center;
-  color: var(--muted);
+  align-content: center;
+  justify-items: center;
+  background: #061220;
+  color: white;
+  padding: 24px;
+  gap: 20px;
+  text-align: center;
+}
+#startup p {
+  color: #d1dce7;
+}
+#startup a {
+  font-size: inherit;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (scripting: enabled) {
+  #startup > * {
+    animation: reveal-startup 0s 1s backwards;
+  }
+}
+@keyframes reveal-startup {
+  from {
+    color: transparent;
+    visibility: hidden;
+  }
 }
 /* Access */
-body:has(.access[open]) {
+body:has(dialog[open]) {
   overflow: hidden;
 }
 dialog.access {
+  --inset: clamp(18px, 5.5vw, 32px);
   width: min(460px, 94%);
-  max-height: 92svh;
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
   padding: 0;
   border: none;
 }
@@ -196,7 +228,7 @@ dialog.access {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 22px 16px 32px;
+  padding: 16px calc(var(--inset) - 10px) 16px var(--inset);
 }
 .access-heading .brand {
   font-size: 20px;
@@ -251,7 +283,7 @@ dialog.access {
   background: var(--gold);
 }
 .gate {
-  padding: 30px 32px 22px;
+  padding: 30px var(--inset) 22px;
 }
 .auth h2 {
   font-size: 32px;
@@ -868,7 +900,7 @@ dialog input[type="file"] {
 }
 @media (max-width: 760px) {
   .access-heading {
-    padding: 12px 14px 12px 22px;
+    padding-block: 12px;
   }
   .eyebrow {
     font-size: 10px;
@@ -879,10 +911,10 @@ dialog input[type="file"] {
     height: 2px;
   }
   .gate {
-    padding: 24px 6% 20px;
+    padding-block: 24px 20px;
   }
   .auth h2 {
-    font-size: 32px;
+    font-size: clamp(26px, 8vw, 32px);
   }
   .auth p {
     font-size: 14px;
@@ -1091,6 +1123,57 @@ dialog input[type="file"] {
     font-size: 13px;
   }
   .auth-options {
+    gap: 5px;
+  }
+}
+
+/* Keep the account actions in reach on shorter screens and at high zoom. */
+@media (max-height: 740px) {
+  .access-heading {
+    padding-block: 8px;
+  }
+  .gate {
+    padding-block: 18px;
+  }
+  .auth h2 {
+    font-size: 26px;
+  }
+  .auth p {
+    margin: 6px 0 16px;
+    font-size: 14px;
+  }
+  .auth fieldset {
+    gap: 14px;
+  }
+  .auth .field {
+    min-height: 46px;
+    margin-top: 5px;
+  }
+  .auth .field input {
+    height: 44px;
+  }
+  .auth .primary {
+    min-height: 46px;
+    margin-top: 2px;
+  }
+  .switch {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .approval {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .auth .field {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .auth .reveal {
+    margin-right: -8px;
+  }
+  .approval {
+    font-size: 11.5px;
     gap: 5px;
   }
 }

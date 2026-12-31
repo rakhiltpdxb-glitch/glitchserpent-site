@@ -37,6 +37,8 @@ private lifting repository disconnected until the owner requests integration.
 - [x] Test the crane controls and note placement in Chromium from 320 to 2560 px. Check touch, keyboard, reduced motion, portfolio navigation and both LiftKit workflows with simulated accounts.
 - [x] Move About, Experience and Credentials to separate public pages. Keep Contact on the homepage and support bookmarks to the former sections.
 - [x] Verify desktop and mobile menus, direct links, refresh, browser history, keyboard navigation, CV downloads, expandable role details and return to Contact. Exercise signup, login, owner approval and the workspace from the new pages with simulated accounts.
+- [x] Align the portfolio header, homepage introduction, experience timeline and contact section. Keep the introduction above the crane on phones and fit account forms to short screens.
+- [x] Check all four public pages and both account dialogs at 43 widths from 320 to 2560 px. Test Contact from each page in landscape and portrait, the CV link, keyboard controls and the startup fallback with JavaScript disabled.
 
 For every release, verify both GitHub checks and the Cloudflare Pages check for
 the latest main commit. Confirm the homepage, /about, /experience, /credentials,
