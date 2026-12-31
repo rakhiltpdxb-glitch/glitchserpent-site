@@ -12,7 +12,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 export default function Library() {
   const id = new URLSearchParams(useSearch()).get("lesson") ?? "";
   const current = bySlug.get(id);
-  const [chapter, setChapter] = useState((current?.chapter ?? 7) - 1);
+  const [chapter, setChapter] = useState((current?.chapter ?? 1) - 1);
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
   const matches = term ? searchLessons(term) : chapters[chapter];

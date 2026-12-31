@@ -15,7 +15,7 @@ Keep the Cloudflare Pages single-page app fallback so direct links and
 refreshes reach the React app. The API route remains separate.
 
 Both headings above the eight featured lessons link to the public `/learning`
-library. The library opens on Calculations. Each card links to four slides at
+library. The library opens on Chapter 1 (Getting started). Each card links to four slides at
 `/learning?lesson=<slug>`. Readers can use the buttons, arrow keys or swipes.
 The lesson title determines its URL. Keep existing URLs in mind when renaming
 a title. Search and quiz answers stay in memory.
