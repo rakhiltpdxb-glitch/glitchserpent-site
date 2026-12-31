@@ -440,3 +440,22 @@
     transform: translateY(10px);
   }
 }
+
+@media (min-width: 961px) and (aspect-ratio > 6/5) {
+  .scene-art,
+  .scene-targets {
+    width: var(--panorama);
+    left: auto;
+    right: 0;
+    translate: 0 -50%;
+  }
+  .scene-art {
+    mask-image: linear-gradient(to right, transparent, black 31%);
+  }
+  .boom .point-note {
+    width: min(280px, calc(var(--panorama) * 0.337 - 44px));
+  }
+  .tracks .point-note {
+    translate: -58% 0;
+  }
+}

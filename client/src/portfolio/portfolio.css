@@ -890,3 +890,24 @@
     font-size: clamp(82px, 11vw, 135px);
   }
 }
+
+/* Share the introduction's width with the crane on landscape laptops. */
+@media (min-width: 961px) and (aspect-ratio > 6/5) {
+  .portfolio {
+    --strip-height: clamp(96px, 14svh, 120px);
+  }
+  .portfolio-hero {
+    --panorama: clamp(870px, 80vw, 1660px);
+  }
+  .portfolio-hero .folio-width {
+    min-height: clamp(
+      calc(var(--panorama) * 0.43),
+      calc(100svh - var(--bar-height) - var(--strip-height)),
+      calc(var(--panorama) * 856 / 1838)
+    );
+    padding-block: clamp(24px, 3svh, 40px);
+  }
+  .portfolio-hero h1 {
+    font-size: clamp(84px, 8.6vw, 148px);
+  }
+}
