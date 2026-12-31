@@ -171,10 +171,8 @@ export default function Library() {
               </div>
             )}
             <p className="library-source">
-              Study notes based on Nagarajan Subbaiah’s{" "}
-              <cite>Appointed Person for Lifting Operations</cite>. Examples are
-              illustrative. Check current requirements with a competent lifting
-              professional.
+              Examples are illustrative. Check current requirements with a
+              competent lifting professional.
             </p>
           </div>
         </div>

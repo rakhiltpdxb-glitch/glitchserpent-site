@@ -81,9 +81,8 @@ function Note({
           Open lesson slides <ArrowRight />
         </Link>
         <small>
-          Further reading · Nagarajan Subbaiah,{" "}
-          <cite>Appointed Person for Lifting Operations</cite>,{" "}
-          {/^\d+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}. For
+          Further reading · <cite>Appointed Person for Lifting Operations</cite>
+          , {/^\d+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}. For
           learning only.
         </small>
       </div>

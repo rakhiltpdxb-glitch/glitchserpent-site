@@ -267,8 +267,7 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
           <p>
             <BookOpen />
             <span>
-              Nagarajan Subbaiah ·{" "}
-              <cite>Appointed Person for Lifting Operations</cite>,{" "}
+              Source · <cite>Appointed Person for Lifting Operations</cite>,{" "}
               {/^[0-9]+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}
             </span>
           </p>
