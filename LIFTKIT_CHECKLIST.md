@@ -23,8 +23,8 @@ until the owner explicitly requests engine integration.
 - [x] Add full-plan entry, PDF, Excel and Word uploads for a drawing only, review and separate result downloads.
 - [x] Add a same-origin API boundary that remains offline without a private service binding.
 - [x] Verify both workflows on phone and desktop layouts with simulated accounts and PDF responses. Check offline review, no automatic uploads, download counts, failed requests and clearing old results after edits.
-- [x] Run the Pages Function in a local Workers simulator against test doubles. Verify both routes, approval and output filtering. Add eight automated API tests, including revocation during rendering.
-- [x] Record the proposed private service contract and provisional limits in LIFTKIT.md. The upload interface currently assumes one PDF, .xlsx or .docx file up to 10 MiB.
+- [x] Run the Pages Function in a local Workers simulator against test doubles. Verify both routes, approval and output filtering. Check revocation during rendering, the 40 MiB upload limit and multi-block Office directories.
+- [x] Record the proposed private service contract and provisional limits in LIFTKIT.md. The upload interface currently assumes one PDF, .xlsx or .docx file up to 40 MiB.
 
 ## Live setup deferred by owner
 

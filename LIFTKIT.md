@@ -10,7 +10,7 @@ static crane illustration are unchecked and must never be used to perform a lift
   name, crane model, rigging and positive load weight (metric tonnes), working
   radius and boom length (metres). The requested outputs are a lifting drawing,
   a calculation report and the full plan containing both, each as a PDF.
-- **Upload plan** accepts one PDF, Excel (.xlsx) or Word (.docx) file up to 10 MiB.
+- **Upload plan** accepts one PDF, Excel (.xlsx) or Word (.docx) file up to 40 MiB.
   Selection, basic format checks, replacement, removal and review happen
   locally. The intended result is one drawing PDF only. This file is separate
   from equipment JSON and saved drafts.
@@ -117,7 +117,7 @@ Service Binding. Never put the engine URL, code, keys or load charts in Vite.
 | Browser POST body | Private service route | Required PDF parts |
 | --- | --- | --- |
 | `application/json` with exactly the six fields in [plan](shared/liftkit.ts), up to 8 KiB | POST /full | drawing, report, full |
-| PDF, XLSX or DOCX binary with its [document MIME type](shared/planFiles.ts), up to 10 MiB | POST /drawing | drawing |
+| PDF, XLSX or DOCX binary with its [document MIME type](shared/planFiles.ts), up to 40 MiB | POST /drawing | drawing |
 
 The proposed adapter must return HTTP 200 and `multipart/form-data` with a
 boundary, exactly one file per required part, each `application/pdf`, up to

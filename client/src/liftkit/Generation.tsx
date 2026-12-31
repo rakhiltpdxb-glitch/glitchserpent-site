@@ -19,6 +19,7 @@ import type { Draft } from "@shared/liftkit";
 import {
   looksLikePlan,
   maxPlanBytes,
+  maxPlanMiB,
   planAccept,
   planFileType,
 } from "@shared/planFiles";
@@ -235,7 +236,7 @@ export function PlanUpload({
       if (!type)
         throw new Error("Choose a PDF, Excel (.xlsx) or Word (.docx) plan.");
       if (plan.size > maxPlanBytes)
-        throw new Error("Choose a plan up to 10 MB.");
+        throw new Error(`Choose a plan up to ${maxPlanMiB} MB.`);
       if (!(await looksLikePlan(plan, type)))
         throw new Error(
           "This file is incomplete or unsupported. Export a new PDF, .xlsx or .docx file without a password or macros."
@@ -308,7 +309,9 @@ export function PlanUpload({
             <strong>
               {checking ? "Checking file…" : "Drop your plan here"}
             </strong>
-            <span>PDF, Excel (.xlsx) or Word (.docx) · Up to 10 MB</span>
+            <span>
+              PDF, Excel (.xlsx) or Word (.docx) · Up to {maxPlanMiB} MB
+            </span>
             <button
               className="secondary"
               disabled={checking}

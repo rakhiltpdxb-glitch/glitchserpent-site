@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequest } from "../functions/api/liftkit";
-import { maxPlanBytes, planFileType, planTypes } from "../shared/planFiles";
+import {
+  looksLikePlan,
+  maxPlanBytes,
+  planFileType,
+  planTypes,
+} from "../shared/planFiles";
 
 const plan = {
   name: "Example",
@@ -134,11 +139,32 @@ test("an incomplete draft, unknown fields or invalid file never reach the render
   }
   assert.equal((await send(request(pdf, "text/plain"))).status, 415);
   assert.equal((await send(request("invalid", "application/pdf"))).status, 400);
-  assert.equal(
-    (await send(request("a".repeat(maxPlanBytes + 1), "application/pdf")))
-      .status,
-    413
-  );
+  assert.equal(forwarded.length, 0);
+});
+
+test("plans up to 40 MiB reach the drawing service and one extra byte is rejected", async t => {
+  const { send, forwarded, service } = fixture(t);
+  service.response = () => results("drawing");
+  const mib = 1024 * 1024;
+  const block = new Blob([new Uint8Array(mib)]);
+  function sizedPdf(size: number) {
+    return new Blob([
+      "%PDF-1.7\n",
+      ...Array(size - 1).fill(block),
+      block.slice(0, mib - 14),
+      "%%EOF",
+    ]);
+  }
+  assert.equal(maxPlanBytes, 40 * mib);
+  for (const size of [30, 40]) {
+    const source = sizedPdf(size);
+    assert.equal(source.size, size * mib);
+    assert.equal((await send(request(source, planTypes.pdf))).status, 200);
+    assert.equal((await forwarded.pop()!.blob()).size, source.size);
+  }
+  const oversize = new Blob([sizedPdf(40), " "]);
+  assert.equal(await looksLikePlan(oversize, planTypes.pdf), false);
+  assert.equal((await send(request(oversize, planTypes.pdf))).status, 413);
   assert.equal(forwarded.length, 0);
 });
 
@@ -290,4 +316,21 @@ test("reject unsupported, mislabeled and incomplete Office plans before renderin
     assert.equal((await send(request(source, planTypes.docx))).status, 400);
   assert.equal((await send(request(sheet, "application/zip"))).status, 415);
   assert.equal(forwarded.length, 0);
+});
+
+test("check all Office directory blocks without reading the full archive", async () => {
+  const paths = Array.from(
+    { length: 2500 },
+    (_, i) => "xl/media/image" + i + ".png"
+  );
+  const sheet = office(...paths, "xl/workbook.xml");
+  assert.ok(sheet.size > 256 * 1024);
+  assert.equal(await looksLikePlan(sheet, planTypes.xlsx), true);
+  assert.equal(
+    await looksLikePlan(
+      office(...paths, "xl/workbook.xml", "xl/vbaProject.bin"),
+      planTypes.xlsx
+    ),
+    false
+  );
 });
