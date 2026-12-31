@@ -1,0 +1,418 @@
+/* The panorama, the drawing, and the control points share a single coordinate system. */
+.lift-scene {
+  position: absolute;
+  inset: 0;
+  background: #061220;
+  overflow: hidden;
+}
+.scene-art,
+.scene-targets {
+  position: absolute;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 1838 / 856;
+  bottom: 0;
+  right: 0;
+}
+.scene-art > *,
+.scene-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scene-lights {
+  background:
+    radial-gradient(
+      ellipse 10% 8% at 56.7% 80.4%,
+      #ffae4344 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle at 80.7% 61.45%,
+      white 0,
+      #ffad22a6 0.24%,
+      #ffb01318 1%,
+      transparent 2%
+    ),
+    radial-gradient(
+      circle at 91.6% 57.2%,
+      #ffd467 0,
+      #ff8e003d 0.5%,
+      transparent 2%
+    );
+  mix-blend-mode: screen;
+}
+/* Slide a window over the print. The inverse transform keeps the drawing fixed. */
+.scene-plan {
+  transform: translateX(100%);
+  overflow: hidden;
+}
+.scene-print {
+  height: 100%;
+  transform: translateX(-100%);
+  background-color: #082641;
+  background-image:
+    linear-gradient(#5699c428 1px, transparent 1px),
+    linear-gradient(90deg, #5699c428 1px, transparent 1px),
+    radial-gradient(ellipse at 80% 60%, #174975, transparent 62%);
+  background-size:
+    26px 26px,
+    26px 26px,
+    100% 100%;
+}
+.lift-scene[data-drawing="true"] :is(.scene-plan, .scene-print) {
+  transform: translateX(0);
+}
+.scene-plan::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 18px;
+  background: linear-gradient(
+    90deg,
+    #ccfaff,
+    #b1e5ff80 2px,
+    #82d5ff0f 11px,
+    transparent 18px
+  );
+}
+.lift-scene[data-drawing="true"] .scene-plan::after {
+  opacity: 0;
+}
+.scene-guides {
+  color: #ffda8c;
+  opacity: 0.55;
+}
+.lift-scene[data-drawing="true"] .scene-guides {
+  color: #bde5ff;
+  opacity: 0.85;
+}
+.lift-scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #04101ef5 0%,
+      #071522df 17%,
+      #071521bb 33%,
+      #07152245 47%,
+      transparent 56%
+    ),
+    linear-gradient(
+      0deg,
+      #06121f90 0%,
+      transparent 22%,
+      transparent 88%,
+      #06122099 100%
+    );
+}
+.scene-targets {
+  z-index: 1;
+}
+.lift-point {
+  position: absolute;
+  translate: -50% -50%;
+}
+.lift-point.boom {
+  left: 66.3%;
+  top: 35.7%;
+}
+.lift-point.rigging {
+  left: 54.65%;
+  top: 51%;
+}
+.lift-point.tracks {
+  left: 83.8%;
+  top: 85%;
+}
+.lift-point button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  color: #ffcd4b;
+  border-radius: 50%;
+}
+.lift-point button:before,
+.lift-point button:after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1.4px solid var(--gold);
+  background: #041423d9;
+  box-shadow:
+    0 0 0 5px #04152344,
+    0 3px 17px #02102380;
+}
+.lift-point button:after {
+  background: none;
+  inset: 4px;
+  opacity: 0.62;
+  box-shadow: none;
+}
+.lift-point button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.3;
+}
+.lift-point button:is(:hover, [aria-expanded="true"]) {
+  color: #061524;
+}
+.lift-point button:is(:hover, [aria-expanded="true"]):before {
+  background: var(--gold);
+}
+.lift-point button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.lift-point:has(> [aria-expanded="true"]) {
+  z-index: 2;
+}
+.point-note {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 18px 20px;
+  width: min(280px, 68vw);
+  color: white;
+  background: #061628f5;
+  border: 1px solid #ffffff42;
+  border-radius: 10px;
+  box-shadow: 0 14px 44px #0413227a;
+}
+.boom .point-note,
+.rigging .point-note {
+  bottom: auto;
+  top: 50%;
+  left: calc(100% + 6px);
+  translate: 0 -50%;
+}
+.boom .point-note {
+  width: min(280px, 28vw);
+}
+.rigging .point-note {
+  translate: 0 -18%;
+}
+.point-note strong {
+  color: var(--gold);
+  font-size: 16px;
+}
+.point-note p {
+  color: #dbe5f1;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.view-switch {
+  position: absolute;
+  z-index: 2;
+  top: clamp(24px, 2.8vw, 54px);
+  right: var(--folio-edge);
+  display: flex;
+  gap: 9px;
+  color: #f2f7fc;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  border-radius: 6px;
+  border: 1px solid #fcfdff55;
+  box-shadow: 0 4px 14px #02182d24;
+  padding: 0 14px;
+  height: 42px;
+  background: #091e31b8;
+  backdrop-filter: blur(12px);
+}
+.view-switch:hover {
+  border-color: #ffcc65;
+}
+.view-switch span {
+  padding: 3px;
+  display: block;
+  background: #8396a7a3;
+  border-radius: 18px;
+  width: 30px;
+  margin-left: 4px;
+}
+.view-switch span:after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+.view-switch[aria-pressed="true"] span {
+  background: var(--gold);
+}
+.view-switch[aria-pressed="true"] span:after {
+  transform: translateX(12px);
+  background: #071827;
+}
+@media (max-width: 960px) {
+  .point-note {
+    padding: 12px 14px;
+    max-width: 250px;
+  }
+  .point-note strong {
+    font-size: 14px;
+  }
+  .point-note p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .scene-art,
+  .scene-targets {
+    width: 106%;
+    right: -1%;
+  }
+  .view-switch {
+    top: 18px;
+    height: 38px;
+  }
+  .tracks .point-note {
+    translate: -70% 0;
+  }
+}
+@media (max-width: 760px) {
+  .lift-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1838 / 1584;
+  }
+  .scene-targets,
+  .scene-art {
+    width: 185%;
+    right: 0;
+    bottom: auto;
+    top: 0;
+  }
+  .lift-scene:after {
+    background: linear-gradient(
+      180deg,
+      #061220aa,
+      transparent 21%,
+      transparent 79%,
+      #061220 100%
+    );
+  }
+  .view-switch {
+    top: 12px;
+    height: 36px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .view-switch svg {
+    width: 16px;
+  }
+  .view-switch span {
+    width: 26px;
+  }
+  .view-switch span:after {
+    width: 10px;
+    height: 10px;
+  }
+  .view-switch[aria-pressed="true"] span:after {
+    transform: translateX(10px);
+  }
+  .lift-point button:before {
+    inset: 10px;
+  }
+  .lift-point button:after {
+    inset: 6px;
+  }
+  .lift-point button svg {
+    width: 15px;
+  }
+  .boom .point-note {
+    width: 50vw;
+    translate: 0 -28%;
+  }
+  .rigging .point-note {
+    translate: 0 -19%;
+  }
+  .tracks .point-note {
+    width: 50vw;
+    translate: -45% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-plan,
+  .scene-print {
+    transition: transform 0.88s cubic-bezier(0.72, 0, 0.21, 1);
+  }
+  .scene-plan::after {
+    transition: opacity 0.16s;
+  }
+  .lift-scene[data-drawing="true"] .scene-plan::after {
+    transition-delay: 0.72s;
+  }
+  .scene-lights {
+    animation: work-lights 2.4s ease-in-out 2 alternate;
+  }
+  .lift-point button:after {
+    animation: ping-ring 1.6s ease-out 2;
+  }
+  .rigging button:after {
+    animation-delay: 0.85s;
+  }
+  .tracks button:after {
+    animation-delay: 1.65s;
+  }
+  .lift-point button svg,
+  .view-switch span:after {
+    transition: transform 0.25s;
+  }
+  .lift-point button:before,
+  .view-switch span {
+    transition: background-color 0.25s;
+  }
+  .point-note {
+    animation: note-in 0.18s ease-out both;
+  }
+  .scene-guides {
+    animation: guide-in 0.9s ease-out;
+  }
+}
+@keyframes work-lights {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

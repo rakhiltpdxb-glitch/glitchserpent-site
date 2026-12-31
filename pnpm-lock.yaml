@@ -22,6 +22,9 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/barlow-condensed':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.64.0(react@19.2.1))
@@ -687,6 +690,9 @@ packages:
 
   '@fontsource-variable/manrope@6.0.0':
     resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
+
+  '@fontsource/barlow-condensed@6.0.2':
+    resolution: {integrity: sha512-aUEP1DM6ot/sG3wNwPseY0nNSoxZgDehH8K1sCXFWqEGJ1J+7gk0hLI5QIbjhGOAiVHTlweMaEtqg1ZpJamwKQ==}
 
   '@hookform/resolvers@5.2.2':
     resolution: {integrity: sha512-A/IxlMLShx3KjV/HeTcTfaMxdwy690+L/ZADoeaTltLx+CVuzkeVIPuybK3jrRfw7YZnmdKsVVHAlEPIAEUNlA==}
@@ -3988,6 +3994,8 @@ snapshots:
   '@fontsource-variable/inter@6.0.1': {}
 
   '@fontsource-variable/manrope@6.0.0': {}
+
+  '@fontsource/barlow-condensed@6.0.2': {}
 
   '@hookform/resolvers@5.2.2(react-hook-form@7.64.0(react@19.2.1))':
     dependencies:

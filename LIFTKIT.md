@@ -8,10 +8,16 @@ static crane illustration are unchecked and must never be used to perform a lift
 
 Signed-out visitors see Rakhil TP’s professional profile, career history,
 credentials and contact information. Edit `client/src/portfolio/Portfolio.tsx`
-to update the page. The portrait comes from the CV. The crane panorama is an
-illustration. Only the public copy of the CV belongs in
+to update the page. The portrait comes from the CV. Only the public copy of the CV belongs in
 `client/pages/Rakhil-TP-CV.pdf`. Keep the original attachment, private contact
 details and telephone links out of the public build.
+
+The Blueprint switch in `client/src/portfolio/LiftScene.tsx` reveals a line
+drawing of the same crane. The panorama, drawing and three interactive points
+share an 1838 × 856 frame. Keep them aligned when changing `heavy-lift.webp`,
+`crawler.svg` or `scene.css`. These illustrations describe Rakhil’s work.
+They use no private engine data and cannot be used for lift planning.
+The controls also work with a keyboard and with reduced motion enabled.
 
 **Log in** and **Sign up** open LiftKit’s account dialogs. Verified, approved
 users enter the workspace directly, including on a session refresh. Signing out

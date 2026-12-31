@@ -33,6 +33,8 @@ private lifting repository disconnected until the owner requests integration.
 - [x] Put Log in and Sign up at the top and verify approved users go directly to LiftKit.
 - [x] Check desktop and phone layouts, navigation, CV download and privacy. Test authentication, approval, recovery, sign-out, draft editing and both plan flows with simulated accounts and engine responses.
 - [x] Integrate the latest equipment PDF workflow. Run type checking, the production build, 13 automated tests and the isolated database permissions suite.
+- [x] Add an interactive crane panorama and matching Blueprint view, three notes on lifting operations, a career timeline and motion that respects device preferences.
+- [x] Test the crane controls and note placement in Chromium from 320 to 2560 px. Check touch, keyboard, reduced motion, portfolio navigation and both LiftKit workflows with simulated accounts.
 
 For every release, verify both GitHub checks and the Cloudflare Pages check for
 the latest main commit. Confirm the homepage, public CV, login and signup on

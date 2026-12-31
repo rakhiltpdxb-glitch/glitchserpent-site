@@ -3,9 +3,11 @@ import {
   ArrowUp,
   ArrowUpRight,
   BadgeCheck,
-  BriefcaseBusiness,
+  HardHat,
   Check,
-  ChevronRight,
+  ShieldCheck,
+  BookOpen,
+  Award,
   Copy,
   Download,
   Factory,
@@ -18,13 +20,15 @@ import {
 } from "lucide-react";
 import { Brand } from "../liftkit/Brand";
 import portrait from "./rakhil.jpg";
+import crane from "../liftkit/crane.svg";
+import LiftScene from "./LiftScene";
 import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
 const sections = ["Home", "About", "Experience", "Credentials", "Contact"];
 const facts = [
   {
-    icon: BriefcaseBusiness,
+    icon: HardHat,
     title: "10+ years",
     detail: "UAE oil & gas experience",
   },
@@ -81,26 +85,30 @@ const roles = [
 
 const credentials = [
   [
+    GraduationCap,
     "Education",
     "B.E. in Mechanical Engineering",
     "2009 – 2013 · UAE MOFA attestation and MOHESR equivalency certification.",
   ],
   [
+    Award,
     "Certifications",
     "APLO & Lifting Supervisor",
     "Certified Appointed Person for Lifting Operations and Lifting Supervisor.",
   ],
   [
+    BookOpen,
     "Heavy lifting",
     "Larsen & Toubro",
     "Strategies for Heavy Lifting Specialization and Concepts of Heavy Lifting, completed through Coursera in March 2026.",
   ],
   [
+    ShieldCheck,
     "Field safety",
     "HSE training",
     "H₂S Awareness Level 2, confined space entry, safe boat travel, basic firefighting, first aid and ADNOC Safe Driving.",
   ],
-];
+] as const;
 
 type Props = { openAccess: (screen: "login" | "signup") => void };
 
@@ -147,7 +155,7 @@ function Navigation({ openAccess }: Props) {
   return (
     <header
       ref={header}
-      className="portfolio-header"
+      className={"portfolio-header" + (active !== "Home" ? " scrolled" : "")}
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) {
           setExpanded(false);
@@ -271,19 +279,38 @@ function Contact() {
 }
 
 export default function Portfolio({ openAccess }: Props) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!root.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("arrived");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.06 }
+    );
+    root.current
+      .querySelectorAll(".folio-section, .roles article, .contact-main")
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="portfolio" id="home">
+    <div ref={root} className="portfolio" id="home">
       <Navigation openAccess={openAccess} />
       <main>
         <section className="portfolio-hero" aria-labelledby="profile-name">
+          <LiftScene />
           <div className="folio-width">
             <div className="intro">
               <div className="location">
                 <MapPin />
                 Abu Dhabi, UAE
               </div>
-              <h1 id="profile-name">
-                Rakhil TP<span>.</span>
+              <h1 id="profile-name" aria-label="Rakhil TP.">
+                Rakhil <span>TP</span>
               </h1>
               <p className="position">
                 Appointed Person for Lifting Operations
@@ -355,9 +382,10 @@ export default function Portfolio({ openAccess }: Props) {
         </section>
         <section id="experience">
           <div className="folio-width folio-section split-section">
-            <div>
+            <div className="career-heading">
               <span className="eyebrow">Career</span>
               <h2>Experience</h2>
+              <img src={crane} alt="" loading="lazy" width="460" height="205" />
             </div>
             <div className="roles">
               {roles.map(role => (
@@ -387,10 +415,10 @@ export default function Portfolio({ openAccess }: Props) {
             </a>
           </div>
           <div className="credentials-list">
-            {credentials.map(([category, name, description]) => (
+            {credentials.map(([Icon, category, name, description]) => (
               <div key={category}>
                 <span>
-                  <ChevronRight />
+                  <Icon />
                   {category}
                 </span>
                 <div>
