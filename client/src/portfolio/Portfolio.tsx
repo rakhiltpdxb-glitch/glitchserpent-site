@@ -20,6 +20,7 @@ import {
 import { Brand } from "../liftkit/Brand";
 import { About, Experience, Credentials } from "./ProfilePages";
 import LiftScene from "./LiftScene";
+import Learning from "./Learning";
 import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
@@ -312,6 +313,7 @@ function Home() {
           ))}
         </ul>
       </div>
+      <Learning />
     </>
   );
 }
