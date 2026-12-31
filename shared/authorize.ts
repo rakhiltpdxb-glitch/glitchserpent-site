@@ -3,9 +3,32 @@ export type AuthEnv = {
   VITE_SUPABASE_PUBLISHABLE_KEY?: string;
 };
 
+export const privateHeaders = {
+  "Cache-Control": "private, no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Content-Security-Policy":
+    "default-src 'none'; frame-ancestors 'none'; sandbox",
+  "Strict-Transport-Security": "max-age=31536000",
+};
+
 export async function authorize(request: Request, env: AuthEnv) {
+  // Browser clients use only same-origin fetch. Headers may be absent
+  // outside browsers, so the bearer and database checks are still required.
+  const site = request.headers.get("Sec-Fetch-Site");
+  const origin = request.headers.get("Origin");
+  if (
+    (site !== null && site !== "same-origin") ||
+    (origin !== null && origin !== new URL(request.url).origin)
+  )
+    return 403;
   const authorization = request.headers.get("Authorization");
-  if (!authorization?.match(/^Bearer [^\s]+$/i)) return 401;
+  if (
+    !authorization ||
+    authorization.length > 8192 ||
+    !/^Bearer [a-z0-9._~-]+$/i.test(authorization)
+  )
+    return 401;
   const url = env.VITE_SUPABASE_URL?.replace(/\/$/, "");
   const apikey = env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (

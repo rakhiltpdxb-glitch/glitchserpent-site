@@ -98,7 +98,7 @@ function Members() {
     setBusy(true);
     setError("");
     try {
-      if (member && status) await decide(member.id, status);
+      if (member && status) await decide(member, status);
       setMembers(await listMembers());
     } catch (e) {
       setError(message(e));
@@ -124,11 +124,14 @@ function Members() {
       {members?.map(member => (
         <div key={member.id} className="member">
           <div className="line">
-            <strong>{member.name}</strong>
+            <strong>
+              <bdi>{member.name}</bdi>
+            </strong>
             <small>{member.verified ? member.status : "Unverified"}</small>
           </div>
           <p>
-            {member.email} · {new Date(member.created).toLocaleDateString()}
+            <bdi>{member.email}</bdi> ·{" "}
+            {new Date(member.created).toLocaleDateString()}
           </p>
           <div className="buttons">
             {member.status === "approved" ? (

@@ -1,4 +1,8 @@
-import { authorize, type AuthEnv } from "../../shared/authorize";
+import {
+  authorize,
+  privateHeaders as headers,
+  type AuthEnv,
+} from "../../shared/authorize";
 import {
   completePlan,
   outputs,
@@ -17,10 +21,7 @@ import {
 type Env = AuthEnv & {
   LIFTKIT_ENGINE?: { fetch(request: Request): Promise<Response> };
 };
-const headers = {
-  "Cache-Control": "private, no-store",
-  "X-Content-Type-Options": "nosniff",
-};
+
 function error(status: number) {
   return new Response(null, { status, headers });
 }

@@ -368,3 +368,61 @@ test("learning verifies each request without an engine and never caches lessons"
   profile.status = "denied";
   await read(403);
 });
+
+test("private APIs reject foreign browser origins before contacting Auth", async t => {
+  const { env } = fixture(t);
+  const { onRequest: learning } = await import("../functions/api/learning");
+  const calls = t.mock.method(globalThis, "fetch", async () =>
+    Response.error()
+  );
+  for (const handle of [learning, onRequest]) {
+    for (const [key, value, expected] of [
+      ["Origin", "https://other.example.org", 403],
+      ["Origin", "null", 403],
+      ["Sec-Fetch-Site", "cross-site", 403],
+      ["Sec-Fetch-Site", "same-site", 403],
+      ["Authorization", "Bearer " + "a".repeat(8200), 401],
+      ["Authorization", "Bearer one,two", 401],
+    ] as const) {
+      const req = request();
+      req.headers.set(key, value);
+      const response = await handle({ request: req, env });
+      assert.equal(response.status, expected);
+      assert.equal(
+        response.headers.get("cross-origin-resource-policy"),
+        "same-origin"
+      );
+      assert.equal(await response.text(), "");
+    }
+  }
+  assert.equal(calls.mock.callCount(), 0);
+});
+
+test("approved same-origin requests still reach the service", async t => {
+  const { send } = fixture(t);
+  const req = request(json);
+  req.headers.set("Origin", "https://example.org");
+  req.headers.set("Sec-Fetch-Site", "same-origin");
+  assert.equal((await send(req)).status, 200);
+});
+
+test("reject ambiguous Office paths and excessive declared expansion", async () => {
+  for (const path of [
+    "../file",
+    "/file",
+    "word\\file",
+    "word/../file",
+    "word/document.xml",
+  ]) {
+    assert.equal(
+      await looksLikePlan(office("word/document.xml", path), planTypes.docx),
+      false
+    );
+  }
+  const index = Buffer.from(await office("word/document.xml").arrayBuffer());
+  index.writeUInt32LE(
+    300 * 1024 * 1024,
+    index.indexOf(Buffer.from("PK\x01\x02")) + 24
+  );
+  assert.equal(await looksLikePlan(new Blob([index]), planTypes.docx), false);
+});

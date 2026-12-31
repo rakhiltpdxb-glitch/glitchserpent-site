@@ -94,10 +94,11 @@ export async function setPassword(password: string) {
     throw new Error("Use 12–128 characters.");
   const { error } = await db().auth.updateUser({ password });
   check(error);
-  await logout();
+  // Revoke refresh tokens on all devices after password recovery.
+  await logout("global");
 }
-export async function logout() {
-  const { error } = await db().auth.signOut({ scope: "local" });
+export async function logout(scope: "local" | "global" = "local") {
+  const { error } = await db().auth.signOut({ scope });
   check(error);
   sessionStorage.removeItem("liftkit-remember");
 }
@@ -153,14 +154,22 @@ export async function members(): Promise<Member[]> {
     created: Date.parse(row.created),
   }));
 }
-export async function decide(id: string, status: Member["status"]) {
-  const { error } = await db()
+export async function decide(member: Member, status: Member["status"]) {
+  const { data, error } = await db()
     .from("liftkit_profiles")
     .update({ status: decision.parse(status) })
-    .eq("id", id)
+    .eq("id", member.id)
+    .eq("email", member.email)
+    .eq("verified", member.verified)
+    .eq("status", member.status)
+    .eq("owner", false)
     .select("id")
-    .single();
+    .maybeSingle();
   check(error);
+  if (!data)
+    throw new Error(
+      "Access request changed. Refresh requests and review the account again."
+    );
 }
 export async function getEquipment(user_id: string) {
   const { data, error } = await db()

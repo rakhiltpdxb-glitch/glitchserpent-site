@@ -1,4 +1,8 @@
-import { authorize, type AuthEnv } from "../../shared/authorize";
+import {
+  authorize,
+  privateHeaders as headers,
+  type AuthEnv,
+} from "../../shared/authorize";
 import { course } from "../../client/src/portfolio/course";
 
 export async function onRequest({
@@ -8,10 +12,6 @@ export async function onRequest({
   request: Request;
   env: AuthEnv;
 }) {
-  const headers = {
-    "Cache-Control": "private, no-store",
-    "X-Content-Type-Options": "nosniff",
-  };
   try {
     const status =
       request.method === "GET" ? await authorize(request, env) : 405;

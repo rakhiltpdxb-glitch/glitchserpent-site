@@ -62,6 +62,16 @@ export async function looksLikePlan(file: Blob, type: PlanType) {
   )
     return false;
   const entries = tail.getUint16(record + 10, true);
+  // Bound work and declared expansion before handing off to the isolated
+  // renderer. It must independently enforce limits while decompressing.
+  if (
+    entries > 10000 ||
+    tail.getUint32(record + 4, true) !== 0 ||
+    tail.getUint16(record + 8, true) !== entries
+  )
+    return false;
+  const paths = new Set<string>();
+  let expanded = 0;
   const end = file.size - tail.byteLength + record;
   let offset = tail.getUint32(record + 16, true);
   if (offset + tail.getUint32(record + 12, true) !== end) return false;
@@ -86,7 +96,15 @@ export async function looksLikePlan(file: Blob, type: PlanType) {
       zip.getUint16(pos + 8, true) & 1
     )
       return false;
+    expanded += zip.getUint32(pos + 24, true);
     const length = zip.getUint16(pos + 28, true);
+    if (
+      !length ||
+      length > 1024 ||
+      expanded > 256 * 1024 * 1024 ||
+      ![0, 8].includes(zip.getUint16(pos + 10, true))
+    )
+      return false;
     const next =
       offset +
       46 +
@@ -95,6 +113,13 @@ export async function looksLikePlan(file: Blob, type: PlanType) {
       zip.getUint16(pos + 32, true);
     if (next > end) return false;
     const path = decoder.decode(new Uint8Array(zip.buffer, pos + 46, length));
+    if (
+      /^[\/]|[\\:\u0000-\u001f]/.test(path) ||
+      path.split("/").some(part => part === ".." || part === ".") ||
+      paths.has(path)
+    )
+      return false;
+    paths.add(path);
     if (/vbaproject\.bin$/i.test(path)) return false;
     if (path === "[Content_Types].xml") types = true;
     if (path === expected) document = true;
