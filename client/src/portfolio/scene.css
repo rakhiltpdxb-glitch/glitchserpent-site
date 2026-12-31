@@ -8,7 +8,7 @@
 .scene-art,
 .scene-targets {
   position: absolute;
-  width: min(100%, 1960px);
+  width: 100%;
   aspect-ratio: 1838 / 856;
   top: 50%;
   left: 50%;
@@ -257,11 +257,6 @@
   transform: translateX(12px);
   background: #071827;
 }
-@media (min-width: 1961px) {
-  .scene-art {
-    mask-image: linear-gradient(90deg, transparent, black 16% 94%, transparent);
-  }
-}
 @media (min-width: 761px) and (max-width: 901px) {
   .scene-art,
   .scene-targets {
@@ -296,12 +291,11 @@
     translate: -70% 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
   .lift-scene {
     position: relative;
     width: 100%;
     aspect-ratio: 1838 / 1584;
-    margin-top: 10px;
   }
   .scene-targets,
   .scene-art {
@@ -314,12 +308,29 @@
   .lift-scene:after {
     background: linear-gradient(
       180deg,
-      #061220,
-      transparent 18%,
-      transparent 85%,
-      #061220a6 100%
+      #061220aa,
+      transparent 21%,
+      transparent 79%,
+      #061220 100%
     );
   }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
+  .lift-scene {
+    aspect-ratio: 1838 / 1370;
+  }
+  .scene-art,
+  .scene-targets {
+    width: 160%;
+  }
+  .boom .point-note {
+    width: min(280px, 35vw);
+  }
+  .tracks .point-note {
+    translate: -50% 0;
+  }
+}
+@media (max-width: 760px) {
   .view-switch {
     top: 12px;
     height: 36px;

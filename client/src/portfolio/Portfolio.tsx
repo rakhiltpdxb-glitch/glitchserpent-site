@@ -46,14 +46,14 @@ const facts = [
   {
     icon: HardHat,
     title: "10+ years",
-    detail: "UAE oil & gas",
+    detail: "UAE oil & gas experience",
   },
   { icon: BadgeCheck, title: "Certified APLO", detail: "Lifting supervisor" },
   { icon: Factory, title: "ADNOC", detail: "Onshore & offshore" },
   {
     icon: GraduationCap,
-    title: "B.E.",
-    detail: "Mechanical engineering",
+    title: "B.E. Mechanical",
+    detail: "Engineering degree",
   },
 ];
 
@@ -237,7 +237,8 @@ function Contact() {
               Get in touch<span>.</span>
             </h2>
             <p>
-              Email me about lifting operations, engineering roles or LiftKit.
+              For lifting operations, engineering roles or questions about
+              LiftKit, send me an email.
             </p>
           </div>
           <div className="email-block">
@@ -273,19 +274,20 @@ function Home() {
   return (
     <>
       <section className="portfolio-hero" aria-labelledby="profile-name">
+        <LiftScene />
         <div className="folio-width">
           <div className="intro">
             <div className="location">
               <MapPin />
               Abu Dhabi, UAE
             </div>
-            <h1 id="profile-name">
+            <h1 id="profile-name" aria-label="Rakhil TP.">
               Rakhil <span>TP</span>
             </h1>
             <p className="position">Appointed Person for Lifting Operations</p>
             <p className="summary">
               I’m a mechanical engineer and certified lifting supervisor with
-              over 10 years of experience in UAE oil and gas.
+              over 10 years in the UAE oil and gas industry.
             </p>
             <div className="hero-links">
               <a className="primary" href="#contact">
@@ -298,7 +300,6 @@ function Home() {
             </div>
           </div>
         </div>
-        <LiftScene />
       </section>
       <div className="profile-strip">
         <ul className="folio-width">

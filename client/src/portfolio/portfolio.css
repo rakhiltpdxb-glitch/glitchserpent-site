@@ -137,9 +137,9 @@
 .portfolio-hero .folio-width {
   /* Keep the four qualifications in view on laptop screens. */
   min-height: clamp(
-    clamp(440px, 41.5vw, 804px),
+    max(440px, 41.5vw),
     calc(100svh - var(--bar-height) - var(--strip-height)),
-    min(45.5vw, 864px)
+    45.5vw
   );
   position: relative;
   z-index: 2;
@@ -257,10 +257,10 @@
   border-block: 1px solid #ffffff1f;
 }
 .profile-strip ul {
-  --column-gap: clamp(30px, 5.6vw, 94px);
+  --column-gap: clamp(30px, 4vw, 72px);
   display: grid;
   list-style: none;
-  grid-template-columns: repeat(3, 1fr) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 var(--column-gap);
   min-height: calc(var(--strip-height) - 2px);
   align-content: center;
@@ -322,12 +322,7 @@
   margin-top: 15px;
 }
 #contact {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, #061220fa, #061220ce 100%),
-    url("./refinery.webp") right 83% / cover;
+  background: #061220;
   color: white;
 }
 .contact-main {
@@ -340,10 +335,6 @@
 }
 .email-block {
   gap: 16px;
-  background: #071828ba;
-  padding: 12px 12px 12px 22px;
-  border-radius: 8px;
-  border: 1px solid #c8def13d;
   position: relative;
 }
 .email-block small {
@@ -368,8 +359,8 @@
   color: #c9d3df;
   width: 44px;
   height: 44px;
-  background: #ffffff0f;
-  border-radius: 5px;
+  border: 1px solid #ffffff35;
+  border-radius: 6px;
 }
 #contact a:hover,
 .email-block button:hover {
@@ -408,7 +399,7 @@
     gap: 20px;
   }
   .profile-strip ul {
-    --column-gap: 4vw;
+    --column-gap: 2.6vw;
   }
   .intro {
     width: 48%;
@@ -491,37 +482,37 @@
   .profile-strip li:nth-child(3)::before {
     display: none;
   }
-  .contact-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 26px;
-  }
 }
 @media (max-width: 760px) {
   .portfolio {
     --bar-height: 66px;
-    --folio-edge: 5.5vw;
   }
   .portfolio-nav {
-    gap: 10px;
+    gap: 12px;
   }
   .portfolio-nav .brand {
     font-size: 19px;
   }
   .account-links {
-    gap: 14px;
+    gap: 15px;
   }
   .account-links .primary {
-    min-height: 40px;
+    min-height: 38px;
     padding: 0 14px;
     gap: 5px;
   }
+  .account-links .menu-toggle {
+    width: 26px;
+  }
+  .portfolio {
+    --folio-edge: 5.5vw;
+  }
   .portfolio-hero .folio-width {
     min-height: 0;
-    padding: clamp(32px, 8vw, 52px) 0 0;
+    padding: 0 0 36px;
   }
   .portfolio-hero:before {
-    mask-image: linear-gradient(180deg, #000, transparent 60%);
+    mask-image: linear-gradient(0deg, #000, transparent 63%);
   }
   .intro {
     width: 100%;
@@ -535,59 +526,87 @@
     height: 16px;
   }
   .portfolio-hero h1 {
-    font-size: clamp(68px, 21vw, 112px);
-    margin-block: 9px 16px;
+    font-size: clamp(68px, 19vw, 110px);
+    margin: 9px 0 14px -2px;
   }
   .position {
-    font-size: clamp(17px, 4.65vw, 24px);
+    font-size: clamp(20px, 4.8vw, 26px);
+    max-width: 19em;
+    text-wrap: balance;
   }
   .summary {
-    margin-top: 12px;
+    margin-top: 15px;
     line-height: 1.6;
-    max-width: 33em;
+    width: 100%;
     text-wrap: pretty;
   }
   .hero-links {
-    width: min(100%, 380px);
+    display: flex;
+    width: 100%;
+    margin-top: 26px;
   }
-  .profile-strip strong {
-    font-size: clamp(20px, 3.3vw, 23px);
+  .hero-links a {
+    min-height: 48px;
+    padding: 0 15px;
   }
-  .profile-strip li span {
-    font-size: clamp(12px, 2vw, 14px);
-    margin-top: 5px;
+  .profile-strip ul {
+    gap: 24px 0;
+  }
+  .profile-strip li + li::before {
+    left: 0;
+    height: 100%;
+  }
+  .profile-strip li {
+    align-items: start;
+    gap: 10px;
+  }
+  .profile-strip li + li {
+    padding-left: 16px;
   }
   .profile-strip svg {
-    width: 28px;
-    height: 28px;
+    width: 25px;
+    height: 25px;
+  }
+  .profile-strip strong {
+    font-size: 21px;
+  }
+  .profile-strip li span {
+    font-size: 12px;
+    margin-top: 5px;
   }
   #contact h2 {
     font-size: 44px;
     margin-top: 12px;
   }
   #contact {
-    background-position: 70% bottom;
+    background:
+      linear-gradient(90deg, #061220f7, #061220b8),
+      url("./refinery.webp") 70% bottom / cover;
   }
+
   #contact p {
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.72;
   }
   .email-block {
-    width: min(100%, 380px);
-    padding: 8px 8px 8px 14px;
-    justify-content: space-between;
-    gap: 6px;
+    gap: 10px;
   }
   .email-block a {
-    font-size: clamp(15px, 4.4vw, 19px);
-    gap: 9px;
+    font-size: clamp(16px, 4.5vw, 21px);
+    gap: 10px;
   }
   .email-block button {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
   .contact-main {
-    padding-block: 42px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding-block: 52px;
+  }
+  .credit span {
+    text-wrap: balance;
   }
   .credit,
   .credit a {
@@ -596,26 +615,28 @@
 }
 @media (max-width: 510px) {
   .hero-links a {
-    padding: 0 5px;
+    padding: 0 8px;
+    gap: 7px;
+    flex: 1 1 auto;
   }
   .profile-strip li {
     display: block;
   }
-  .profile-strip li + li::before {
-    height: 100%;
+  .profile-strip li + li {
+    padding-left: 20px;
   }
   .profile-strip svg {
     display: block;
     margin-bottom: 10px;
   }
-  .credit-name {
-    display: block;
+  .profile-strip li span {
+    font-size: 11.5px;
   }
-  .credit-name::before {
-    content: none;
+  .profile-strip strong {
+    font-size: 21px;
   }
 }
-@media (max-width: 400px) {
+@media (max-width: 390px) {
   .portfolio-nav .brand {
     font-size: 17px;
   }
@@ -626,26 +647,31 @@
     display: none;
   }
   .account-links {
-    gap: 11px;
+    gap: 12px;
   }
   .account-links button,
   .hero-links a {
     font-size: 13px;
   }
   .hero-links {
-    gap: 10px;
+    gap: 9px;
   }
-}
-@media (max-width: 355px) {
+  .hero-links a {
+    gap: 5px;
+    padding: 0 6px;
+  }
+  .profile-strip li + li {
+    padding-left: 14px;
+  }
+  .profile-strip strong {
+    font-size: 20px;
+  }
   .profile-strip li span {
-    font-size: 11.5px;
-  }
-  .email-block a svg {
-    display: none;
+    font-size: 11px;
   }
 }
 /* Keep the contact address in view below the sticky header in landscape. */
-@media (max-height: 520px) {
+@media (max-height: 520px) and (max-width: 760px) {
   .contact-main {
     padding-block: 24px;
     gap: 18px;
@@ -663,7 +689,7 @@
     padding-block: 14px;
   }
 }
-@media (max-height: 520px) and (min-width: 680px) {
+@media (max-height: 520px) and (min-width: 680px) and (max-width: 760px) {
   .contact-main {
     flex-direction: row;
     align-items: center;
@@ -772,12 +798,95 @@
     transition: none;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .contact-main {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 65%;
-    }
+
+/* On larger screens the contact details share one footer row. */
+@media (min-width: 761px) {
+  .portfolio:has(#contact) {
+    background: #061220;
+  }
+  #contact .folio-width {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 26px;
+  }
+  .contact-main,
+  .credit {
+    padding: 0;
+    border: 0;
+    gap: clamp(18px, 2.4vw, 44px);
+  }
+  #contact .eyebrow,
+  #contact p {
+    display: none;
+  }
+  #contact h2 {
+    margin: 0;
+    font-size: clamp(25px, 2.1vw, 34px);
+  }
+  .email-block {
+    gap: 12px;
+  }
+  .email-block a {
+    font-size: clamp(16px, 1.28vw, 21px);
+    gap: 10px;
+    letter-spacing: -0.015em;
+  }
+  .email-block button {
+    width: 38px;
+    height: 38px;
+  }
+  .credit a {
+    min-height: 40px;
+    border-left: 1px solid #ffffff30;
+    padding-left: clamp(18px, 2.4vw, 44px);
+  }
+  .credit svg {
+    color: var(--gold);
+  }
+}
+@media (max-width: 1050px) {
+  .credit-name {
+    display: block;
+  }
+  .credit-name::before {
+    content: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .credit a {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+  .credit svg {
+    width: 22px;
+    height: 22px;
+  }
+  .credit {
+    font-size: 12px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1060px) {
+  .profile-strip li span {
+    font-size: 12px;
+  }
+}
+/* Let a portrait tablet use the full crane image above the introduction. */
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
+  .portfolio-hero .folio-width {
+    min-height: 0;
+    padding: 18px 0 44px;
+  }
+  .intro {
+    width: 100%;
+  }
+  .summary {
+    max-width: 35em;
+  }
+  .portfolio-hero h1 {
+    font-size: clamp(82px, 11vw, 135px);
   }
 }
