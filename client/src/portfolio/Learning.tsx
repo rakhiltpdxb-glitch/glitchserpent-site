@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Info, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Info, X } from "lucide-react";
 import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
 import { featured, lessonHref, type Lesson } from "./lessons";
@@ -180,8 +180,20 @@ export default function Learning({
             </Link>
           )}
         </h2>
+        {!heading && (
+          <div className="learning-intro">
+            <p>
+              Explore illustrated lessons, practise real-world scenarios and
+              take a short exam.
+            </p>
+            <Link className="primary learning-link" href="/learning">
+              <BookOpen aria-hidden="true" /> Open LiftKit Learning{" "}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        )}
         <div className="lesson-tools">
-          {!heading && <p>Explore the principles behind a lifting plan.</p>}
+          {!heading && <strong>Featured notes</strong>}
           <div>
             {heading && lessons.length > 1 && (
               <select
@@ -236,11 +248,11 @@ export default function Learning({
                 </Link>
               ) : (
                 <button
-                  aria-label={"Read note on " + l.title}
+                  aria-label={"Read this note on " + l.title}
                   aria-haspopup="dialog"
                   onClick={() => setActive(i)}
                 >
-                  Read note <ArrowRight />
+                  Read this note <ArrowRight />
                 </button>
               )}
             </article>

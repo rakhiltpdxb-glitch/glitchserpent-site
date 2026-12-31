@@ -157,20 +157,18 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
           id="portfolio-links"
           className={expanded ? "expanded" : ""}
         >
-          {pages
-            .filter(target => target.path !== "/learning")
-            .map(target => (
-              <Link
-                key={target.path}
-                href={target.path}
-                aria-current={
-                  page === target && !contactActive ? "page" : undefined
-                }
-                onClick={() => select(target)}
-              >
-                {target.label}
-              </Link>
-            ))}
+          {pages.map(target => (
+            <Link
+              key={target.path}
+              href={target.path}
+              aria-current={
+                page === target && !contactActive ? "page" : undefined
+              }
+              onClick={() => select(target)}
+            >
+              {target.label}
+            </Link>
+          ))}
           {home ? (
             <a
               href="#contact"

@@ -45,6 +45,14 @@ For every release, verify both GitHub checks and the Cloudflare Pages check for
 the latest main commit. Confirm the homepage, /about, /experience, /credentials,
 public CV, login and signup on https://glitchserpent.com after Pages finishes.
 
+## Public Learning update
+
+- [x] Start from the latest main. Preserve the 80 existing lessons and keep all private material out of the site.
+- [x] Add a clear Learning link in both menus, a gold library button and separate featured note actions.
+- [x] Add seven original illustrated practice scenarios, feedback and a scored self-assessment.
+- [x] Check 28 widths from 320 to 2560 px, touch and keyboard navigation, direct lesson links, search, feedback, scoring and retries.
+- [x] Verify the Pages build, type checking, 18 automated tests and the isolated database permissions suite. Check the Learning bundle and confirm that only the existing public CV ships as a PDF.
+
 ## Live setup
 
 - [x] Confirm the existing deployment on https://glitchserpent.com uses Cloudflare Pages and the deployed frontend has public Supabase configuration. Leave DNS and provider settings intact.

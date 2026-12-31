@@ -1,0 +1,233 @@
+.library-sections {
+  background: #0c243b;
+  color: #e8f1fa;
+  border-top: 1px solid #ffffff1c;
+}
+.library-sections > div {
+  display: flex;
+  gap: clamp(24px, 3vw, 54px);
+}
+.library-sections a {
+  min-height: 56px;
+  font-size: 16px;
+  padding-inline: 4px;
+}
+.library-sections a:is(:hover, [aria-current]) {
+  color: var(--gold);
+}
+.library-sections [aria-current] {
+  box-shadow: inset 0 -3px var(--gold);
+}
+.library-sections span {
+  background: #ffffff16;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.practice-list,
+.folio-width.no-notes {
+  padding-block: clamp(24px, 3vw, 54px);
+}
+.no-notes a {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 26px);
+}
+.practice-grid a {
+  display: grid;
+  grid-template-columns: 29% 1fr auto;
+  gap: 5%;
+  border: 1px solid #c6d5e1;
+  border-radius: 12px;
+  padding-right: 5%;
+  overflow: hidden;
+  font-size: clamp(17px, 1.52vw, 24px);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  scroll-margin-top: calc(var(--bar-height) + 15px);
+}
+.practice-grid .lesson-art {
+  height: 100%;
+  min-height: 104px;
+}
+.practice-grid a > span {
+  padding-block: 16px;
+}
+.practice-grid small,
+.exam-review small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #506780;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.practice-grid a > svg:last-child {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.3;
+}
+.practice-grid .exam-invite {
+  background: linear-gradient(110deg, #ffce50, var(--gold));
+  border-color: #e9ae1a;
+}
+.exam-invite small {
+  color: #47360c;
+}
+.practice-grid .exam-invite > svg:first-child {
+  width: 42%;
+  height: auto;
+  stroke-width: 1.3;
+  justify-self: center;
+}
+.practice-grid a:is(:hover, :focus-visible) {
+  border-color: #b78714;
+  box-shadow: 0 6px 16px #0b29421a;
+}
+.practice-grid a:active {
+  filter: brightness(0.93);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-grid a > svg:last-child {
+    transition: transform 0.18s ease;
+  }
+  .practice-grid a:hover > svg:last-child {
+    transform: translateX(4px);
+  }
+}
+.practice-list .library-source {
+  margin: 22px 0 0;
+}
+.practice-study .folio-width:focus {
+  outline: none;
+}
+.practice-study .study-title {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.practice-study .study-title button {
+  min-height: 44px;
+}
+.practice-study .study-slide {
+  touch-action: auto;
+}
+.practice-study .case-text {
+  margin-top: 16px;
+  color: #344c64;
+  font-size: clamp(16px, 1.24vw, 19px);
+}
+.practice-study .study-choices button[aria-pressed="true"]:not([data-correct]) {
+  background: #fff6d7;
+  border-color: #b48200;
+}
+.practice-study
+  .study-choices
+  button[aria-pressed="true"]:not([data-correct])
+  b {
+  background: var(--gold);
+}
+.practice-study .study-next:disabled {
+  background: #d8e1eb;
+  color: #405368;
+  opacity: 1;
+}
+.exam-review {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+}
+.exam-review li {
+  border: 1px solid var(--border);
+  border-left: 4px solid #b44029;
+  background: white;
+  border-radius: var(--radius);
+  padding: clamp(16px, 2vw, 30px);
+}
+.exam-review li[data-correct="true"] {
+  border-left-color: #128262;
+}
+.exam-review li small {
+  color: #a0391b;
+}
+.exam-review li[data-correct="true"] small {
+  color: #0b7455;
+}
+.exam-review p {
+  color: #344c64;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.exam-review h2 {
+  margin: 12px 0;
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+.exam-review + .study-actions {
+  position: static;
+  border-radius: var(--radius);
+}
+@media (max-width: 850px) {
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+  .practice-grid a {
+    grid-template-columns: min(30%, 158px) 1fr auto;
+    padding-right: 4%;
+    gap: 4%;
+  }
+  .practice-grid .lesson-art {
+    min-height: 86px;
+  }
+  .practice-study .reader-board .lesson-art {
+    height: clamp(112px, 19svh, 180px);
+  }
+  .practice-study .case-text {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 540px) {
+  .library-sections > div {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .library-sections a {
+    min-height: 50px;
+    padding-inline: 0;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .library-sections span {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  .practice-grid {
+    gap: 12px;
+  }
+  .practice-grid a {
+    font-size: 16px;
+  }
+  .practice-grid small {
+    font-size: 10px;
+  }
+  .practice-grid a > svg:last-child {
+    width: 18px;
+  }
+}
+@media (max-width: 365px) {
+  .library-sections svg {
+    display: none;
+  }
+}

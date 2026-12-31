@@ -3,7 +3,7 @@
   padding: clamp(36px, 4vw, 70px) 0;
   color: var(--ink);
 }
-.learning :is(h2, h3, .lesson-art, .lesson-row :is(button, .lesson-open)) {
+.learning :is(h2, h3, .lesson-art, .lesson-row .lesson-open) {
   font-family: var(--display);
   font-weight: 700;
   line-height: 1.05;
@@ -35,6 +35,58 @@
   line-height: 1.55;
   color: #394f62;
   margin: 0;
+}
+.learning-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: clamp(16px, 1.4vw, 21px);
+  margin-bottom: 26px;
+}
+.learning-link {
+  min-height: 52px;
+  flex: none;
+  gap: 12px;
+  font-size: 16px;
+  padding: 0 22px;
+  box-shadow: 0 2px #cc8900;
+}
+.learning-link svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.25;
+}
+.learning-link:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.learning .lesson-row button {
+  justify-content: center;
+  min-height: 46px;
+  border: 1px solid #a7b8c8;
+  border-radius: 7px;
+  font:
+    650 15px Inter,
+    sans-serif;
+  text-transform: none;
+}
+.learning .lesson-row button svg {
+  color: inherit;
+}
+.lesson-row article:is(:hover, :focus-within) button {
+  background: #fff6d9;
+  border-color: #d69800;
+}
+@media (max-width: 760px) {
+  .learning-intro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .learning-link {
+    padding: 0 8px;
+    gap: 10px;
+  }
 }
 .lesson-tools,
 .lesson-tools div,
@@ -243,8 +295,14 @@ body:has(.lesson-note[open]) {
   .lesson-row {
     grid-auto-columns: 100%;
   }
-  .lesson-tools div {
+  .library-panel .lesson-tools div {
     width: 100%;
+  }
+  .folio-width > .lesson-tools div {
+    gap: 6px;
+  }
+  .folio-width > .lesson-tools span {
+    font-size: 13px;
   }
   .lesson-tools span {
     margin-right: auto;

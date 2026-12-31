@@ -1,3 +1,11 @@
+import {
+  topics,
+  practiceHref,
+  examHref,
+  topicHref,
+  searchTopics,
+  examScore,
+} from "../client/src/portfolio/scenarios";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -50,4 +58,45 @@ test("lesson search accepts multiple terms across chapters, including new exampl
   assert.ok(titles("253").includes("What is under the mat?"));
   assert.ok(titles("radio").length >= 2);
   assert.deepEqual(titles("nonexistentthing"), []);
+});
+
+test("practice links are unique and each scenario has its own exam case", () => {
+  assert.equal(topics.length, 7);
+  const links = [practiceHref, examHref, ...topics.map(topicHref)];
+  assert.equal(new Set(links).size, links.length);
+  for (const link of links) {
+    assert.match(link, /^\/learning\?practice=[a-z0-9-]+$/);
+  }
+  for (const topic of topics) {
+    assert.notEqual(topic.practice.situation, topic.exam.situation);
+    for (const item of [topic.practice, topic.exam]) {
+      assert.equal(new Set(item.choices).size, 3);
+      assert.ok(item.choices[item.correct]);
+      for (const text of [
+        item.situation,
+        item.question,
+        ...item.choices,
+        item.reason,
+      ]) {
+        assert.ok(text.trim(), topic.title);
+      }
+    }
+  }
+});
+
+test("scenario search matches a topic and a detail in any order", () => {
+  const ids = (query: string) => searchTopics(query).map(t => t.id);
+  assert.deepEqual(ids("  RADIO   roles "), ["team"]);
+  assert.deepEqual(ids("landing TOOLBOX"), ["toolbox-talk"]);
+  assert.deepEqual(ids("wire colour"), ["inspection"]);
+  assert.deepEqual(ids("nonexistentthing"), []);
+  assert.deepEqual(searchTopics(""), topics);
+});
+
+test("exam scoring uses exam answers and ignores missing answers", () => {
+  const correct = topics.map(t => t.exam.correct);
+  assert.equal(examScore([]), 0);
+  assert.equal(examScore(correct), topics.length);
+  assert.equal(examScore(correct.map(i => (i + 1) % 3)), 0);
+  assert.equal(examScore([0, 1, 0, 0, 1, 2, 0]), 6);
 });

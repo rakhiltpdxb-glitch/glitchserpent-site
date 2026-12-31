@@ -67,7 +67,7 @@
   font-size: 24px;
 }
 .portfolio-nav nav {
-  gap: clamp(20px, 2.65vw, 46px);
+  gap: clamp(18px, 2.1vw, 40px);
   height: calc(var(--bar-height) - 1px);
 }
 .portfolio-nav nav a {
@@ -390,6 +390,9 @@
   }
   .portfolio-nav .brand {
     font-size: 22px;
+  }
+  .portfolio-nav nav {
+    gap: 1.65vw;
   }
   .portfolio-nav nav a,
   .account-links button {
