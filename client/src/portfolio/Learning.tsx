@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Info, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info, X } from "lucide-react";
 import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
-import { featured, lessonHref, type Lesson } from "./lessons";
+import { lessonHref, type Lesson } from "./lessons";
 import "./learning.css";
 import LiftSketch from "./LiftSketch";
 
@@ -91,12 +91,12 @@ function Note({
   );
 }
 export default function Learning({
-  lessons = featured,
+  lessons,
   heading,
   label,
   returnTo,
 }: {
-  lessons?: Lesson[];
+  lessons: Lesson[];
   heading?: string;
   label?: string;
   returnTo?: string;
@@ -153,8 +153,8 @@ export default function Learning({
   return (
     <section
       className="learning"
-      id="learning"
-      aria-labelledby="learning-heading"
+      id={heading ? "learning" : "featured"}
+      aria-labelledby={heading ? "learning-heading" : "featured-heading"}
       aria-roledescription="carousel"
       onKeyDown={e => {
         if (
@@ -166,35 +166,12 @@ export default function Learning({
         }
       }}
     >
-      <div className={heading ? "library-panel" : "folio-width"}>
-        {heading ? (
-          <div className="lesson-label">{label}</div>
-        ) : (
-          <Link href="/learning" className="lesson-label">
-            LiftKit / Learning
-          </Link>
-        )}
-        <h2 id="learning-heading">
-          {heading ?? (
-            <Link href="/learning">
-              Lifting fundamentals<span>.</span>
-            </Link>
-          )}
+      <div className="library-panel">
+        <div className="lesson-label">{label ?? "Quick reads"}</div>
+        <h2 id={heading ? "learning-heading" : "featured-heading"}>
+          {heading ?? "Featured notes"}
         </h2>
-        {!heading && (
-          <div className="learning-intro">
-            <p>
-              Explore illustrated lessons, practise real-world scenarios and
-              take a short exam.
-            </p>
-            <Link className="primary learning-link" href="/learning">
-              <BookOpen aria-hidden="true" /> Open LiftKit Learning{" "}
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        )}
         <div className="lesson-tools">
-          {!heading && <strong>Featured notes</strong>}
           <div>
             {heading && lessons.length > 1 && (
               <select

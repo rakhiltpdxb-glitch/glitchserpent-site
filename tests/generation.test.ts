@@ -82,6 +82,7 @@ function fixture(t: import("node:test").TestContext) {
     user,
     profile,
     forwarded,
+    env,
     service,
     send: (request: Request) => onRequest({ env, request }),
   };
@@ -333,4 +334,37 @@ test("check all Office directory blocks without reading the full archive", async
     ),
     false
   );
+});
+
+test("learning verifies each request without an engine and never caches lessons", async t => {
+  const { env, profile, user } = fixture(t);
+  const { onRequest: learning } = await import("../functions/api/learning");
+  async function read(status: number, token = "Bearer fixture") {
+    const res = await learning({
+      env,
+      request: new Request("https://example.org/api/learning", {
+        headers: { authorization: token },
+      }),
+    });
+    assert.equal(res.status, status);
+    assert.equal(res.headers.get("cache-control"), "private, no-store");
+    if (status !== 200) assert.equal(await res.text(), "");
+    return res;
+  }
+  await read(401, "");
+  await read(401, "Bearer invalid");
+  user.email_confirmed_at = "";
+  await read(403);
+  user.email_confirmed_at = "2026-01-01";
+  profile.verified = false;
+  await read(403);
+  profile.verified = true;
+  profile.status = "pending";
+  await read(403);
+  profile.status = "approved";
+  const result = await (await read(200)).json();
+  assert.equal(result.all.length, 83);
+  assert.equal(result.topics.length, 7);
+  profile.status = "denied";
+  await read(403);
 });

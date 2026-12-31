@@ -14,26 +14,34 @@ Contact always leads to `/#contact`. The old section bookmarks still work.
 Keep the Cloudflare Pages single-page app fallback so direct links and
 refreshes reach the React app. The API route remains separate.
 
-The portfolio menus, gold Open LiftKit Learning button and both headings
-above the eight featured notes link to the public `/learning` library.
-Read this note opens a single note. The library opens on Chapter 1
-(Getting started). Each lesson card links to four slides at
+The public Learning links prompt visitors to sign in. Verified, approved
+members can switch between the workspace and `/learning` in the header.
+The editor stays mounted during navigation so drafts survive the switch.
+The Pages Function at `/api/learning` checks Supabase Auth and the current
+profile before returning lesson and quiz data. It needs the same Supabase
+environment settings as the workspace, with no engine binding. Use Pages
+Functions for integration tests. Static Vite preview alone has no API.
+Keep the course data imports out of the client build. Repository access is
+separate from site access, and public source must contain no private files.
+
+The library opens on Chapter 1 and includes the eight featured notes.
+Each lesson card links to four slides at
 `/learning?lesson=<slug>`. Readers can use the buttons, arrow keys or swipes.
 The lesson title determines its URL. Keep existing URLs in mind when renaming
 a title. Search and quiz answers stay in memory.
 
 The separate practice section at `/learning?practice=all` contains original
 scenarios and a self-assessment at `/learning?practice=exam`. Edit the cases
-and their stable IDs in `client/src/portfolio/scenarios.ts`. Each topic has a
+and their stable IDs in `client/src/portfolio/practiceTopics.ts`. Each topic has a
 practice question with immediate feedback and a different exam question.
 Exam answers stay in memory for the attempt and clear on reload or exit.
 Use general study examples. Keep private procedures, files and references
 outside the repository and public build.
 
-In `client/src/portfolio`, edit `lessons.ts` for the homepage lessons and
+In `client/src/portfolio`, edit `featured.ts` for the featured notes and
 `libraryNotes.ts` for the additional notes. Chapter numbers follow the list
-in `course.ts`. The art index selects an illustration in `Diagram.tsx`.
-`Comparisons.tsx` and `WorkedSteps.tsx` use lesson slugs for the extra
+in `courseIndex.ts`. The art index selects an illustration in `Diagram.tsx`.
+`Comparisons.tsx` and `workedData.ts` use lesson slugs for the extra
 examples. Cite the relevant course pages and keep practice values independent
 of the private lifting engine. The course PDF stays outside the public site.
 

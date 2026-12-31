@@ -12,7 +12,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { lessonHref, lessonId, type Lesson } from "./lessons";
-import { chapters, subjects } from "./course";
+import { subjects } from "./courseIndex";
+import { useCourse } from "./CourseContext";
 import Diagram from "./Diagram";
 import Comparison, { comparisonFor } from "./Comparisons";
 import { workedExample } from "./WorkedSteps";
@@ -73,12 +74,13 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
   const [answer, setAnswer] = useState<number>();
   const touch = useRef<{ x: number; y: number } | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const { chapters, worked: examples } = useCourse();
   const chapter = lesson.chapter - 1;
   const group = chapters[chapter];
   const index = group.indexOf(lesson);
   const next = group[index + 1] ?? chapters[chapter + 1]?.[0];
   const activity = comparisonFor(lessonId(lesson));
-  const worked = step === 1 ? workedExample(lessonId(lesson)) : null;
+  const worked = step === 1 ? workedExample(examples, lessonId(lesson)) : null;
   const [exampleTitle, ...explanation] = lesson.example.split(". ");
   const final = step === steps.length - 1;
 

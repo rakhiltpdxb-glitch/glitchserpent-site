@@ -1177,3 +1177,66 @@ dialog input[type="file"] {
     gap: 5px;
   }
 }
+
+.member-header .wrap {
+  gap: 16px;
+}
+.member-link {
+  margin-right: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--navy);
+  background: var(--gold);
+  font-weight: 700;
+  border-radius: 7px;
+}
+.member-link:hover {
+  background: #ffd15e;
+  color: var(--navy);
+}
+.member-learning .member-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.member-learning .member-header .wrap {
+  min-height: var(--bar-height);
+}
+.library #featured {
+  margin-top: 28px;
+}
+@media (max-width: 985px) {
+  .member-header .identity {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .member-header .wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    padding-block: 10px;
+  }
+  .member-header .buttons {
+    grid-column: 1/-1;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .member-header .identity:nth-last-child(2) {
+    display: flex;
+    padding-right: 0;
+    border: 0;
+  }
+  .member-header .identity span:last-child {
+    max-width: 38vw;
+  }
+
+  .portfolio.member-learning {
+    --bar-height: 109px;
+  }
+  .member-link {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}

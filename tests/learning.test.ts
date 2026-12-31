@@ -1,5 +1,4 @@
 import {
-  topics,
   practiceHref,
   examHref,
   topicHref,
@@ -8,18 +7,11 @@ import {
 } from "../client/src/portfolio/scenarios";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  subjects,
-  all,
-  bySlug,
-  chapters,
-  searchLessons,
-} from "../client/src/portfolio/course";
-import {
-  featured,
-  lessonId,
-  lessonHref,
-} from "../client/src/portfolio/lessons";
+import { subjects, indexCourse } from "../client/src/portfolio/courseIndex";
+import { course } from "../client/src/portfolio/course";
+import { featured } from "../client/src/portfolio/featured";
+import { lessonHref, lessonId } from "../client/src/portfolio/lessons";
+const { all, topics, chapters, bySlug, searchLessons } = indexCourse(course);
 
 test("study cards have distinct links, four parts and a drawing or course reference", () => {
   assert.equal(subjects.length, 11);
@@ -91,20 +83,26 @@ test("practice links are unique and each scenario has its own exam case", () => 
 });
 
 test("scenario search matches a topic and a detail in any order", () => {
-  const ids = (query: string) => searchTopics(query).map(t => t.id);
+  const ids = (query: string) => searchTopics(topics, query).map(t => t.id);
   assert.deepEqual(ids("  RADIO   roles "), ["team"]);
   assert.deepEqual(ids("landing TOOLBOX"), ["toolbox-talk"]);
   assert.deepEqual(ids("wire colour"), ["inspection"]);
   assert.deepEqual(ids("nonexistentthing"), []);
-  assert.deepEqual(searchTopics(""), topics);
+  assert.deepEqual(searchTopics(topics, ""), topics);
 });
 
 test("exam scoring uses exam answers and ignores missing answers", () => {
   const correct = topics.map(t => t.exam.correct);
-  assert.equal(examScore([]), 0);
-  assert.equal(examScore(correct), topics.length);
-  assert.equal(examScore(correct.map(i => (i + 1) % 3)), 0);
-  assert.equal(examScore([0, 1, 0, 0, 1, 2, 0]), 6);
+  assert.equal(examScore(topics, []), 0);
+  assert.equal(examScore(topics, correct), topics.length);
+  assert.equal(
+    examScore(
+      topics,
+      correct.map(i => (i + 1) % 3)
+    ),
+    0
+  );
+  assert.equal(examScore(topics, [0, 1, 0, 0, 1, 2, 0]), 6);
 });
 
 test("the drawing chapter has three linked views with searchable callouts", () => {

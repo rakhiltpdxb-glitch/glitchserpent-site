@@ -70,3 +70,10 @@ public CV, login and signup on https://glitchserpent.com after Pages finishes.
 - [x] Add Chapter 11 with a plan, side elevation and rigging detail for one fictional skid move. Use original diagrams with study-only markings.
 - [x] Add four interactive callouts per view, examples, common mistakes, quizzes, search and direct links.
 - [x] Check 28 screen widths, touch and keyboard controls, direct links, all 12 drawing callouts, quizzes, search and existing lessons. Pass the type check, Pages build, 19 tests and isolated database permissions suite.
+
+## Member Learning access
+
+- [x] Replace the public lessons with a login prompt. Preserve direct lesson links after approval and add Learning and Lifting plans links to the member header.
+- [x] Check the Supabase session and current approval on the server before sending course data. Keep lesson text and the question bank out of the static client build.
+- [x] Test approval, revocation, logout, direct links, featured notes, practice and draft preservation with simulated accounts at 320, 390 and 1280 px. Run 20 tests, the isolated database suite, type checking and the Pages build.
+- [ ] Verify a real approved sign-in with a designated test account when available. Public repository visibility is independent of site access.

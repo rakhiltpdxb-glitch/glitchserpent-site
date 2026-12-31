@@ -1,4 +1,7 @@
+import { Link } from "wouter";
 import {
+  lazy,
+  Suspense,
   useState,
   useEffect,
   useRef,
@@ -6,6 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import {
+  BookOpen,
   ArrowRight,
   CloudUpload,
   PencilLine,
@@ -47,6 +51,7 @@ import {
   type GenerationInput,
 } from "./Generation";
 
+const Library = lazy(() => import("../portfolio/Library"));
 const blank: Draft = {
   name: "",
   craneModel: "",
@@ -200,9 +205,11 @@ function Suggestions({
 
 export default function Workspace({
   user,
+  learning,
   onLogout,
 }: {
   user: User;
+  learning: boolean;
   onLogout: () => void;
 }) {
   const [modal, setModal] = useState<"members" | "import" | "open" | null>(
@@ -296,10 +303,18 @@ export default function Workspace({
     });
   }
   return (
-    <div className="workspace">
-      <header>
+    <div className={learning ? "portfolio member-learning" : "workspace"}>
+      <header className="member-header">
         <div className="wrap line">
           <Brand />
+          <Link className="member-link" href={learning ? "/" : "/learning"}>
+            {learning ? (
+              <FolderOpen aria-hidden="true" />
+            ) : (
+              <BookOpen aria-hidden="true" />
+            )}
+            {learning ? "Lifting plans" : "Learning"}
+          </Link>
           <div className="buttons">
             <span className="identity">
               <span aria-hidden="true">
@@ -329,7 +344,14 @@ export default function Workspace({
           </div>
         </div>
       </header>
-      <main className="wrap">
+      {learning && (
+        <main>
+          <Suspense fallback={<p role="status">Loading lessons…</p>}>
+            <Library key={user.id} account={user.id} />
+          </Suspense>
+        </main>
+      )}
+      <main className="wrap" hidden={learning}>
         <div className="line title">
           <div>
             <span className="eyebrow">ADNOC CP19</span>

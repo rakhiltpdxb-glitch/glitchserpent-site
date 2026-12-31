@@ -1,11 +1,4 @@
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
 import {
@@ -19,6 +12,7 @@ import {
   Copy,
   Factory,
   GraduationCap,
+  LockKeyhole,
   Mail,
   MapPin,
   Menu,
@@ -27,25 +21,16 @@ import {
 import { Brand } from "../liftkit/Brand";
 import { About, Experience, Credentials } from "./ProfilePages";
 import LiftScene from "./LiftScene";
-import Learning from "./Learning";
+import "./learning.css";
 import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
 const homeTitle = document.title;
-const Library = lazy(() => import("./Library"));
-function LearningPage() {
-  return (
-    <Suspense fallback={<p role="status">Loading lessons…</p>}>
-      <Library />
-    </Suspense>
-  );
-}
 const pages = [
   { label: "Home", path: "/", content: Home },
   { label: "About", path: "/about", content: About },
   { label: "Experience", path: "/experience", content: Experience },
   { label: "Credentials", path: "/credentials", content: Credentials },
-  { label: "Learning", path: "/learning", content: LearningPage },
 ] as const;
 type Page = (typeof pages)[number];
 type Props = { openAccess: (screen: "login" | "signup") => void };
@@ -169,6 +154,9 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
               {target.label}
             </Link>
           ))}
+          <Link href="/learning" onClick={() => setExpanded(false)}>
+            Learning <LockKeyhole aria-hidden="true" />
+          </Link>
           {home ? (
             <a
               href="#contact"
@@ -329,7 +317,28 @@ function Home() {
           ))}
         </ul>
       </div>
-      <Learning />
+      <section
+        className="learning"
+        id="learning"
+        aria-labelledby="learning-heading"
+      >
+        <div className="folio-width">
+          <div className="lesson-label">LiftKit Learning</div>
+          <h2 id="learning-heading">
+            Lifting fundamentals<span>.</span>
+          </h2>
+          <div className="learning-intro">
+            <p>
+              Sign in with an approved account to explore lessons, interactive
+              drawings and practice exams.
+            </p>
+            <Link className="primary learning-link" href="/learning">
+              <LockKeyhole aria-hidden="true" />
+              Log in to Learning <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

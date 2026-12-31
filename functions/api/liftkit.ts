@@ -1,3 +1,4 @@
+import { authorize, type AuthEnv } from "../../shared/authorize";
 import {
   completePlan,
   outputs,
@@ -13,9 +14,7 @@ import {
 
 // Cloudflare Pages Function. No engine host, credentials or implementation
 // are exposed to the browser. The optional binding is private to the worker.
-type Env = {
-  VITE_SUPABASE_URL?: string;
-  VITE_SUPABASE_PUBLISHABLE_KEY?: string;
+type Env = AuthEnv & {
   LIFTKIT_ENGINE?: { fetch(request: Request): Promise<Response> };
 };
 const headers = {
@@ -24,51 +23,6 @@ const headers = {
 };
 function error(status: number) {
   return new Response(null, { status, headers });
-}
-
-async function authorize(request: Request, env: Env) {
-  const authorization = request.headers.get("Authorization");
-  if (!authorization?.match(/^Bearer [^\s]+$/i)) return 401;
-  const url = env.VITE_SUPABASE_URL?.replace(/\/$/, "");
-  const apikey = env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  if (
-    !url ||
-    !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) ||
-    !apikey?.startsWith("sb_publishable_")
-  )
-    return 503;
-  // Verify the bearer with Auth. Read the current user's own row under RLS
-  // on every request, even if an earlier request was approved.
-  const options = {
-    headers: { authorization, apikey },
-    redirect: "manual" as const,
-    cache: "no-store" as const,
-  };
-  const user = await fetch(url + "/auth/v1/user", options);
-  if (!user.ok) return user.status >= 500 ? 503 : 401;
-  const { id, email_confirmed_at } = (await user.json()) as {
-    id: string;
-    email_confirmed_at?: string;
-  };
-  if (!id || !email_confirmed_at) return 403;
-  const profile = await fetch(
-    url +
-      "/rest/v1/liftkit_profiles?select=id,verified,status&id=eq." +
-      encodeURIComponent(id),
-    options
-  );
-  if (!profile.ok) return 503;
-  const rows = (await profile.json()) as {
-    id: string;
-    verified: boolean;
-    status: string;
-  }[];
-  return rows.length === 1 &&
-    rows[0].id === id &&
-    rows[0].verified === true &&
-    rows[0].status === "approved"
-    ? 200
-    : 403;
 }
 
 async function limitedBody(message: Request | Response, limit: number) {

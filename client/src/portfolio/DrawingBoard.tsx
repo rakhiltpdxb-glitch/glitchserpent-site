@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Hand } from "lucide-react";
-import { drawingLessons } from "./liftDrawing";
+import { useCourse } from "./CourseContext";
 import { lessonHref, type Drawing } from "./lessons";
 import LiftSketch from "./LiftSketch";
 import "./drawing.css";
@@ -17,6 +17,7 @@ export function DrawingBoard({
   select,
   interactive,
 }: Props & { interactive: boolean }) {
+  const { drawingLessons } = useCourse();
   return (
     <div className="drawing-board">
       <nav aria-label="Drawing views">

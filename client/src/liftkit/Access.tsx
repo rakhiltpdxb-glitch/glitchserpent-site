@@ -32,10 +32,12 @@ type Screen =
   | "changed";
 export default function Access({
   onLogin,
+  learning,
   notice,
   initialScreen,
   onClose,
 }: {
+  learning: boolean;
   onLogin: (user: User) => void;
   notice: string;
   initialScreen: "login" | "signup" | "reset";
@@ -164,7 +166,9 @@ export default function Access({
                     ? "Choose a new password for your account."
                     : signingUp
                       ? "Request access to LiftKit."
-                      : "Sign in to your LiftKit workspace."}
+                      : learning
+                        ? "Sign in with an approved account to open LiftKit Learning."
+                        : "Sign in to your LiftKit workspace."}
               </p>
               <form key={screen} onSubmit={submit}>
                 <fieldset disabled={busy}>

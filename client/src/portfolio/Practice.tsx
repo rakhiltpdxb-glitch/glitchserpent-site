@@ -1,3 +1,4 @@
+import { useCourse } from "./CourseContext";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -14,7 +15,6 @@ import {
   examScore,
   practiceHref,
   topicHref,
-  topics,
   type Topic,
 } from "./scenarios";
 import "./reader.css";
@@ -30,6 +30,7 @@ export function PracticeList({
   matches: Topic[];
   showExam: boolean;
 }) {
+  const { topics } = useCourse();
   return (
     <section
       className="folio-width practice-list"
@@ -71,11 +72,12 @@ function Results({
   answers: number[];
   restart: () => void;
 }) {
+  const { topics } = useCourse();
   return (
     <>
       <div className="study-title">
         <h1>
-          Score · {examScore(answers)} / {topics.length}
+          Score · {examScore(topics, answers)} / {topics.length}
         </h1>
         <button onClick={restart}>
           <RotateCcw /> Retake exam
@@ -118,6 +120,7 @@ function Results({
 // A topic opens a single practice question. The exam uses a separate set
 // and withholds feedback until all questions have been submitted.
 export default function Practice({ topic }: { topic?: Topic }) {
+  const { topics } = useCourse();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const panel = useRef<HTMLDivElement>(null);

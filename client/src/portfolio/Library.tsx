@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect, useRef } from "react";
+import { useEffect, useState, useLayoutEffect, useRef } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -8,23 +8,68 @@ import {
   Search,
 } from "lucide-react";
 import Learning from "./Learning";
-import { all, subjects, chapters, searchLessons, bySlug } from "./course";
-import { drawingLessons } from "./liftDrawing";
+import { subjects, indexCourse } from "./courseIndex";
+import { requestLearning } from "../liftkit/api";
+import { CourseContext, useCourse } from "./CourseContext";
 import { lessonHref } from "./lessons";
 import Practice, { PracticeList } from "./Practice";
-import {
-  examHref,
-  practiceHref,
-  searchTopics,
-  topics,
-  topicHref,
-} from "./scenarios";
+import { examHref, practiceHref, searchTopics, topicHref } from "./scenarios";
 import Reader from "./Reader";
 import { Banner } from "./Diagram";
 import "./library.css";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
-export default function Library() {
+export default function Library({ account }: { account: string }) {
+  const [course, setCourse] = useState<ReturnType<typeof indexCourse>>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    requestLearning(account, controller.signal)
+      .then(data => {
+        if (!controller.signal.aborted) setCourse(indexCourse(data));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [account, attempt]);
+  if (failed)
+    return (
+      <div className="wrap no-notes" role="alert">
+        <p>Learning could not be loaded. Please try again.</p>
+        <button
+          onClick={() => {
+            setFailed(false);
+            retry(attempt + 1);
+          }}
+        >
+          Retry
+        </button>
+      </div>
+    );
+  if (!course)
+    return (
+      <p role="status" className="wrap">
+        Loading lessons…
+      </p>
+    );
+  return (
+    <CourseContext.Provider value={course}>
+      <LibraryContent />
+    </CourseContext.Provider>
+  );
+}
+function LibraryContent() {
+  const {
+    all,
+    featuredCount,
+    chapters,
+    searchLessons,
+    bySlug,
+    topics,
+    drawingLessons,
+  } = useCourse();
   const params = new URLSearchParams(useSearch());
   const id = params.get("lesson") ?? "";
   const current = bySlug.get(id);
@@ -36,7 +81,7 @@ export default function Library() {
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
   const matches = term ? searchLessons(term) : chapters[chapter];
-  const scenarios = term ? searchTopics(term) : topics;
+  const scenarios = term ? searchTopics(topics, term) : topics;
   const showExam = !term || "practice exam".includes(term);
   const previous = useRef<string | undefined>(undefined);
   const returnTo = previous.current;
@@ -77,7 +122,7 @@ export default function Library() {
         <div className="folio-width">
           <div>
             <div className="crumb">
-              <Link href="/">Home</Link> / Learning
+              <Link href="/">Lifting plans</Link> / Learning
             </div>
             <h1>
               LiftKit Learning<span>.</span>
@@ -185,6 +230,9 @@ export default function Library() {
                 )}
                 <button onClick={() => setQuery("")}>Clear search</button>
               </div>
+            )}
+            {!term && chapter === 0 && (
+              <Learning lessons={all.slice(0, featuredCount)} />
             )}
             <p className="library-source">
               Examples are illustrative. Check current requirements with a

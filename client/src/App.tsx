@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { User } from "@shared/liftkit";
 import Portfolio from "./portfolio/Portfolio";
@@ -15,6 +16,8 @@ const Workspace = lazy(() => import("./liftkit/Workspace"));
 type AccessScreen = "login" | "signup" | "reset";
 
 export default function App() {
+  const [path, navigate] = useLocation();
+  const learning = path.replace(/\/$/, "") === "/learning";
   const [user, setUser] = useState<User | null>();
   const [notice, setNotice] = useState("");
   const [access, setAccess] = useState<AccessScreen | null>(null);
@@ -49,9 +52,8 @@ export default function App() {
   }, []);
   useEffect(() => {
     if (!user) return;
-    document.title = "LiftKit Engineering | Lifting Plan Workspace";
-    if (location.hash) history.replaceState(null, "", location.pathname);
-    window.scrollTo(0, 0);
+    if (location.hash)
+      history.replaceState(null, "", location.pathname + location.search);
     const refresh = () => {
       void profile(user.id).catch(() => {});
     };
@@ -62,6 +64,14 @@ export default function App() {
       window.removeEventListener("focus", refresh);
     };
   }, [user]);
+  useEffect(() => {
+    if (!user) return;
+    document.title = learning
+      ? "LiftKit Learning"
+      : "LiftKit Engineering | Lifting Plan Workspace";
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [user, learning]);
+  const loginScreen = access ?? (learning ? "login" : null);
   const loading = (
     <div className="loading" role="status">
       Opening LiftKit…
@@ -72,12 +82,14 @@ export default function App() {
     return (
       <>
         <Portfolio openAccess={setAccess} />
-        {access && (
+        {loginScreen && (
           <Suspense fallback={null}>
             <Access
+              learning={learning}
               notice={notice}
-              initialScreen={access}
+              initialScreen={loginScreen}
               onClose={() => {
+                if (learning) navigate("/", { replace: true });
                 setAccess(null);
                 setNotice("");
               }}
@@ -94,8 +106,10 @@ export default function App() {
   return (
     <Suspense fallback={loading}>
       <Workspace
+        learning={learning}
         user={user}
         onLogout={() => {
+          navigate("/", { replace: true });
           setUser(null);
           setNotice("");
           window.scrollTo(0, 0);

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/liftkit"],
+  "include": ["/api/liftkit", "/api/learning"],
   "exclude": []
 }

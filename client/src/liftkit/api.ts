@@ -230,15 +230,33 @@ export function message(error: unknown) {
 
 // Only the same-origin Pages Function receives the Supabase access token.
 // Check the account again in case another tab has changed the session.
+async function accessToken(account: string) {
+  const { data, error } = await db().auth.getSession();
+  check(error);
+  const session = data.session;
+  if (!session || session.user.id !== account) return ended();
+  return session.access_token;
+}
+
+export async function requestLearning(account: string, signal: AbortSignal) {
+  const response = await fetch("/api/learning", {
+    headers: { Authorization: "Bearer " + (await accessToken(account)) },
+    redirect: "error",
+    mode: "same-origin",
+    cache: "no-store",
+    signal,
+  });
+  if (signal.aborted) throw signal.reason;
+  if (response.status === 401 || response.status === 403) return ended();
+  if (!response.ok) throw new Error("Learning is temporarily unavailable.");
+  return response.json();
+}
+
 export async function requestEngine(
   account: string,
   signal: AbortSignal,
   body?: File | string
 ) {
-  const { data, error } = await db().auth.getSession();
-  check(error);
-  const session = data.session;
-  if (!session || session.user.id !== account) return ended();
   const type =
     typeof body === "string" ? "application/json" : body && planFileType(body);
   if (body !== undefined && !type) throw new Error("Unsupported plan file.");
@@ -250,7 +268,7 @@ export async function requestEngine(
     signal,
     body,
     headers: {
-      Authorization: "Bearer " + session.access_token,
+      Authorization: "Bearer " + (await accessToken(account)),
       ...(type ? { "Content-Type": type } : {}),
     },
   });
