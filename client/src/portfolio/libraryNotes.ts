@@ -1,4 +1,4 @@
-import type { Lesson } from "./Learning";
+import type { Lesson } from "./lessons";
 export const notes: Lesson[] = [
   {
     chapter: 1,
@@ -7,30 +7,32 @@ export const notes: Lesson[] = [
     title: "Learning and authority",
     summary: "What can a study example tell you?",
     detail:
-      "A worked example teaches a method. A real lift depends on verified site data, the current procedure, competent review and the correct equipment manual.",
+      "A course example shows how a method works. Real equipment needs its own verified information and an approved plan.",
     example:
-      "A course sketch gives a tank mass. The actual tank may still contain liquid.",
+      "The book describes an empty tank. A similar tank on site still holds liquid, so the empty weight alone leaves part of the load out.",
     mistake: "Treating an assumed mass as a measured one.",
     question: "Which source establishes the actual mass?",
     choices: ["A similar sketch", "Verified job records"],
     correct: 1,
     reason: "Only evidence for this particular load can support the plan.",
+    tip: "Check what the weight includes, where it came from and whether it describes this exact load.",
   },
   {
     chapter: 1,
     pages: "20",
-    art: 1,
+    art: 26,
     title: "Why cranes fail",
     summary: "A small change can affect several safety checks.",
     detail:
-      "Stability depends on support, geometry and load. A loss of support can tilt the crane and alter the radius at the same time.",
+      "If one support sinks, a crane can lean. That can move the hook farther out and increase the load’s turning effect.",
     example:
-      "A buried trench settles beneath one support even though the load is unchanged.",
+      "A buried trench settles under one outrigger. The load on the hook has not changed, but the crane has lost level support.",
     mistake: "Looking only at the load weight.",
-    question: "What changed first in this example?",
-    choices: ["The support conditions", "The mass of the load"],
-    correct: 0,
+    question: "The soil under one outrigger sinks. What has changed?",
+    choices: ["The load’s mass", "The support conditions"],
+    correct: 1,
     reason: "Settlement changes the crane’s geometry and support.",
+    tip: "Ask what supports the crane, where the load is and what could change during movement. Weight alone cannot answer those questions.",
   },
   {
     chapter: 1,
@@ -39,14 +41,15 @@ export const notes: Lesson[] = [
     title: "Rules and terminology",
     summary: "A rating has conditions attached.",
     detail:
-      "Working load limit (WLL) describes a rated limit under stated conditions. Local rules may specify a lower permitted load. Always identify the basis of a figure.",
+      "A working load limit (WLL) applies under stated conditions. A different way of attaching the sling can change the permitted load.",
     example:
-      "A sling label lists different values for different hitch arrangements.",
+      "One tag shows a straight sling, a loop around the load and a basket. Each drawing has its own rating.",
     mistake: "Choosing the largest printed value by default.",
-    question: "Which entry is relevant?",
+    question: "A tag gives several hitch ratings. Which one applies?",
     choices: ["The largest number", "The applicable hitch rating"],
     correct: 1,
     reason: "The way the sling is used affects its rating.",
+    tip: "Identify the actual hitch and angles. Read the matching entry and check the manufacturer’s restrictions.",
   },
   {
     chapter: 1,
@@ -55,14 +58,15 @@ export const notes: Lesson[] = [
     title: "The lifting team",
     summary: "Who plans, supervises and signals?",
     detail:
-      "The appointed person develops the plan. The supervisor coordinates execution, the rigger connects the load and the banksman communicates with the operator.",
+      "The appointed person plans the lift. The supervisor runs it on site. The rigger connects the load. The banksman signals the operator, who controls the crane.",
     example:
-      "A revised route affects the banksman’s line of sight. The team needs to review the change together.",
+      "A different rigger joins after the briefing. The supervisor explains the task and asks the new rigger to describe the planned connections.",
     mistake: "Assuming a replacement crew knows the briefing.",
     question: "Who normally coordinates execution on site?",
     choices: ["The lifting supervisor", "A passing observer"],
     correct: 0,
     reason: "The supervisor checks that work follows the approved plan.",
+    tip: "Confirm who does each job and how the team communicates. A replacement needs the same information as the rest of the team.",
   },
   {
     chapter: 2,
@@ -71,32 +75,34 @@ export const notes: Lesson[] = [
     title: "The rigger’s role",
     summary: "Trace the connection from hook to load.",
     detail:
-      "A rigger checks that the planned components match the actual lifting points and that each connection can align as intended.",
+      "A rigger checks every connection from the hook to the load. Each part must fit, carry the planned force and point the right way.",
     example:
-      "A lug is narrower than the connector shown on the drawing. The mismatch needs review before use.",
+      "A lifting lug is too narrow for the planned connector. Even a strong shackle can sit badly in that gap.",
     mistake: "Forcing an incompatible connection.",
     question: "What matters besides capacity?",
-    choices: ["Fit and alignment", "Paint finish"],
+    choices: ["Fit and alignment", "The largest rating alone"],
     correct: 0,
     reason: "A poor fit can introduce unintended loading.",
+    tip: "Stop and report a mismatch. The planned parts must fit without forcing them or changing the load path.",
   },
   {
     chapter: 2,
     pages: "31–39",
-    art: 3,
+    art: 17,
     title: "Sling materials",
     summary:
       "Wire rope, chain and textile slings respond differently to damage.",
     detail:
-      "Sling selection depends on edge contact, temperature, contamination and the intended arrangement. Each material has distinct inspection criteria.",
+      "Wire rope contains steel wires. Chain uses metal links. Textile slings use fibres. Damage looks different in each material.",
     example:
-      "A fabric sling can suffer serious cuts at a sharp edge even on a light load.",
+      "A light steel plate has a sharp corner. A fabric sling can be cut where it bends around the edge.",
     mistake: "Assuming low weight eliminates edge damage.",
     question: "What can cut a textile sling?",
     choices: ["A legible tag", "An exposed sharp corner"],
     correct: 1,
     reason:
       "Local contact can damage fibres before the whole sling reaches its rating.",
+    tip: "Look at the contact points, heat and chemicals as well as the weight. Follow the checks for that sling material.",
   },
   {
     chapter: 2,
@@ -105,14 +111,15 @@ export const notes: Lesson[] = [
     title: "Shackles and fittings",
     summary: "How does force pass through a connector?",
     detail:
-      "A shackle joins parts of the load path. Pin fit, bow clearance and direction of loading all affect whether the connection suits the job.",
+      "The pin goes through the connection. The curved part is the bow. Both must sit correctly so the load pulls as the maker intended.",
     example:
-      "Two sling eyes crowd together in a narrow fitting. They may press against each other instead of seating correctly.",
+      "Two sling eyes crowd into a narrow bow. They push against one another and cannot sit properly.",
     mistake: "Assuming all pins of a similar diameter are interchangeable.",
     question: "What establishes pin compatibility?",
     choices: ["The specified matching assembly", "Diameter alone"],
     correct: 0,
     reason: "Material, threads and geometry must also match.",
+    tip: "Use the maker’s specified combination of body and pin. Similar diameters can hide different threads or materials.",
   },
   {
     chapter: 2,
@@ -122,14 +129,15 @@ export const notes: Lesson[] = [
     summary:
       "A vertical, basket or choke hitch changes how the sling bears on a load.",
     detail:
-      "A basket supports a load from below. A choke tightens around it. Contact, angles and resistance to slipping differ between arrangements.",
+      "A hitch is the way a sling holds a load. A basket supports it from below. A choke tightens around it. A straight connection pulls directly on a lifting point.",
     example:
-      "A smooth cylindrical load may roll within a loose basket even when the sling has ample strength.",
+      "A round pipe rests in a basket. The sling holds its weight, yet the pipe may still roll or slide.",
     mistake: "Assuming every basket doubles capacity.",
-    question: "What can still happen in a basket?",
-    choices: ["The load can roll", "The load always locks in place"],
+    question: "A smooth pipe hangs in a basket hitch. Can it still move?",
+    choices: ["Yes, it can roll", "No, the hitch locks it"],
     correct: 0,
     reason: "Supporting weight and restraining movement are separate checks.",
+    tip: "Check how the load could move. The hitch, contact area and sling angles all affect the rating and stability.",
   },
   {
     chapter: 2,
@@ -138,14 +146,15 @@ export const notes: Lesson[] = [
     title: "Certificates and condition",
     summary: "Can you connect the item to its inspection record?",
     detail:
-      "Match the unique identification to the certificate, check its status and inspect the item for damage. A certificate describes a past examination.",
+      "A certificate records what an examiner found on a particular date. A pre-use check looks for what has happened since.",
     example:
-      "A chain has a fresh distortion despite a current certificate. Withdraw it for competent assessment.",
+      "A chain passed inspection last week. Today one link is bent. The crew sets it aside for assessment.",
     mistake: "Accepting paperwork in place of a pre-use check.",
     question: "Which issue can arise after inspection?",
     choices: ["A guaranteed increase in capacity", "New damage"],
     correct: 1,
     reason: "An inspection cannot predict later damage.",
+    tip: "Match the ID, check the dates and inspect the actual item. A current certificate cannot rule out fresh damage.",
   },
   {
     chapter: 3,
@@ -154,14 +163,16 @@ export const notes: Lesson[] = [
     title: "One signal source",
     summary: "Why identify the banksman before movement?",
     detail:
-      "One designated signaller gives routine directions under the agreed system. Anyone can call an emergency stop.",
+      "The designated banksman gives normal movement signals. Anyone who sees danger can call an emergency stop.",
     example:
-      "Two people give conflicting directions around a blind corner. Movement stops until the team resolves the conflict.",
+      "Two people give opposite directions. The operator stops while the crew confirms who is directing the movement.",
     mistake: "Following whichever person is closest.",
-    question: "Who may raise an emergency stop?",
+    question:
+      "Someone outside the lifting team spots danger. Who may call an emergency stop?",
     choices: ["Anyone seeing danger", "Only the banksman"],
     correct: 0,
     reason: "A safety stop takes priority over routine directions.",
+    tip: "Identify the designated signaller before starting. Stop if directions conflict or become unclear.",
   },
   {
     chapter: 3,
@@ -170,14 +181,15 @@ export const notes: Lesson[] = [
     title: "Hoist or change radius?",
     summary: "Hook height and boom angle are different controls.",
     detail:
-      "Hoisting changes the length of suspended rope. Changing boom angle can alter both height and radius. Combined movements require clear coordination.",
+      "Hoisting shortens the rope below the boom tip. Luffing means changing the boom angle. Raising the boom usually moves the hook closer to the crane.",
     example:
-      "A load needs to rise beside a wall. Changing the boom angle would also change clearance to the wall.",
+      "A load needs to rise beside a wall. Raising the boom could also move it sideways and reduce the gap.",
     mistake: "Using vague directions such as “up” without naming the motion.",
     question: "Which movement changes the boom angle?",
     choices: ["Hoisting alone", "Luffing"],
     correct: 1,
     reason: "Luffing pivots the boom while hoisting moves the rope.",
+    tip: "Name the intended movement using the agreed signal system. “Up” alone can mean two different things.",
   },
   {
     chapter: 3,
@@ -186,14 +198,15 @@ export const notes: Lesson[] = [
     title: "Slew, travel and stop",
     summary: "The crane and its load can follow different paths.",
     detail:
-      "Slewing rotates the upper structure. Travel moves the base. Telescoping changes boom length. Each movement affects a different part of the clearance envelope.",
+      "Slewing turns the upper part of the crane. Travel moves the base. Telescoping changes boom length. Each motion changes what the crane can reach.",
     example:
-      "A counterweight sweeps towards a barrier while the hook moves away from it.",
+      "As the crane turns, the hook moves away from a fence. The counterweight at the back swings towards it.",
     mistake: "Watching the hook and missing the tail swing.",
     question: "What rotates during a slew?",
     choices: ["Only the hook block", "The upper structure"],
     correct: 1,
     reason: "The counterweight rotates with the upper structure.",
+    tip: "Check the entire area swept by the crane, including its rear. People and obstacles may be outside the load path but inside the tail swing.",
   },
   {
     chapter: 3,
@@ -202,14 +215,15 @@ export const notes: Lesson[] = [
     title: "Radio and blind lifts",
     summary: "What happens if communication breaks down?",
     detail:
-      "A blind lift relies on an agreed communication link. The crew identifies the crane, confirms instructions and stops movement if contact is lost.",
+      "A blind lift means the operator cannot see part of the operation. The team needs a reliable way to pass and confirm instructions.",
     example:
-      "Static masks the final word of a command. The operator cannot safely infer the intended movement.",
+      "A wall hides the load. The radio cuts out halfway through a command. The operator can no longer confirm the route is clear.",
     mistake: "Guessing the missing instruction.",
     question: "What comes first after lost contact?",
     choices: ["Stop and re-establish contact", "Continue the last movement"],
     correct: 0,
     reason: "Silence cannot confirm a clear route.",
+    tip: "Stop movement safely. Re-establish the agreed communication link and confirm instructions before proceeding.",
   },
   {
     chapter: 4,
@@ -218,13 +232,16 @@ export const notes: Lesson[] = [
     title: "Operator responsibilities",
     summary: "What should the operator verify before movement?",
     detail:
-      "The operator compares the plan with the actual machine, its settings and the conditions visible from the cab. A discrepancy requires resolution.",
-    example: "The display shows a different counterweight from the plan.",
+      "The operator compares the machine in front of them with the plan. Actual equipment, settings and working conditions must agree.",
+    example:
+      "The cab display shows a different counterweight from the plan. A setting left over from a previous job could be wrong.",
     mistake: "Relying on a previous shift’s configuration.",
-    question: "Which setting needs verification?",
-    choices: ["The operator’s seat position alone", "The fitted counterweight"],
-    correct: 1,
+    question:
+      "The planned counterweight differs from the display. What should the operator verify on the crane?",
+    choices: ["The fitted counterweight", "Only the plan’s printed value"],
+    correct: 0,
     reason: "Counterweight affects the applicable rating.",
+    tip: "Check the fitted equipment against both the plan and display. Report any difference before moving the load.",
   },
   {
     chapter: 4,
@@ -233,14 +250,15 @@ export const notes: Lesson[] = [
     title: "Crane types",
     summary: "Why does the support system matter?",
     detail:
-      "A crawler transmits forces through tracks. A mobile crane may use outriggers or operate on tyres under specific chart conditions. A fixed crane relies on its foundation.",
+      "A crawler transfers force through tracks. A mobile crane may use outriggers or tyres. A fixed crane transfers force into its foundation.",
     example:
-      "Replacing an outrigger crane with a crawler changes the support loads and working envelope.",
+      "A crawler replaces a crane on outriggers. The same weight now reaches the ground through tracks.",
     mistake: "Transferring a setup plan between crane types.",
     question: "Which check changes with the support system?",
-    choices: ["Ground loading", "The cargo serial number"],
+    choices: ["The support pressure check", "The cargo mass"],
     correct: 0,
     reason: "The support geometry determines where reactions reach the ground.",
+    tip: "Check the support layout and load distribution for the replacement machine. A previous ground assessment may no longer apply.",
   },
   {
     chapter: 4,
@@ -249,14 +267,15 @@ export const notes: Lesson[] = [
     title: "Crane anatomy",
     summary: "Follow the load line back to the carrier.",
     detail:
-      "The hook block hangs from rope passing over sheaves. The boom transmits forces to the rotating structure and ultimately to the supports.",
+      "Follow the rope from the hook block. It bends around grooved wheels called sheaves. The boom transfers forces back to the crane and its supports.",
     example:
-      "A larger hook block can change both available headroom and suspended weight.",
+      "A larger hook block takes up more space above the load. It can also weigh more than the original block.",
     mistake: "Treating the hook block as weightless.",
     question: "Which part redirects the rope?",
     choices: ["A sheave", "An outrigger mat"],
     correct: 0,
     reason: "A sheave guides the rope around a wheel.",
+    tip: "Include block dimensions in the headroom check and its mass according to the chart instructions.",
   },
   {
     chapter: 4,
@@ -265,14 +284,15 @@ export const notes: Lesson[] = [
     title: "Safety devices",
     summary: "What can a warning system actually detect?",
     detail:
-      "A rated capacity indicator depends on its inputs. Anti-two-block protection addresses the hook block approaching the boom head. Neither assesses soil strength.",
+      "A capacity indicator checks the load against the selected setup. Anti-two-block protection helps prevent the hook block hitting the boom head.",
     example:
-      "An incorrect setup selection can make a plausible display misleading.",
+      "The screen shows a low percentage, but the wrong setup is selected. The displayed capacity may belong to another configuration.",
     mistake: "Using a clear display as proof that the ground is suitable.",
     question: "Does an indicator verify buried services?",
     choices: ["Yes", "No"],
     correct: 1,
     reason: "Services need separate site investigation.",
+    tip: "Confirm the machine settings and site conditions independently. The display cannot detect a weak spot in the ground.",
   },
   {
     chapter: 4,
@@ -281,14 +301,15 @@ export const notes: Lesson[] = [
     title: "Crane setup",
     summary: "Support, level and surroundings work together.",
     detail:
-      "Support reactions vary as the crane rotates. Ground conditions, nearby excavations and the specified configuration all matter. Floating supports also introduce motion.",
+      "Ground that looks flat can still be weak. As the crane turns, different supports can take a larger share of the load.",
     example:
-      "A prepared pad ends near an excavation whose influence may extend beyond its visible edge.",
+      "A prepared pad ends near a trench. The soil beside the visible edge may also be disturbed.",
     mistake: "Assuming a flat surface has adequate strength.",
     question: "What can be hidden by a level surface?",
     choices: ["Weak material below", "A verified bearing assessment"],
     correct: 0,
     reason: "Surface appearance alone says little about subsurface support.",
+    tip: "Review the ground below and around each support, including buried services and nearby excavations.",
   },
   {
     chapter: 4,
@@ -297,29 +318,33 @@ export const notes: Lesson[] = [
     title: "Reading the manual",
     summary: "Match the manual to the actual crane.",
     detail:
-      "The manufacturer defines configurations, restrictions and operating limits. Chart notes and setup instructions belong together.",
-    example: "Two variants share a trade name but have different boom options.",
+      "Two cranes with the same trade name can have different booms or controls. The manual must match the machine and fitted equipment.",
+    example:
+      "The job file shows a boom option that the actual crane does not have. The chart in that file may not apply.",
     mistake: "Using a chart from a similar model.",
     question: "Which evidence identifies the right manual?",
     choices: ["Machine identification and revision", "Matching paint colour"],
     correct: 0,
     reason: "Variants can have different limits.",
+    tip: "Check the machine identification, equipment options and manual revision before using the chart.",
   },
   {
     chapter: 5,
-    pages: "85–86",
+    pages: "85–87",
     art: 7,
     title: "Supervision and briefing",
     summary: "How does a plan become a shared understanding?",
     detail:
-      "The supervisor checks the crew, equipment and controls against the approved plan. Asking people to explain their duties can uncover misunderstandings.",
+      "A briefing should help each person explain what they will do and when to stop. The supervisor checks that everyone understands.",
     example:
-      "A replacement rigger arrives after the toolbox talk and needs the same briefing.",
+      "A replacement rigger arrives late. The supervisor asks them to point out the lifting points and describe the agreed signals.",
     mistake: "Equating attendance with understanding.",
-    question: "What checks understanding?",
+    question:
+      "How can a supervisor check that someone understood the briefing?",
     choices: ["A signature alone", "A crew member explaining their role"],
     correct: 1,
     reason: "Explaining the task reveals what a person understood.",
+    tip: "Ask people to repeat their task in their own words. This can reveal a misunderstanding before the lift.",
   },
   {
     chapter: 5,
@@ -328,14 +353,15 @@ export const notes: Lesson[] = [
     title: "Exclusion zones",
     summary: "A moving load can create trapping points.",
     detail:
-      "The danger area includes possible swing, drop and crush zones as well as the intended travel path. Initial movement may reveal unexpected imbalance.",
+      "An exclusion zone keeps people clear of places a load could fall, swing or trap them. The danger can extend beyond the space directly below it.",
     example:
-      "A suspended frame rotates towards a column, closing a previously open gap.",
+      "A hanging frame turns slowly towards a column. The gap between them gets smaller until there is no room for a person.",
     mistake: "Standing between a load and a fixed object.",
     question: "Why is the narrowing gap dangerous?",
     choices: ["It can trap a person", "It reduces the load mass"],
     correct: 0,
     reason: "Even slow movement can cause crushing.",
+    tip: "Look for closing gaps at the pickup, along the route and at landing. Keep clear of both the load and fixed objects.",
   },
   {
     chapter: 5,
@@ -344,14 +370,16 @@ export const notes: Lesson[] = [
     title: "Changing conditions",
     summary: "When does a briefing need revisiting?",
     detail:
-      "Visibility, weather, fatigue and changes to the route can undermine controls. Stop and reassess when the assumptions no longer hold.",
+      "A plan relies on conditions such as light, weather and visibility. If those change, a control that worked earlier can stop working.",
     example:
-      "At dusk a signaller becomes difficult to distinguish against floodlights.",
+      "At dusk a floodlight shines behind the banksman. The operator can see a person but cannot distinguish the signals.",
     mistake: "Assuming an unchanged load means an unchanged risk.",
-    question: "What changed in this example?",
-    choices: ["The frame dimensions", "Signal visibility"],
-    correct: 1,
+    question:
+      "A floodlight behind the banksman makes hand signals hard to see. Which control has weakened?",
+    choices: ["Signal visibility", "The ground support"],
+    correct: 0,
     reason: "Reliable communication depends on the actual conditions.",
+    tip: "Pause, report the change and reassess the controls. The load may be unchanged while the conditions have changed.",
   },
   {
     chapter: 6,
@@ -360,14 +388,15 @@ export const notes: Lesson[] = [
     title: "Planning responsibility",
     summary: "What information does an appointed person bring together?",
     detail:
-      "The appointed person coordinates load data, equipment selection, site constraints and controls into a plan that others can review and execute.",
+      "The appointed person brings together the load details, equipment, route and safety checks. A change to one can affect the others.",
     example:
-      "A supplier’s updated drawing moves a lifting point and affects both rigging geometry and the sketch.",
+      "A supplier moves a lifting point on a revised drawing. The sling angles and forces may now be different.",
     mistake: "Updating a drawing without checking related calculations.",
-    question: "Which document may also need revision?",
+    question: "The lifting point moved. What needs review besides the drawing?",
     choices: ["Only the cover sheet", "The rigging calculation"],
     correct: 1,
     reason: "Geometry links the drawing and the calculations.",
+    tip: "Trace the change through the drawing, calculations and instructions. Keep the approved documents consistent.",
   },
   {
     chapter: 6,
@@ -376,14 +405,15 @@ export const notes: Lesson[] = [
     title: "Lift categories",
     summary: "Why can a light lift require extensive review?",
     detail:
-      "The applicable procedure defines classification and approval. Complexity, consequences, equipment and surroundings can matter as much as mass.",
+      "A light load can still have serious consequences if it falls. Site rules determine the category and who must review the plan.",
     example:
-      "A small component must pass near operating pipework. Its route introduces a hazard absent in an open yard.",
+      "The same valve could move across an open yard or over equipment still in operation. The second route exposes more people and plant to harm.",
     mistake: "Classifying by tonnes alone.",
     question: "Which factor can change the category?",
-    choices: ["Exposure to live plant", "The font on the drawing"],
+    choices: ["Exposure to live plant", "The plan’s page count"],
     correct: 0,
     reason: "Consequences can affect the required level of review.",
+    tip: "Check the site classification criteria for surroundings, people, equipment and complexity as well as mass.",
   },
   {
     chapter: 6,
@@ -392,14 +422,15 @@ export const notes: Lesson[] = [
     title: "Risk assessment",
     summary: "What is the difference between a hazard and a control?",
     detail:
-      "A hazard can cause harm. A control removes the exposure or reduces its likelihood or consequences. Remaining risk still needs assessment.",
+      "A hazard is something that can cause harm. A control changes the work to reduce that danger. Check what risk remains after the control is in place.",
     example:
-      "A pedestrian crossing intersects the route. Separating the routes removes that interaction.",
+      "A pedestrian route crosses the load path. A separate walkway keeps people away from the moving load.",
     mistake: "Listing the hazard without assigning action.",
-    question: "Which is a control?",
+    question: "Which action reduces the risk of people entering the load path?",
     choices: ["A suspended load", "Redirecting pedestrians"],
     correct: 1,
     reason: "Separation reduces exposure to the hazard.",
+    tip: "Name the action, who will carry it out and how the team will check it works.",
   },
   {
     chapter: 6,
@@ -408,14 +439,18 @@ export const notes: Lesson[] = [
     title: "Method statements",
     summary: "What goes between setup and landing?",
     detail:
-      "A method statement describes sequence, responsibilities and hold points. The lifting plan supplies equipment, geometry and capacity information.",
+      "A method statement explains the order of the work and who does each part. A hold point is a planned pause for a required check.",
     example:
-      "A hold point requires confirmation of support preparation before the next stage.",
+      "The plan requires confirmation that the ground is ready. The team waits at this stage for the named person to confirm it.",
     mistake: "Leaving the release authority unspecified.",
     question: "What makes a hold point useful?",
-    choices: ["A defined check and responsible person", "A page number alone"],
-    correct: 0,
+    choices: [
+      "The next scheduled time alone",
+      "A defined check and responsible person",
+    ],
+    correct: 1,
     reason: "The team must know what to verify and who can release the stage.",
+    tip: "State what must be checked, what evidence is needed and who can release the hold point.",
   },
   {
     chapter: 6,
@@ -424,14 +459,15 @@ export const notes: Lesson[] = [
     title: "Special lifts",
     summary: "Can the exposure be removed at the planning stage?",
     detail:
-      "Lifting near live plant requires a review of alternatives and site-specific controls. Specialist lifts may require additional permissions and expertise.",
+      "Planning starts by asking if the danger can be removed. Some lifts need extra permissions and specialist review because of what lies below.",
     example:
-      "A different assembly location could eliminate a crossing over operational equipment.",
+      "The shortest route crosses operating equipment. Assembling the load elsewhere could avoid that crossing altogether.",
     mistake: "Treating a shorter route as automatically safer.",
     question: "What should the planner consider first?",
     choices: ["Avoiding the exposure", "Only reducing travel time"],
     correct: 0,
     reason: "An alternative route can remove a hazard entirely.",
+    tip: "Compare safer routes and methods first. Where exposure remains, follow the site’s special lift requirements.",
   },
   {
     chapter: 7,
@@ -440,14 +476,15 @@ export const notes: Lesson[] = [
     title: "Units and checks",
     summary: "Start with a sketch and consistent units.",
     detail:
-      "Label known dimensions, the unknown and the units. Estimate the result before calculating and check its scale afterwards.",
+      "Use one unit for length before you multiply. A square metre means one metre along each of two sides.",
     example:
-      "A side of 500 mm equals 0.5 m. A square with that side covers 0.25 m².",
+      "A 500 mm square has sides of 0.5 m. Multiply 0.5 m × 0.5 m to get 0.25 m².",
     mistake: "Converting only one of two dimensions.",
     question: "What is 500 mm in metres?",
     choices: ["5 m", "0.5 m"],
     correct: 1,
     reason: "There are 1,000 millimetres in one metre.",
+    tip: "Write the unit beside each length. A length conversion happens twice for area and three times for volume.",
   },
   {
     chapter: 7,
@@ -456,13 +493,15 @@ export const notes: Lesson[] = [
     title: "Triangles and angles",
     summary: "Where is the angle measured from?",
     detail:
-      "In a right triangle the horizontal and vertical components depend on the reference axis. Angles measured from horizontal and vertical add to 90°.",
-    example: "A line at 30° above horizontal is 60° from vertical.",
+      "A sling can be measured from a level line or a vertical line. In a right triangle the two angles add up to 90°.",
+    example:
+      "A leg slopes 30° above horizontal. Subtract 30° from 90° to find its angle from vertical, 60°.",
     mistake: "Using the same angle value after switching axes.",
-    question: "What complements 20° in a right triangle?",
+    question: "A leg is 20° from vertical. What is its angle above horizontal?",
     choices: ["70°", "80°"],
     correct: 0,
     reason: "The two acute angles add to 90°.",
+    tip: "Draw a short horizontal or vertical line beside the angle. Label the angle before choosing a formula.",
   },
   {
     chapter: 7,
@@ -471,14 +510,16 @@ export const notes: Lesson[] = [
     title: "Mass from volume",
     summary: "How much material is actually present?",
     detail:
-      "Mass equals material volume multiplied by density. Voids reduce material volume, while contents and attachments add mass.",
+      "Density tells you how much one cubic metre of material weighs in kilograms. Multiply density by the volume of material to get its mass.",
     example:
-      "A solid block of 0.2 m³ at an assumed density of 2,000 kg/m³ has a mass of 400 kg.",
+      "Imagine a solid block with a volume of 0.2 m³. Each cubic metre has a mass of 2,000 kg. One fifth of that is 400 kg.",
     mistake: "Applying solid density to an empty box’s outer volume.",
-    question: "What is 0.2 × 2,000?",
+    question:
+      "A 0.2 m³ block has a density of 2,000 kg/m³. What is its mass in kilograms?",
     choices: ["400", "4,000"],
     correct: 0,
     reason: "The cubic metres cancel to leave kilograms.",
+    tip: "Count the material actually present. Remove empty spaces and include any contents or attachments separately.",
   },
   {
     chapter: 7,
@@ -487,14 +528,15 @@ export const notes: Lesson[] = [
     title: "Suspended mass",
     summary: "Which items travel with the load?",
     detail:
-      "Account for the payload and suspended tackle. The applicable manufacturer’s chart determines how the hook block and other deductions enter the check.",
+      "The crane carries the gear hanging with the load too. List each item once, then check what the chart includes.",
     example:
-      "A 900 kg object and 100 kg of rigging total 1,000 kg before any further chart-specific allowances.",
+      "A 900 kg object hangs from 100 kg of rigging. The subtotal is 1,000 kg before other items required by the chart.",
     mistake: "Omitting attachments or counting a deduction twice.",
-    question: "What is this subtotal?",
+    question: "What is the subtotal for a 900 kg load and 100 kg rigging?",
     choices: ["900 kg", "1,000 kg"],
     correct: 1,
     reason: "The rigging also hangs from the crane.",
+    tip: "Read the notes on hook blocks and attachments. Mark each item as included or still to be counted.",
   },
   {
     chapter: 7,
@@ -503,14 +545,16 @@ export const notes: Lesson[] = [
     title: "Sling length",
     summary: "How do span and headroom relate?",
     detail:
-      "For centred, symmetrical legs, the horizontal run is half the distance between lifting points. With vertical rise it forms a right triangle.",
+      "With two equal legs and a centred hook, each leg makes a right triangle. The short sides are half the span and the height above the load.",
     example:
-      "A 6 m span and 4 m rise give a theoretical straight leg of √(3² + 4²) = 5 m between bearing points.",
+      "A 6 m span gives a 3 m horizontal run. The rise is 4 m. The straight distance between bearing points is √(3² + 4²) = 5 m.",
     mistake: "Using the full span for each leg.",
-    question: "What is the horizontal run here?",
+    question:
+      "The hook is centred above a 6 m span. How far does each leg reach horizontally?",
     choices: ["3 m", "6 m"],
     correct: 0,
     reason: "The hook is over the centre in this example.",
+    tip: "Draw one leg at a time. Half the span works only when the hook is centred between the points.",
   },
   {
     chapter: 7,
@@ -519,30 +563,33 @@ export const notes: Lesson[] = [
     title: "Required sling rating",
     summary: "Why is a leg force different from a sling rating?",
     detail:
-      "Calculated demand describes the force on a leg. The manufacturer’s rating describes permitted use for stated conditions, including the hitch and angle.",
+      "Tension is the pull along the sling. The rating tells you how much pull the equipment can take under stated conditions.",
     example:
-      "A leg carries an angled pull. Its vertical component alone understates the tension.",
+      "A sloping sling pulls both up and sideways. The upward part may support half the weight while the full pull is higher.",
     mistake: "Comparing only the vertical share with a rating.",
     question: "Which quantity includes the angled pull?",
     choices: ["Vertical share alone", "Leg tension"],
     correct: 1,
     reason: "The tension acts along the sling.",
+    tip: "Compare the calculated pull with the applicable rating for the actual arrangement. Check the hitch and angle basis.",
   },
   {
     chapter: 7,
     pages: "157–162",
-    art: 9,
+    art: 22,
     title: "Hollow pipe mass",
     summary: "How much of a pipe is steel?",
     detail:
-      "The wall area is the outer circular area minus the bore area. Multiply by length for material volume, then by density for mass.",
+      "A pipe has a hollow centre. Find the area of the outer circle and subtract the opening. Multiply the wall area by length and material density to get mass.",
     example:
-      "With 100 mm outer diameter and 10 mm wall thickness, the bore diameter is 80 mm.",
+      "A pipe measures 100 mm across the outside. The wall is 10 mm thick on each side. The opening measures 100 − 10 − 10 = 80 mm.",
     mistake: "Subtracting the wall thickness only once.",
-    question: "What is the bore diameter?",
+    question:
+      "What is the bore if the outside diameter is 100 mm and each wall is 10 mm thick?",
     choices: ["90 mm", "80 mm"],
     correct: 1,
     reason: "The diameter crosses both walls.",
+    tip: "Draw the pipe end. A straight line across it crosses two walls. Account separately for flanges, coatings or trapped contents.",
   },
   {
     chapter: 7,
@@ -551,31 +598,34 @@ export const notes: Lesson[] = [
     title: "Sling set capacity",
     summary: "Do four legs always share equally?",
     detail:
-      "Small differences in length, stiffness and lifting point height can redistribute force. Use the rated assembly configuration and applicable load-sharing assumptions.",
+      "Four legs do not always carry four equal shares. Even a small difference in length can leave one leg slack.",
     example:
-      "One leg hangs slack on a rigid frame. The other legs must carry the load.",
+      "A rigid frame hangs from four legs. One leg is loose, so the other legs carry the load.",
     mistake:
       "Multiplying a single-leg rating by four without checking the assembly.",
     question: "Does a slack leg carry its assumed share?",
     choices: ["No", "Yes"],
     correct: 0,
     reason: "A slack leg cannot sustain the assigned tension.",
+    tip: "Use the rated assembly and the correct load sharing assumptions. Counting visible legs does not tell you the force in each.",
   },
   {
     chapter: 7,
     pages: "191–204",
-    art: 0,
+    art: 25,
     title: "Unequal load shares",
     summary: "Which end of a beam carries more?",
     detail:
-      "For two vertical supporting forces, balance moments about either support. The reaction closer to the centre of gravity is larger.",
+      "For a beam on two supports, the support closer to the balance point carries more. The turning effects must balance too.",
     example:
-      "A 12 kN load acts 1 m from the left support on a 3 m span. The right reaction is 12 × 1 ÷ 3 = 4 kN and the left is 8 kN.",
+      "A 12 kN force acts 1 m from the left support. Ignore the beam’s own weight. The supports are 3 m apart. The right takes 12 × 1 ÷ 3 = 4 kN. The left takes 12 − 4 = 8 kN.",
     mistake: "Splitting an offset load equally.",
-    question: "Which support carries 8 kN?",
+    question:
+      "For the 12 kN load 1 m from the left support on a 3 m span, which support carries 8 kN?",
     choices: ["Right", "Left"],
     correct: 1,
     reason: "The reactions balance both force and moment.",
+    tip: "Check that the upward forces add to the weight and that the moments balance. Equal shares require a centred load in this model.",
   },
   {
     chapter: 7,
@@ -584,14 +634,15 @@ export const notes: Lesson[] = [
     title: "Spreader forces",
     summary: "What does a spreader do to the load path?",
     detail:
-      "A spreader can keep lower sling legs vertical while the inward components of the upper sling forces compress the spreader. A lifting beam may instead work mainly in bending.",
+      "A spreader holds two lower connections apart. Angled slings above it pull its ends inwards. That squeeze is called compression.",
     example:
-      "A long frame needs separation between lower connections to protect its edges.",
+      "A frame needs vertical lower slings to keep them clear of its edges. The spreader keeps the top ends of those slings apart.",
     mistake: "Treating lifting beams and spreaders as interchangeable.",
     question: "What can the inward components produce?",
     choices: ["Compression", "Zero internal force"],
     correct: 0,
     reason: "Opposing inward forces compress the member.",
+    tip: "Check the device design and marked configuration. A lifting beam may carry bending forces where a spreader carries compression.",
   },
   {
     chapter: 7,
@@ -600,14 +651,15 @@ export const notes: Lesson[] = [
     title: "Offshore containers",
     summary: "Why does service type matter?",
     detail:
-      "Offshore handling can introduce motion and impact. The container, lifting set, markings and certification must suit the specified service.",
+      "A container lifted at sea can move with the vessel. Its lifting points and sling set must be suitable for that service.",
     example:
-      "Two containers have the same gross mass but different approval markings.",
+      "Two containers show the same gross mass. Only one has documented approval for the intended offshore use.",
     mistake: "Inferring offshore suitability from mass alone.",
     question: "What distinguishes the service rating?",
     choices: ["Applicable approval and identification", "Colour alone"],
     correct: 0,
     reason: "The service conditions form part of the design basis.",
+    tip: "Check the container identity, service approval and matching lifting set. Mass by itself tells you none of these.",
   },
   {
     chapter: 7,
@@ -616,14 +668,16 @@ export const notes: Lesson[] = [
     title: "Working sectors",
     summary: "Can a rating change during rotation?",
     detail:
-      "Some crane charts distinguish front, rear and side sectors. The support geometry relative to the load changes as the crane slews.",
+      "Some cranes have different ratings over the front, rear or side. As the crane turns, the load changes position relative to the supports.",
     example:
-      "A load starts over the rear and finishes over the side at constant radius.",
+      "The hook travels in a circle at the same radius. It starts behind the crane and finishes over the side.",
     mistake: "Checking the pick position alone.",
-    question: "Can a sector boundary matter at fixed radius?",
-    choices: ["No", "Yes"],
-    correct: 1,
+    question:
+      "The load crosses from the rear sector to the side. Must the team check which ratings apply?",
+    choices: ["Yes", "No"],
+    correct: 0,
     reason: "The chart may assign different ratings to different sectors.",
+    tip: "Follow the full arc on the working area diagram. Check every sector the load crosses.",
   },
   {
     chapter: 7,
@@ -632,14 +686,16 @@ export const notes: Lesson[] = [
     title: "Mechanical advantage",
     summary: "How do rope parts share a load?",
     detail:
-      "In an ideal pulley system, the supporting rope parts share the moving block’s load. Friction and equipment limits affect real line forces.",
+      "Several rope sections can support one moving block. In a simple frictionless model each vertical supporting section carries an equal share.",
     example:
-      "Four vertical supporting parts share 20 kN equally in an ideal model. Each carries 5 kN.",
+      "Four supporting sections carry 20 kN. Divide 20 by 4 to get 5 kN per section in this ideal example.",
     mistake: "Counting rope sections that do not support the moving block.",
-    question: "What is the ideal share per part?",
+    question:
+      "Four vertical parts share 20 kN equally. How much does each carry?",
     choices: ["5 kN", "80 kN"],
     correct: 0,
     reason: "Divide 20 kN by four supporting parts.",
+    tip: "Trace the sections supporting the moving block. A rope that only redirects the pull may not add support. Real systems also have friction.",
   },
   {
     chapter: 7,
@@ -648,15 +704,16 @@ export const notes: Lesson[] = [
     title: "Crane utilisation",
     summary: "How much of the applicable rating is used?",
     detail:
-      "Divide the comparable load demand by the applicable rated capacity and multiply by 100. The calculation alone does not establish permission to lift.",
+      "Utilisation tells you what percentage of the applicable chart capacity the lift uses. Divide demand by capacity and multiply by 100.",
     example:
-      "A hypothetical 6 t demand against an 8 t rating gives 75% utilisation.",
+      "An example demand is 6 t. The matching chart entry is 8 t. Divide 6 by 8 to get 0.75, or 75%.",
     mistake:
       "Using the crane’s advertised maximum instead of the applicable chart entry.",
-    question: "What is 6 divided by 8 as a percentage?",
+    question: "What percentage is 6 t of an 8 t capacity?",
     choices: ["75%", "60%"],
     correct: 0,
     reason: "The denominator is the applicable capacity.",
+    tip: "Use the rated capacity for that position and setup. A percentage alone cannot tell you whether a lift is permitted.",
   },
   {
     chapter: 7,
@@ -665,14 +722,15 @@ export const notes: Lesson[] = [
     title: "Wind and exposed area",
     summary: "Why can a light panel be difficult to control?",
     detail:
-      "Wind force depends on projected area, shape and wind speed. In a simple model it varies with the square of speed when other terms stay constant.",
+      "A broad surface catches wind like a sail. Wind force also grows quickly with speed. In a simple model, twice the speed means four times the force.",
     example:
-      "Doubling speed in that model multiplies force by four. Actual wind limits come from the applicable instructions and plan.",
+      "Turn a light panel from edge-on to face-on. Its mass stays the same, but more surface faces the wind.",
     mistake: "Judging wind exposure by mass alone.",
     question: "Which presents more area to the wind?",
     choices: ["The same panel edge-on", "A panel face-on"],
     correct: 1,
     reason: "Orientation changes the area facing the wind.",
+    tip: "Check the exposed area, shape, orientation and applicable wind limits. A light object can still be difficult to control.",
   },
   {
     chapter: 7,
@@ -681,14 +739,15 @@ export const notes: Lesson[] = [
     title: "Tandem load transfer",
     summary: "Why examine intermediate positions?",
     detail:
-      "Forces can transfer between cranes during rotation. Each stage has its own geometry, radii and applicable capacities.",
+      "A tandem lift uses two cranes together. As the load turns, each crane’s share and distance to the load can change.",
     example:
-      "A vessel changes from horizontal to upright. One support progressively takes more of the load.",
+      "One crane holds the top of a vessel and the other supports its base. While the vessel turns upright, more weight may transfer to the top crane.",
     mistake: "Checking only the initial and final positions.",
-    question: "Which positions can govern?",
+    question: "When could one crane carry its greatest share of the load?",
     choices: ["Intermediate positions too", "Only the start"],
     correct: 0,
     reason: "Load share and available rating can change together.",
+    tip: "Check both cranes at the same stage. The most demanding point can come between the start and finish.",
   },
   {
     chapter: 7,
@@ -697,14 +756,16 @@ export const notes: Lesson[] = [
     title: "Calculation factors",
     summary: "Which effect does each allowance represent?",
     detail:
-      "A factor may address uncertainty, motion or a particular loading condition. Record its source, scope and whether the calculation already includes that effect.",
+      "A factor is a multiplier. Each one has a purpose, such as allowing for motion or uncertainty in weight.",
     example:
-      "An input already incorporates a dynamic allowance. Applying it again would count the same effect twice.",
+      "A supplied value already allows for movement. Multiplying it by the same motion factor again would count that effect twice.",
     mistake: "Combining factors without checking their definitions.",
-    question: "What needs tracing first?",
+    question:
+      "Before adding a factor, what do you need to know about the starting value?",
     choices: ["The largest number on the page", "The basis of each input"],
     correct: 1,
     reason: "The basis reveals which effects are already included.",
+    tip: "Record the source and purpose of each factor. Check which allowances the input already includes.",
   },
   {
     chapter: 8,
@@ -713,14 +774,15 @@ export const notes: Lesson[] = [
     title: "Building the plan",
     summary: "What information connects every sheet?",
     detail:
-      "Start with verified load data, the route and site constraints. Keep equipment choices, calculations, drawings and sequence consistent across revisions.",
+      "The plan connects the load, route, equipment and people. A new landing point can change more than the drawing.",
     example:
-      "A revised landing point changes the final radius and may affect the governing chart entry.",
+      "A route changes to avoid a pipe rack. The new landing point is farther from the crane. The capacity check must reflect the new radius.",
     mistake: "Changing the sketch alone.",
     question: "What needs rechecking after moving the landing point?",
-    choices: ["Only the document title", "The radius and capacity"],
-    correct: 1,
+    choices: ["The radius and capacity", "Only the landing area"],
+    correct: 0,
     reason: "A changed position alters the geometry.",
+    tip: "Follow each change through the route, drawings, calculations and plan before approval.",
   },
   {
     chapter: 8,
@@ -729,14 +791,15 @@ export const notes: Lesson[] = [
     title: "Calculation sheets",
     summary: "Can a reviewer reproduce the result?",
     detail:
-      "A calculation sheet identifies source values, units, equipment configuration, chart references and the stage being checked.",
+      "A reviewer needs enough information to repeat the calculation. Include the source, units, setup, position and chart entry.",
     example:
-      "A reviewer sees a utilisation percentage but no radius or capacity entry. The result cannot be traced.",
+      "A sheet says “75% used” without saying which radius or capacity the planner used. Several different inputs could give that result.",
     mistake: "Reporting a percentage without its inputs.",
     question: "Which detail helps reproduce the result?",
-    choices: ["The exact chart entry", "The paper size"],
-    correct: 0,
+    choices: ["The percentage alone", "The exact chart entry"],
+    correct: 1,
     reason: "The chart entry establishes the comparison basis.",
+    tip: "Keep the actual numbers next to the result. Make it possible to find the matching chart page and row.",
   },
   {
     chapter: 8,
@@ -745,30 +808,33 @@ export const notes: Lesson[] = [
     title: "Plan and elevation",
     summary: "What does each drawing reveal?",
     detail:
-      "A plan view shows horizontal relationships such as slew paths. An elevation shows heights, boom clearance and vertical headroom.",
+      "A plan looks down from above. An elevation looks from the side. Use both to understand where the load travels and how much room it has.",
     example:
-      "A pipe rack appears clear in plan but crosses the hook’s vertical envelope in elevation.",
+      "A load appears to fit between two columns from above. A side view reveals a pipe crossing the gap overhead.",
     mistake: "Assuming one view proves clearance.",
     question: "Which view best shows headroom?",
     choices: ["Plan alone", "Elevation"],
     correct: 1,
     reason: "Height is visible in the side view.",
+    tip: "Check side clearance and headroom together. A clear space on one drawing can hide an obstruction in the other view.",
   },
   {
     chapter: 8,
     pages: "268–273",
-    art: 2,
+    art: 21,
     title: "Crawler crane study",
     summary: "How do track orientation and radius interact?",
     detail:
-      "A crawler study links the actual track configuration and ground support to each stage of the load path and its chart.",
+      "A crawler travels on tracks. The position of the boom relative to the tracks can matter as much as the distance to the load.",
     example:
-      "The longest radius occurs between pickup and landing. The intermediate stage deserves its own check.",
+      "The load travels around a structure. The crane reaches farther during the turn than at either end of the route.",
     mistake: "Assuming the final radius is the largest.",
-    question: "Which stage needs checking here?",
+    question:
+      "The hook travels farthest out during the turn. Which stage could set the capacity limit?",
     choices: ["The intermediate stage", "Only landing"],
     correct: 0,
     reason: "The governing point can occur during movement.",
+    tip: "Check intermediate points along the route, including track orientation, support and the applicable chart.",
   },
   {
     chapter: 8,
@@ -777,15 +843,16 @@ export const notes: Lesson[] = [
     title: "Two-crane sequence",
     summary: "How do two operators follow one plan?",
     detail:
-      "A coordinated sequence identifies roles, communication, hold points and stage-specific geometry for both machines.",
+      "Both cranes work on the same load. Their drawings and calculations need to show the same moment in the lift.",
     example:
-      "An upending drawing shows each crane’s hook position alongside the vessel angle at each stage.",
+      "One sheet shows the vessel horizontal. Another shows it halfway upright. Those two hook loads belong to different stages.",
     mistake:
       "Reviewing two independent drawings without matching their stages.",
     question: "What should align across both drawings?",
-    choices: ["The stage and vessel position", "Only the drawing border"],
+    choices: ["The stage and vessel position", "Only the stage number"],
     correct: 0,
     reason: "Both cranes act on the same load at the same time.",
+    tip: "Give each stage a common number. Match both hook positions and load shares to the same vessel angle.",
   },
   {
     chapter: 8,
@@ -794,14 +861,16 @@ export const notes: Lesson[] = [
     title: "Document control",
     summary: "Is the crew reading the approved revision?",
     detail:
-      "Check that the plan, method, permits, inspection records and briefing refer to the same job and valid issue.",
+      "The revision tells you which version of a document you have. The crew needs the approved version for the actual job.",
     example:
-      "The supervisor’s copy predates a change to the rigging arrangement.",
+      "A lifting point moved in revision C. The crew still has a signed drawing from revision B.",
     mistake: "Assuming a signed older copy is current.",
-    question: "What resolves the mismatch?",
+    question:
+      "Two copies show different lifting points. What resolves the mismatch?",
     choices: ["Using the nearest copy", "Confirming the approved revision"],
     correct: 1,
     reason: "Approval applies to a specific issue.",
+    tip: "Compare the document number and revision against the approved list. Resolve any mismatch before the briefing.",
   },
   {
     chapter: 9,
@@ -810,14 +879,15 @@ export const notes: Lesson[] = [
     title: "Practice routine",
     summary: "How can you test your understanding?",
     detail:
-      "Read one concept, draw it from memory, solve an example and explain your assumptions aloud. Compare the reasoning with the source.",
+      "Test yourself by explaining a drawing without looking at the answer. Drawing the distances can reveal an assumption you missed.",
     example:
-      "Sketch a hook and two suspension points before marking half-span and rise.",
+      "Sketch a hook above two lifting points. Mark the full span, then trace the shorter horizontal distance used for one leg.",
     mistake: "Memorising an answer without the geometry.",
     question: "What reveals a mistaken assumption?",
-    choices: ["Explaining the sketch", "Copying the result"],
+    choices: ["Explaining the sketch", "Repeating the final number"],
     correct: 0,
     reason: "The sketch exposes which distances you used.",
+    tip: "Say why each number belongs in the calculation. If you cannot explain it, check the sketch before using it.",
   },
   {
     chapter: 9,
@@ -826,14 +896,16 @@ export const notes: Lesson[] = [
     title: "Try a geometry problem",
     summary: "Find the rise of an ideal symmetrical sling.",
     detail:
-      "For a right triangle, rise squared equals leg length squared minus horizontal run squared.",
+      "In a right triangle, the square of the longest side equals the sum of the other two squares. You can work backwards to find a missing height.",
     example:
-      "Two 5 m legs span 8 m. Each horizontal run is 4 m. The ideal rise is √(25 − 16).",
+      "Two 5 m legs meet above the centre of an 8 m span. Each runs 4 m horizontally. The rise is √(5² − 4²) = √9.",
     mistake: "Using 8 m as the run of one leg.",
-    question: "What is the rise?",
+    question:
+      "Each leg is 5 m long with a 4 m horizontal run. What is the rise?",
     choices: ["3 m", "4 m"],
     correct: 0,
     reason: "Three squared plus four squared equals five squared.",
+    tip: "The sloping leg is the longest side. If a proposed horizontal run is longer than the leg, recheck the drawing.",
   },
   {
     chapter: 9,
@@ -842,14 +914,16 @@ export const notes: Lesson[] = [
     title: "Spot the discrepancy",
     summary: "Can you find a mismatch between a drawing and a chart?",
     detail:
-      "Trace a dimension from the drawing to the calculation. Compare the equipment setup and units before accepting the result.",
+      "Follow one dimension from the drawing to the calculation. Both should describe the same position, setup and units.",
     example:
-      "The drawing shows 14 m radius. The capacity check lists 12 m for the same position.",
+      "The drawing shows a 14 m radius. The associated capacity check uses 12 m. The figures disagree by 2 m.",
     mistake: "Assuming the smaller radius is a conservative choice.",
-    question: "What should the reviewer do?",
+    question:
+      "The drawing gives a 14 m radius, but the chart check uses 12 m. What should the reviewer do?",
     choices: ["Accept the smaller radius", "Flag and reconcile the mismatch"],
     correct: 1,
     reason: "A different radius may give a different capacity.",
+    tip: "Flag the difference and verify the correct radius. A shorter radius can give an unrealistically high capacity.",
   },
   {
     chapter: 9,
@@ -858,14 +932,15 @@ export const notes: Lesson[] = [
     title: "Review your answers",
     summary: "How can a second method catch an error?",
     detail:
-      "Check units and work backwards from an answer. A result can look reasonable while the underlying calculation is wrong.",
+      "Use a second method to check a result. Estimating first can help spot a misplaced decimal point.",
     example:
-      "A student reports 40% of 10 t as 5 t. Multiplying 10 by 0.40 gives 4 t.",
+      "Someone says 40% of 10 t is 5 t. Half of 10 t is 5 t, so 40% must be less than that.",
     mistake: "Accepting an answer because it looks familiar.",
     question: "What is 40% of 10 t?",
     choices: ["4 t", "5 t"],
     correct: 0,
     reason: "Five tonnes would be half, or 50%.",
+    tip: "Convert the percentage to a decimal and multiply. Compare the result with your estimate.",
   },
   {
     chapter: 10,
@@ -874,14 +949,15 @@ export const notes: Lesson[] = [
     title: "Formula reference",
     summary: "Which quantities go into a moment?",
     detail:
-      "A force’s moment about an axis equals the force times its perpendicular lever arm in a simple planar model. Keep force and distance units visible.",
+      "A moment measures the turning effect of a force. Multiply the force by the shortest distance from the pivot to the force’s line of action.",
     example:
-      "A vertical force of 3 kN acts 2 m horizontally from a pivot. The moment magnitude is 6 kN·m.",
+      "A downward force of 3 kN acts 2 m horizontally from a pivot. The turning effect is 3 × 2 = 6 kN·m.",
     mistake: "Using the sloping distance instead of the perpendicular arm.",
     question: "Which unit describes this moment?",
     choices: ["kN/m²", "kN·m"],
     correct: 1,
     reason: "Moment combines force and distance by multiplication.",
+    tip: "Draw a right angle to the force line. For a vertical force, the lever arm is horizontal.",
   },
   {
     chapter: 10,
@@ -890,14 +966,15 @@ export const notes: Lesson[] = [
     title: "Lifting glossary",
     summary: "How do mass, force and pressure differ?",
     detail:
-      "Mass is expressed in kilograms, force in newtons and pressure in force per area. One kilopascal equals one kilonewton per square metre.",
+      "Kilograms measure mass. Newtons measure force. Pressure tells you how much force acts on each unit of area.",
     example:
-      "A ground report lists kPa. An outrigger reaction in kN needs a bearing area before the quantities can be compared.",
+      "An outrigger applies 40 kN over an effective area of 2 m². The average pressure is 20 kN/m², which equals 20 kPa.",
     mistake: "Comparing a force directly to pressure.",
     question: "Which quantity uses kPa?",
     choices: ["Mass", "Pressure"],
     correct: 1,
     reason: "Pressure describes force distributed over area.",
+    tip: "Compare like units. A ground pressure in kPa cannot be compared directly with a force in kN.",
   },
   {
     chapter: 10,
@@ -906,14 +983,15 @@ export const notes: Lesson[] = [
     title: "Inspection notes",
     summary: "How do identity and condition fit together?",
     detail:
-      "Inspection criteria differ for lifting appliances, slings, connectors and lifted equipment. Identify the item, consult its specific criteria and record defects for competent review.",
+      "A hook can bend. Webbing can tear. Different items need different checks and different reasons for taking them out of service.",
     example:
-      "A hook shows distortion while a web sling shows a cut. Both need assessment using different criteria.",
+      "A crew finds a cut on a textile sling. A wire rope checklist asks about broken wires and misses the cut entirely.",
     mistake: "Applying a wire rope rule to textile webbing.",
     question: "Which criteria apply to the web sling?",
     choices: ["Textile sling criteria", "Wire rope criteria"],
     correct: 0,
     reason: "Different construction leads to different failure modes.",
+    tip: "Identify the type of equipment first. Use the right inspection criteria and refer damage to a competent person.",
   },
   {
     chapter: 10,
@@ -922,13 +1000,266 @@ export const notes: Lesson[] = [
     title: "Checking references",
     summary: "Where should a technical limit come from?",
     detail:
-      "Trace a limit to the applicable controlled standard, site procedure and manufacturer’s information. Check revision, scope and units. Resolve conflicts through competent review.",
+      "A limit only makes sense when you know its source, units and scope. Check the current site procedure and the manual for the exact equipment.",
     example:
-      "A study sheet and a current equipment manual give different values. The difference needs resolution before use.",
+      "A training sheet gives a different value from the current manual. The example may refer to a different model or setup.",
     mistake: "Treating a training example as an approved limit.",
     question: "What should happen when sources conflict?",
     choices: ["Average the two values", "Seek competent clarification"],
     correct: 1,
     reason: "Averaging unrelated limits has no technical basis.",
+    tip: "Stop and resolve the difference with a competent reviewer. Averaging conflicting numbers cannot establish a valid limit.",
+  },
+  {
+    chapter: 1,
+    pages: "25",
+    art: 5,
+    title: "MBL, WLL and SWL",
+    summary: "Which number tells you the limit for the job?",
+    detail:
+      "Minimum breaking load (MBL) describes strength at failure. Working load limit (WLL) is the maker’s rated limit under stated conditions. Safe working load (SWL) is the permitted load for a given use.",
+    example:
+      "A sling has a WLL on the tag. A site review sets a lower SWL for this use. The larger breaking value does not increase the permitted load.",
+    mistake: "Using breaking strength as a working rating.",
+    tip: "Check how your procedure defines each term and which lower restrictions apply. Never use the breaking load as a working limit.",
+    question: "Which term refers to breaking strength?",
+    choices: ["SWL", "MBL"],
+    correct: 1,
+    reason:
+      "MBL is a strength specification. It is never permission to lift that load.",
+  },
+  {
+    chapter: 1,
+    pages: "23, 139–141",
+    art: 6,
+    title: "Loads in motion",
+    summary: "How can a moving deck change the pull on a hook?",
+    detail:
+      "A vessel moves with the waves. As the gap between the hook and deck changes, a slack rope may tighten quickly and create a peak force.",
+    example:
+      "A crate rests on a rising deck. The deck then falls away while the hook takes the load. The crate still has the same mass, but the rope force can change.",
+    mistake: "Treating a moving deck like fixed ground.",
+    tip: "Offshore work needs a specific assessment of motion, weather and equipment limits. A static weight check is only one input.",
+    question: "What can change while the mass stays constant?",
+    choices: ["The force in the rope", "The crate’s empty mass"],
+    correct: 0,
+    reason: "Acceleration changes the required force.",
+  },
+  {
+    chapter: 2,
+    pages: "32–33",
+    art: 15,
+    title: "Wire rope damage",
+    summary: "Why does a permanent kink matter?",
+    detail:
+      "Small steel wires form strands. The strands share the pull. A tight kink can distort the strands and damage wires inside the rope.",
+    example:
+      "A rope loop pulls tight. A sharp bend remains after the load comes off. The outside wires may still look intact.",
+    mistake: "Straightening a kink and assuming the rope is sound.",
+    tip: "Take suspect gear out of service and report it. The shape of the strands matters as well as the number of visible broken wires.",
+    question: "What can a permanent kink indicate?",
+    choices: ["Only a change in surface colour", "Damage inside the rope"],
+    correct: 1,
+    reason: "Distortion can stop the strands sharing force correctly.",
+  },
+  {
+    chapter: 2,
+    pages: "34–35",
+    art: 16,
+    title: "Chain sling damage",
+    summary: "What can a stretched link tell you?",
+    detail:
+      "A link that stays longer or narrower than its original shape may have been overloaded. A damaged link changes how the chain sits and carries force.",
+    example:
+      "Two legs were the same length at the last check. One now hangs lower, and one link has an unusual shape.",
+    mistake: "Shortening the leg to hide the difference.",
+    tip: "Isolate the chain for competent examination. Do not heat, bend or weld a damaged link back into shape.",
+    question: "Which observation needs investigation?",
+    choices: ["The hook is at rest", "A lasting change in link shape"],
+    correct: 1,
+    reason: "Permanent deformation can indicate overload.",
+  },
+  {
+    chapter: 2,
+    pages: "36–39",
+    art: 17,
+    title: "Fabric sling damage",
+    summary: "What is inside a round sling?",
+    detail:
+      "A flat web sling carries force in its woven straps. A round sling carries force in a core of fibres inside a protective cover.",
+    example:
+      "A cut in a round sling cover exposes the core. The cover no longer protects those fibres, and hidden damage is possible.",
+    mistake: "Covering a cut with tape and carrying on.",
+    tip: "Remove damaged gear from use. Check its identity and refer it for assessment under the maker’s instructions.",
+    question: "Which part normally carries the pull in a round sling?",
+    choices: ["The fibre core", "The outer cover alone"],
+    correct: 0,
+    reason: "The cover protects the load-bearing core.",
+  },
+  {
+    chapter: 2,
+    pages: "52, 326",
+    art: 18,
+    title: "Pad-eyes and lifting points",
+    summary: "Where does the pull go after the shackle?",
+    detail:
+      "A pad-eye is a plate with a hole for a pin. It transfers force through the plate and its attachment into the structure.",
+    example:
+      "A new sling and shackle are ready. The lifting point has no matching drawing and its permitted direction of pull is unknown.",
+    mistake: "Assuming any welded eye is suitable for lifting.",
+    tip: "Verify the point, supporting structure, permitted direction and inspection evidence with the responsible engineer.",
+    question: "What else needs verification after the shackle?",
+    choices: ["Only the sling colour", "The lifting point and its attachment"],
+    correct: 1,
+    reason:
+      "The load path continues through the lifting point into the structure.",
+  },
+  {
+    chapter: 3,
+    pages: "55, 62",
+    art: 8,
+    title: "Confirming a radio message",
+    summary: "Why should the receiver repeat an instruction?",
+    detail:
+      "A repeat-back lets the sender hear what the receiver understood. A mismatch can then be caught before movement.",
+    example:
+      "The banksman identifies one crane, but the reply comes from another. The wrong operator heard the call.",
+    mistake: "Assuming any acknowledgement confirms the right crane.",
+    tip: "Stop and confirm the intended crane, signaller and agreed radio procedure. Resolve unclear words before any movement.",
+    question: "Why ask for a repeat-back?",
+    choices: [
+      "To replace the designated signaller",
+      "To catch a misunderstanding",
+    ],
+    correct: 1,
+    reason: "It lets the sender compare what was said with what was heard.",
+  },
+  {
+    chapter: 4,
+    pages: "75",
+    art: 24,
+    title: "Two-blocking",
+    summary: "What happens if the hook block runs out of space?",
+    detail:
+      "The lower hook block needs a gap below the upper block or boom head. If they collide, the rope and equipment can be damaged.",
+    example:
+      "The hook block is already high. A change in boom length can use up the remaining gap even without a hoist command.",
+    mistake: "Watching only the load below the hook.",
+    tip: "Include headroom in the plan. Follow the manufacturer’s instructions for anti-two-block protection and stop if a warning occurs.",
+    question: "Which gap does anti-two-block protection monitor?",
+    choices: ["Hook block to boom head", "Cab to counterweight"],
+    correct: 0,
+    reason: "The protection addresses contact at the top of the hoist travel.",
+  },
+  {
+    chapter: 4,
+    pages: "80",
+    art: 19,
+    title: "Overhead power lines",
+    summary: "Why is a visible air gap insufficient?",
+    detail:
+      "Electricity can arc across an air gap. The boom, rope and load can all move closer to a line during the lift.",
+    example:
+      "A boom looks clear while stationary. A swinging load or changing radius can bring the rope closer to the conductor.",
+    mistake: "Estimating a safe gap by eye.",
+    tip: "Treat unknown lines as live. Stop and obtain the utility and site controls for the actual line and full movement area.",
+    question: "Can electricity cross a gap without direct contact?",
+    choices: ["No", "Yes"],
+    correct: 1,
+    reason:
+      "An arc can cross air. The required controls depend on the electrical hazard and applicable rules.",
+  },
+  {
+    chapter: 5,
+    pages: "89–90",
+    art: 10,
+    title: "Hands and trapping points",
+    summary: "Why can a small movement cause a serious injury?",
+    detail:
+      "A hand between a load and a fixed surface can be trapped before anyone reacts. Slow movement can still produce a large force.",
+    example:
+      "A frame is almost on its supports. It shifts sideways and closes the narrow gap beside a column.",
+    mistake: "Using fingers to line up a suspended load.",
+    tip: "Keep clear of closing gaps. Use the approved hands-free method and stop if the crew cannot stay clear.",
+    question: "Where is the trapping point?",
+    choices: [
+      "Outside the controlled area",
+      "Between the moving frame and column",
+    ],
+    correct: 1,
+    reason: "The gap closes as the frame moves.",
+  },
+  {
+    chapter: 6,
+    pages: "109",
+    art: 23,
+    title: "Lifting people",
+    summary: "Why does lifting a person need a separate review?",
+    detail:
+      "A person cannot be treated as ordinary cargo. A safer access method must be considered first. Personnel lifting has specific equipment, approval and rescue requirements.",
+    example:
+      "A work crew suggests using an empty goods cage for a short trip. Its cargo rating says nothing about suitability for people.",
+    mistake: "Treating spare lifting capacity as approval to carry people.",
+    tip: "Reject improvised carriers. Follow the applicable personnel lifting procedure and obtain specialist review, including emergency recovery.",
+    question: "Does a goods rating establish suitability for people?",
+    choices: ["No", "Yes"],
+    correct: 0,
+    reason:
+      "A cargo rating cannot demonstrate personnel protection or rescue arrangements.",
+  },
+  {
+    chapter: 7,
+    pages: "175–176",
+    art: 20,
+    title: "A plate with a cut-out",
+    summary: "Which way does the balance point move when material is removed?",
+    detail:
+      "Start with a solid plate of uniform thickness and density. Removing material from one side leaves a larger share of the mass on the opposite side.",
+    example:
+      "Imagine a rectangular plate balanced at its centre. Cut a hole near the right edge. The remaining plate now balances farther left.",
+    mistake: "Moving the balance point towards the missing mass.",
+    tip: "In a calculation, subtract both the missing mass and its moment about the same reference line.",
+    question:
+      "A hole is cut on the left. Which way does the balance point move?",
+    choices: ["Left", "Right"],
+    correct: 1,
+    reason:
+      "Removing mass from the left puts more of the remaining mass on the right.",
+  },
+  {
+    chapter: 7,
+    pages: "253",
+    art: 26,
+    title: "What is under the mat?",
+    summary: "How can a level surface hide weak ground?",
+    detail:
+      "A filled trench may look like the soil beside it. A buried pipe or chamber can leave too little support under a mat.",
+    example:
+      "The top of a yard is paved. A service drawing shows an old drain crossing one planned support position.",
+    mistake: "Treating intact paving as evidence of ground strength.",
+    tip: "Check site records and underground services. Ask for a ground assessment that includes nearby voids and the actual support loads.",
+    question: "Which feature could be hidden under paving?",
+    choices: ["The height of the boom", "A buried chamber"],
+    correct: 1,
+    reason: "Paving can conceal voids and disturbed ground.",
+  },
+  {
+    chapter: 9,
+    pages: "215–216, 289",
+    art: 4,
+    title: "Find a chart cell",
+    summary: "How do you follow a radius row and boom column?",
+    detail:
+      "In this practice grid, radius runs down the left and boom length runs across the top. Their intersection identifies a cell. Actual chart layouts vary.",
+    example:
+      "Use the 8 m radius row. Follow it across to the 16 m boom column. Note the letter at the crossing.",
+    mistake: "Reading the radius as the boom length.",
+    tip: "Check the headings and units before looking up a value. This fictional grid uses letters to practise reading, with no real capacities.",
+    question:
+      "In the practice grid, which cell is at 8 m radius and 16 m boom?",
+    choices: ["E", "B"],
+    correct: 0,
+    reason:
+      "The middle row meets the middle column at E. B belongs to the row above.",
   },
 ];

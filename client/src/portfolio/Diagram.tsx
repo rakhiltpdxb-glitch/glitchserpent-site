@@ -235,6 +235,158 @@ const art = [
     <Wheel x={210} y={70} r={36} />
     <path d="M210 23v47m-80 63v63m-9-10 9 10 9-10m102-28 9 10 9-10" />
   </>,
+  <g transform="rotate(-14 170 100)">
+    {Array.from({ length: 11 }, (_, i) => (
+      <path
+        key={i}
+        d={`M${27 + 24 * i} 121q-9-20 17-44h25q-25 23-17 44z`}
+        fill={dark}
+      />
+    ))}
+    {Array.from({ length: 10 }, (_, i) => (
+      <path key={i} d={`M${37 + 24 * i} 121q-9-20 17-44`} opacity=".55" />
+    ))}
+    <path
+      d="M157 86q0-18 22-36m-14 41q5-17 44-26m-58 22-8-34"
+      stroke={gold}
+      strokeWidth="3"
+    />
+    <circle cx="172" cy="70" r="46" stroke={gold} strokeDasharray="5 5" />
+  </g>,
+  <g transform="rotate(-16 170 100)">
+    {[8, 125, 242].map(x => (
+      <g key={x} stroke={x === 125 ? gold : undefined}>
+        <rect x={x} y="70" width="90" height="60" rx="30" />
+        <rect x={x + 11} y="81" width="68" height="38" rx="19" />
+      </g>
+    ))}
+    {[54, 171].map(x => (
+      <rect key={x} x={x} y="94" width="118" height="12" rx="6" fill={dark} />
+    ))}
+    <path
+      d="M125 65v-19m90 19v-19m-90 7h90m-82-5-8 5 8 5m74-10 8 5-8 5"
+      stroke={gold}
+    />
+  </g>,
+  <g transform="rotate(-14 170 100)">
+    <path d="M32 65h110l22 29 2-29h142v74H32z" />
+    {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
+      <path
+        key={i}
+        d={`M32 ${80 + i * 7}h${i < 3 ? 118 + i * 4 : 276}${i < 3 ? "m" + (25 - i * 4) + " 0h133" : ""}`}
+        opacity=".65"
+      />
+    ))}
+    <path d="M32 72h108m29 0h139M32 132h276" strokeDasharray="4 4" />
+    <path d="M142 65l22 29 2-29" stroke={gold} strokeWidth="3" />
+    <circle cx="155" cy="78" r="43" stroke={gold} strokeDasharray="5 5" />
+  </g>,
+  <>
+    <path d="M53 157h234v17H53zM95 157l24-84a53 53 0 0 1 102 0l24 84zM110 157l21-80a40 40 0 0 1 78 0l21 80" />
+    <circle cx="170" cy="86" r="25" />
+    <circle cx="170" cy="86" r="14" stroke={gold} strokeWidth="3" />
+    <path
+      d="M92 157h156l-10-7H102zM170 20v132M115 86h110"
+      stroke={gold}
+      strokeDasharray="4 3"
+    />
+  </>,
+  <>
+    <g transform="translate(0 58) scale(.68)">
+      <Crane />
+    </g>
+    <path d="M235 189h90m-78 0 30-161 30 161-51-49 40-44-28-29 18-20M259 140l42-1-35-43h29l-17-32m-44 9h88l-44-24-44 24m8 0v13m72-13v13" />
+    <path
+      d="M314 86Q275 110 242 86Q205 52 125 40M237 160l-16 16h9l-7 14"
+      stroke={gold}
+      strokeWidth="2.5"
+    />
+  </>,
+  <>
+    <path
+      fillRule="evenodd"
+      fill="#19405e"
+      d="M44 48h252v108H44zM247 102a28 28 0 1 0-56 0 28 28 0 1 0 56 0Z"
+    />
+    <path d="M170 35v134" strokeDasharray="5 4" />
+    <g stroke={gold} strokeWidth="2">
+      <circle cx="165.12" cy="102" r="10" />
+      <path d="M165.12 85v34M148 102h34" />
+    </g>
+  </>,
+  <g>
+    <path
+      d="M44 147H170V115H44Z M101 120L269 15L282 29L119 135Z M263 33V97l-5 7 5 9 5-9-5-7M21 192H299"
+      fill={dark}
+    />
+    {Array.from({ length: 8 }, (_, i) => (
+      <path key={i} d={`M${115 + i * 18} ${114 - i * 11}l19 7-1-18`} />
+    ))}
+    <rect x="35" y="149" width="158" height="37" rx="18" />
+    {[55, 84, 113, 142, 171].map(x => (
+      <Wheel key={x} x={x} y={168} r={12} />
+    ))}
+    <path stroke={gold} strokeDasharray="4" d="M112 114v78M263 114v78" />
+    <path stroke={gold} d="M112 140h151m-8-6 8 6-8 6M120 134l-8 6 8 6" />
+  </g>,
+  <g>
+    <circle cx="170" cy="102" r="80" fill="#224866" />
+    <circle cx="170" cy="102" r="64" fill={dark} />
+    <path d="M90 102h160m-8-5 8 5-8 5m-144-10-8 5 8 5" strokeDasharray="5 3" />
+    <path
+      d="M106 117h128m-7-5 7 5-7 5m-114-10-7 5 7 5m-7-11v19m128-19v19"
+      stroke={gold}
+      strokeWidth="2"
+    />
+    <path stroke={gold} d="M206 29l55-16h36M193 42l66 10h38" />
+  </g>,
+  <g>
+    <Hook x={170} y={24} />
+    <path d="M101 86l69-57 69 57M101 86v93h138V86ZM101 128h138M110 86v93m120-93v93M120 95h100v84H120z" />
+    <path
+      d="M101 86h138v8H101zM101 157h138v22H101Z"
+      fill="#73571f"
+      stroke={gold}
+    />
+    <path d="M137 153V126a12 12 0 0 1 24 0v27m18 0V126a12 12 0 0 1 24 0v27" />
+    <circle cx={149} cy={108} r={6} />
+    <circle cx={191} cy={108} r={6} />
+  </g>,
+  <g>
+    <path d="M25 190L161 25l32 20L76 190M160 25l-6 28 37-7M170 40h41v101h-19V46" />
+    <Wheel x={182} y={36} r={23} />
+    <Hook x={202} y={158} />
+    <path
+      d="M216 58h40m-40 74h40m-11-74v74m-5-66 5-8 5 8m-10 58 5 8 5-8"
+      stroke={gold}
+      strokeWidth={2}
+    />
+  </g>,
+  <g>
+    <path
+      d="M35 100h270v15H35zm19 15-16 26h32zM286 115l-16 26h32zM24 142h300"
+      fill={dark}
+    />
+    <path
+      d="M132 30v65l-6-9m6 9 6-9M54 195v-49l-5 8m5-8 5 8M286 171v-25l-5 8m5-8 5 8"
+      stroke={gold}
+      strokeWidth={3}
+    />
+    <path d="M54 94V60m0 9h232m0-9v34" strokeDasharray="5 4" />
+  </g>,
+  <g>
+    <path
+      d="M10 100h320M10 110h320M124 65h92v20h-92ZM153 20v45h34V20M78 85h184v14H78Z"
+      fill={dark}
+    />
+    <path stroke={gold} strokeWidth="3" d="M170 16v38l-5-7m5 7 5-7" />
+    <path d="M94 111l44 80h75l30-80" strokeDasharray="5 4" />
+    <circle cx="173" cy="151" r="28" stroke={gold} />
+    <circle cx="173" cy="151" r="20" stroke={gold} />
+    {Array.from({ length: 8 }, (_, i) => (
+      <path key={i} d={`M${30 + i * 9} 117l-16 29m${265 + i} -29 -16 29`} />
+    ))}
+  </g>,
 ];
 export function Banner() {
   return (
@@ -257,7 +409,7 @@ export default function Diagram({
   position,
 }: {
   index: number;
-  position: number;
+  position?: number;
 }) {
   return (
     <svg
@@ -270,9 +422,11 @@ export default function Diagram({
       fill="none"
     >
       {art[index]}
-      <text x="14" y="32" stroke="none" fill={gold}>
-        {String(position + 1).padStart(2, "0")}
-      </text>
+      {position !== undefined && (
+        <text x="14" y="32" stroke="none" fill={gold}>
+          {String(position + 1).padStart(2, "0")}
+        </text>
+      )}
     </svg>
   );
 }

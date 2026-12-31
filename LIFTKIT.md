@@ -15,12 +15,17 @@ Keep the Cloudflare Pages single-page app fallback so direct links and
 refreshes reach the React app. The API route remains separate.
 
 Both headings above the eight featured lessons link to the public `/learning`
-library. The library loads on demand and opens on Calculations. In
-`client/src/portfolio`, edit `lessons.ts` for the featured lessons and
-`libraryNotes.ts` for the additional notes. Chapter numbers correspond to the
-subject list in `Library.tsx`. The art index selects an illustration in
-`Diagram.tsx`. Keep examples illustrative and cite the relevant course pages.
-The library contains study summaries and does not serve the course PDF.
+library. The library opens on Calculations. Each card links to four slides at
+`/learning?lesson=<slug>`. Readers can use the buttons, arrow keys or swipes.
+The lesson title determines its URL. Keep existing URLs in mind when renaming
+a title. Search and quiz answers stay in memory.
+
+In `client/src/portfolio`, edit `lessons.ts` for the homepage lessons and
+`libraryNotes.ts` for the additional notes. Chapter numbers follow the list
+in `course.ts`. The art index selects an illustration in `Diagram.tsx`.
+`Comparisons.tsx` and `WorkedSteps.tsx` use lesson slugs for the extra
+examples. Cite the relevant course pages and keep practice values independent
+of the private lifting engine. The course PDF stays outside the public site.
 
 Only About offers the Download CV button. It serves the approved public PDF
 at `client/pages/Rakhil-TP-CV.pdf`. The owner chose to retain the phone number

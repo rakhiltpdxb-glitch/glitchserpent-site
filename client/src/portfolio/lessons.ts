@@ -1,27 +1,57 @@
-export const lessons = [
+export type Lesson = {
+  chapter: number;
+  pages: string;
+  art: number;
+  title: string;
+  summary: string;
+  detail: string;
+  example: string;
+  mistake: string;
+  tip: string;
+  question: string;
+  choices: [string, string];
+  correct: 0 | 1;
+  reason: string;
+};
+export function lessonId(lesson: Lesson) {
+  return lesson.title
+    .toLowerCase()
+    .replace(/’/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/, "");
+}
+export function lessonHref(lesson: Lesson) {
+  return "/learning?lesson=" + lessonId(lesson);
+}
+export const featured: Lesson[] = [
   {
     title: "Centre of gravity",
     summary:
       "A load can tilt when its centre of gravity is offset from the hook.",
     detail:
-      "The centre of gravity is the balance point of a load. When a freely suspended load settles, that point tends to hang directly below the hook. A symmetrical frame can still carry most of its mass on one side.",
+      "Think of balancing a ruler on one finger. The balance point is its centre of gravity. Add a heavy motor at one end and the balance point moves towards it.",
     example:
-      "Imagine a pump skid with a heavy motor at the left end. The skid’s midpoint stays the same when the motor is fitted, but its balance point moves towards the motor.",
-    question: "What shifts if the motor moves to the other end?",
+      "A 2 t frame balances at its centre. Add a 2 t motor. The new balance point is halfway between the frame’s centre and the motor’s centre.",
+    question:
+      "The motor moves to the other end. Which point shifts towards it?",
     choices: ["The frame’s midpoint", "The combined centre of gravity"],
     correct: 1,
     reason:
       "Moving the motor redistributes mass without changing the frame’s length.",
-    pages: "185",
+    pages: "169–172, 185",
+    chapter: 7,
+    art: 0,
+    mistake: "Assuming the balance point is the geometric centre.",
+    tip: "Mark the position and mass of each part, including the frame. The combined balance point moves towards the heavier parts.",
   },
   {
     title: "Ground bearing pressure",
     summary:
       "For the same force, a larger contact area reduces average pressure.",
     detail:
-      "Average pressure is the downward force divided by the effective area carrying it. The full footprint of an outrigger mat may not be in contact with the ground. Soil conditions and mat stiffness affect how the force spreads.",
+      "A boot heel sinks deeper than a flat sole. The force is the same, but the heel pushes on less ground. Average pressure is force divided by the area that carries it.",
     example:
-      "A boot heel leaves a deeper mark in soft soil than a flat sole. The person weighs the same, but the heel concentrates the force on a smaller area.",
+      "Imagine 60 kN pushing down on a mat. Compare three areas that actually carry this force. One kN per square metre equals one kilopascal (kPa).",
     question:
       "If the effective area doubles and force stays constant, what happens to average pressure?",
     choices: ["It halves", "It doubles"],
@@ -29,15 +59,19 @@ export const lessons = [
     reason:
       "Twice the area gives half the average pressure. That alone cannot establish ground suitability.",
     pages: "247",
+    chapter: 7,
+    art: 1,
+    mistake: "Using the full mat area without checking contact.",
+    tip: "A mat can bridge a hollow. Its full area may not carry the force. Soil strength, mat stiffness and the highest support reaction all need review.",
   },
   {
     title: "Working radius",
     summary:
       "A crane’s rated capacity can change as the load moves farther out.",
     detail:
-      "Working radius is the horizontal distance from the crane’s axis of rotation to the vertical load line. Boom length follows the inclined boom, so these two measurements can be quite different.",
+      "Imagine looking straight down at the crane. Measure horizontally from its rotation axis to the vertical rope above the load. That distance is the working radius.",
     example:
-      "Picture a crane lowering its boom angle without extending the boom. The hook moves farther from the rotation axis, increasing the radius and the turning effect of the same load.",
+      "Keep the boom length fixed. Lowering the boom angle moves the hook farther out. The same weight now has a greater turning effect.",
     question: "Which distance represents working radius?",
     choices: [
       "Along the boom",
@@ -47,75 +81,97 @@ export const lessons = [
     reason:
       "Radius measures horizontal reach. The applicable manufacturer’s chart gives capacity for that configuration.",
     pages: "213, 269",
+    chapter: 7,
+    art: 2,
+    mistake: "Measuring along the boom.",
+    tip: "Start at the crane’s rotation axis. Check the loaded radius along the entire route using the correct manufacturer’s chart.",
   },
   {
     title: "Sling angles and tension",
     summary:
       "As two equal sling legs become flatter, the tension in each leg rises.",
     detail:
-      "For a stationary, balanced load on two symmetrical legs, the vertical components of tension support the weight. As the legs move closer to horizontal, a smaller fraction of each leg’s tension acts upwards.",
+      "Each sling leg pulls along its own length. Only part of that pull acts upwards. Flatter legs need a stronger pull to support the same weight.",
     example:
-      "Compare two sketches of the same beam with the same lifting points. In the second sketch the hook is closer to the beam. The legs form a wider angle at the hook and each carries more tension.",
-    question: "Which arrangement has higher tension for this same load?",
+      "Two identical legs hold a steady, centred 12 kN load. Each leg provides 6 kN upwards. Divide 6 by the cosine of its angle from vertical to find the pull along the leg.",
+    question:
+      "Two legs share a centred load. Which angle gives more tension per leg?",
     choices: ["The flatter legs", "The steeper legs"],
     correct: 0,
     reason:
       "Flatter legs need more tension to provide the same upward force. Unequal loads require separate analysis.",
     pages: "149–150",
+    chapter: 7,
+    art: 3,
+    mistake: "Mixing up angles from horizontal and vertical.",
+    tip: "Find the reference line in the drawing first. A leg at 30° from vertical is at 60° from horizontal. The formula must match the reference.",
   },
   {
     title: "Crane load charts",
     summary:
       "Two cranes of the same model can have different rated capacities at the same radius.",
     detail:
-      "A manufacturer’s chart applies to a particular setup. Counterweight, outrigger extension, boom configuration and working sector can change which chart applies. Its notes explain restrictions and what the rating includes.",
+      "A chart tells you how much a crane can lift in a particular setup. Check the counterweight, supports, boom and direction of the lift before reading a number.",
     example:
-      "One chart shows fully extended outriggers. A second shows partial extension. Even if both list the same radius, the ratings cannot be interchanged.",
-    question: "Is matching the crane model and radius enough?",
+      "Two identical cranes have different outrigger extensions. Even at the same radius, their chart pages can differ.",
+    question:
+      "A crane now has shorter outrigger extensions. Can you assume the old chart still applies?",
     choices: ["Yes", "No"],
     correct: 1,
     reason:
       "The chart must also match the actual configuration and operating conditions.",
     pages: "215–216",
+    chapter: 7,
+    art: 4,
+    mistake: "Choosing a chart by model alone.",
+    tip: "Match the chart to the actual setup, read its notes and account for the items included in the rating. Never borrow a value from another setup.",
   },
   {
     title: "Rigging accessories",
     summary:
       "A shackle connects components. Its markings help identify what it can carry.",
     detail:
-      "A shackle’s body and pin form a connection between items such as a sling and a lifting lug. Working load limit (WLL) markings describe a rating under specified conditions. Identification links the item to its records.",
+      "A shackle is a metal link with a removable pin. Its rating tells you the working limit under stated conditions. Its identification number links it to the inspection record.",
     example:
-      "Two shackles look alike, but one has unreadable markings. Shape and colour alone cannot establish its capacity or traceability. Set it aside for competent inspection.",
+      "Two shackles look identical. One has a worn, unreadable mark. You cannot match it to its record by looking at the other one.",
     question: "Can appearance alone confirm a shackle’s rating?",
     choices: ["Yes", "No"],
     correct: 1,
     reason:
       "Identification, manufacturer’s information, condition and inspection records all matter.",
     pages: "315–317",
+    chapter: 2,
+    art: 5,
+    mistake: "Relying on colour to identify a rating.",
+    tip: "Set unidentified equipment aside for competent assessment. Check the actual item against its markings, records and intended direction of pull.",
   },
   {
     title: "Critical lifting operations",
     summary:
       "A lift involving two cranes can change how much weight each crane carries.",
     detail:
-      "The applicable site procedure defines which lifts are critical and what approvals they require. A tandem lift illustrates why some operations need additional engineering review and coordinated supervision.",
+      "When two cranes handle one load, each crane carries a share. That share can change as the load turns. The site procedure defines which lifts are critical and who must approve them.",
     example:
-      "Two cranes turn a long vessel upright. As it rotates, the geometry changes and the share carried by each crane can shift. The initial load split may not represent the most demanding stage.",
+      "Two cranes raise a long vessel from horizontal to upright. One crane starts near the base. As the vessel turns, the other crane can take more of the weight.",
     question: "Can the team assume each crane carries half throughout?",
     choices: ["No", "Yes"],
     correct: 0,
     reason:
       "The load share depends on geometry and the centre of gravity at each stage.",
-    pages: "278–279",
+    pages: "95–101, 278–279",
+    chapter: 6,
+    art: 6,
+    mistake: "Assuming the load split stays constant.",
+    tip: "Review both cranes together at each stage. Their load shares, radii and available capacities can all change at different times.",
   },
   {
     title: "Pre-lift safety checks",
     summary:
       "The briefing connects the approved plan to the conditions the crew sees on site.",
     detail:
-      "Before a lift, the team confirms roles, communication, equipment checks, the load path and exclusion zone. A change in the work area can invalidate assumptions made during planning.",
+      "Before a lift, the crew checks the plan against the actual work area. Everyone needs to know their role, the signals, the route and where people must stay clear.",
     example:
-      "After the briefing, a delivery vehicle parks inside the planned landing area. The crew pauses the job and reports the change so the responsible person can reassess the area and brief the team again.",
+      "A truck parks in the landing area after the briefing. The team stops and reports it. The supervisor reviews the change and briefs the crew before work resumes.",
     question: "What should happen when the landing area is obstructed?",
     choices: [
       "Pause and report the change",
@@ -124,6 +180,10 @@ export const lessons = [
     correct: 0,
     reason:
       "A changed landing area needs review before the operation proceeds.",
-    pages: "87",
+    pages: "87, 90",
+    chapter: 5,
+    art: 7,
+    mistake: "Continuing after site conditions change.",
+    tip: "Walk through the route again after a change. Resolve any difference from the approved plan before movement.",
   },
 ];

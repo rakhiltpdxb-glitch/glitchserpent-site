@@ -1,44 +1,38 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useLayoutEffect, useRef } from "react";
+import { Link, useSearch } from "wouter";
 import { Search } from "lucide-react";
-import Learning, { featured } from "./Learning";
-import { notes } from "./libraryNotes";
+import Learning from "./Learning";
+import { subjects, chapters, searchLessons, bySlug } from "./course";
+import { lessonHref } from "./lessons";
+import Reader from "./Reader";
 import { Banner } from "./Diagram";
 import "./library.css";
 
-const subjects = [
-  "Getting started",
-  "Rigging",
-  "Banksman signals",
-  "Crane operation",
-  "Lift supervision",
-  "Appointed person",
-  "Calculations",
-  "Lifting plans",
-  "Practice",
-  "Quick reference",
-];
-const all = [...featured, ...notes];
 const number = (i: number) => String(i + 1).padStart(2, "0");
 export default function Library() {
-  const [chapter, setChapter] = useState(6);
+  const id = new URLSearchParams(useSearch()).get("lesson") ?? "";
+  const current = bySlug.get(id);
+  const [chapter, setChapter] = useState((current?.chapter ?? 7) - 1);
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
-  const matches = all.filter(l => {
-    if (!term) return l.chapter === chapter + 1;
-    const text = [
-      subjects[l.chapter - 1],
-      l.title,
-      l.summary,
-      l.detail,
-      l.example,
-      l.mistake,
-      l.pages,
-    ]
-      .join(" ")
-      .toLowerCase();
-    return term.split(/\s+/).every(word => text.includes(word));
-  });
+  const matches = term ? searchLessons(term) : chapters[chapter];
+  const previous = useRef<string | undefined>(undefined);
+  const returnTo = previous.current;
+  useLayoutEffect(() => {
+    if (current) {
+      previous.current = lessonHref(current);
+      if (!matches.includes(current)) {
+        setChapter(current.chapter - 1);
+        setQuery("");
+      }
+    } else if (previous.current) {
+      previous.current = undefined;
+      document
+        .querySelector(".library-content")
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [current]);
+  if (current) return <Reader key={id} lesson={current} />;
   function choose(i: number) {
     setChapter(i);
     setQuery("");
@@ -99,7 +93,8 @@ export default function Library() {
         <div className="library-content">
           {matches.length ? (
             <Learning
-              key={term || String(chapter)}
+              key={term ? "search:" + term : String(chapter)}
+              returnTo={returnTo}
               heading={term ? "Search results" : subjects[chapter]}
               label={term ? "All subjects" : "Chapter " + number(chapter)}
               lessons={matches}

@@ -1,32 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Info, X } from "lucide-react";
 import Diagram from "./Diagram";
-import { Link } from "wouter";
-import { lessons as originals } from "./lessons";
+import { Link, useLocation } from "wouter";
+import { featured, lessonHref, type Lesson } from "./lessons";
 import "./learning.css";
 
-export type Lesson = (typeof originals)[number] & {
-  art: number;
-  chapter: number;
-  mistake: string;
-};
-const chapters = [7, 7, 7, 7, 7, 2, 6, 5];
-const pitfalls = [
-  "Assuming the balance point is the geometric centre.",
-  "Using the full mat area without checking contact.",
-  "Measuring along the boom.",
-  "Mixing up angles from horizontal and vertical.",
-  "Choosing a chart by model alone.",
-  "Relying on colour to identify a rating.",
-  "Assuming the load split stays constant.",
-  "Continuing after site conditions change.",
-];
-export const featured: Lesson[] = originals.map((l, i) => ({
-  ...l,
-  art: i,
-  chapter: chapters[i],
-  mistake: pitfalls[i],
-}));
 function Note({
   lesson,
   index,
@@ -99,6 +77,9 @@ function Note({
             )}
           </div>
         </fieldset>
+        <Link className="note-slides" href={lessonHref(lesson)}>
+          Open lesson slides <ArrowRight />
+        </Link>
         <small>
           Further reading · Nagarajan Subbaiah,{" "}
           <cite>Appointed Person for Lifting Operations</cite>,{" "}
@@ -113,11 +94,14 @@ export default function Learning({
   lessons = featured,
   heading,
   label,
+  returnTo,
 }: {
   lessons?: Lesson[];
   heading?: string;
   label?: string;
+  returnTo?: string;
 }) {
+  const [, navigate] = useLocation();
   const row = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number>();
   const [range, setRange] = useState([1, 3]);
@@ -137,6 +121,18 @@ export default function Learning({
         Math.min(lessons.length, first + Math.round(el.clientWidth / step)),
       ]);
     }
+    const target = lessons.findIndex(l => lessonHref(l) === returnTo);
+    if (target >= 0) {
+      const card = el.children[target] as HTMLElement;
+      el.scrollTo({
+        left:
+          card.getBoundingClientRect().left -
+          el.getBoundingClientRect().left +
+          el.scrollLeft,
+        behavior: "instant",
+      });
+      card.querySelector("a")?.focus({ preventScroll: true });
+    }
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     el.addEventListener("scroll", measure);
@@ -144,7 +140,7 @@ export default function Learning({
       observer.disconnect();
       el.removeEventListener("scroll", measure);
     };
-  }, [lessons.length]);
+  }, [lessons.length, returnTo]);
   function move(dir: number) {
     if (lessons.length < 2) return;
     const el = row.current!;
@@ -187,6 +183,22 @@ export default function Learning({
         <div className="lesson-tools">
           {!heading && <p>Explore the principles behind a lifting plan.</p>}
           <div>
+            {heading && lessons.length > 1 && (
+              <select
+                aria-label="Jump to lesson"
+                value=""
+                onChange={e => navigate(e.target.value)}
+              >
+                <option value="" disabled>
+                  Jump to lesson
+                </option>
+                {lessons.map((lesson, i) => (
+                  <option key={lesson.title} value={lessonHref(lesson)}>
+                    {i + 1} · {lesson.title}
+                  </option>
+                ))}
+              </select>
+            )}
             <span aria-live="polite" aria-atomic="true">
               {range[0]}
               {range[0] !== range[1] && "–" + range[1]} of {lessons.length}
@@ -213,13 +225,24 @@ export default function Learning({
               <Diagram index={l.art} position={i} />
               <h3>{l.title}</h3>
               <p>{l.summary}</p>
-              <button
-                aria-label={"Read note on " + l.title}
-                aria-haspopup="dialog"
-                onClick={() => setActive(i)}
-              >
-                Read note <ArrowRight />
-              </button>
+              {heading ? (
+                <Link
+                  className="lesson-open"
+                  href={lessonHref(l)}
+                  aria-label={"Start lesson on " + l.title}
+                >
+                  Start lesson <ArrowRight />
+                  <span>4 slides</span>
+                </Link>
+              ) : (
+                <button
+                  aria-label={"Read note on " + l.title}
+                  aria-haspopup="dialog"
+                  onClick={() => setActive(i)}
+                >
+                  Read note <ArrowRight />
+                </button>
+              )}
             </article>
           ))}
         </div>

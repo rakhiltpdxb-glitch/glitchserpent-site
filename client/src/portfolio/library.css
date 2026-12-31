@@ -211,3 +211,57 @@
     margin-bottom: 12px;
   }
 }
+.library-content {
+  scroll-margin-top: calc(var(--bar-height) + 24px);
+}
+.library-panel .lesson-tools select {
+  width: 155px;
+  height: 44px;
+  border-radius: 8px;
+  padding: 0 8px;
+  border: 1px solid #b9c9d6;
+  color: var(--ink);
+  background: white;
+  font:
+    600 14px Inter,
+    sans-serif;
+  margin-right: 6px;
+}
+@media (max-width: 1150px) {
+  .library-panel .lesson-tools {
+    grid-row: auto;
+    grid-column: 1/-1;
+    margin-left: 0;
+  }
+  .library-panel .lesson-tools div {
+    width: 100%;
+  }
+  .library-panel .lesson-tools span {
+    margin-right: auto;
+  }
+}
+@media (max-width: 430px) {
+  .library-panel .lesson-tools div {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .library-panel .lesson-tools select {
+    max-width: 42%;
+    margin: 0 auto 0 0;
+    font-size: 13px;
+    padding: 0 3px;
+  }
+  .library-panel .lesson-tools span {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .library-panel .lesson-tools select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .library-panel .lesson-tools span {
+    margin-right: auto;
+  }
+}
