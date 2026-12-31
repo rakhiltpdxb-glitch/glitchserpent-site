@@ -1202,9 +1202,6 @@ dialog input[type="file"] {
 .member-learning .member-header .wrap {
   min-height: var(--bar-height);
 }
-.library #featured {
-  margin-top: 28px;
-}
 @media (max-width: 985px) {
   .member-header .identity {
     display: none;

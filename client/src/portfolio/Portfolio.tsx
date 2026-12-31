@@ -21,7 +21,7 @@ import {
 import { Brand } from "../liftkit/Brand";
 import { About, Experience, Credentials } from "./ProfilePages";
 import LiftScene from "./LiftScene";
-import "./learning.css";
+import Learning from "./Learning";
 import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
@@ -317,28 +317,7 @@ function Home() {
           ))}
         </ul>
       </div>
-      <section
-        className="learning"
-        id="learning"
-        aria-labelledby="learning-heading"
-      >
-        <div className="folio-width">
-          <div className="lesson-label">LiftKit Learning</div>
-          <h2 id="learning-heading">
-            Lifting fundamentals<span>.</span>
-          </h2>
-          <div className="learning-intro">
-            <p>
-              Sign in with an approved account to explore lessons, interactive
-              drawings and practice exams.
-            </p>
-            <Link className="primary learning-link" href="/learning">
-              <LockKeyhole aria-hidden="true" />
-              Log in to Learning <ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Learning />
     </>
   );
 }

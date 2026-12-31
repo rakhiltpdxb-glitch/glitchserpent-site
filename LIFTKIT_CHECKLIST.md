@@ -77,3 +77,8 @@ public CV, login and signup on https://glitchserpent.com after Pages finishes.
 - [x] Check the Supabase session and current approval on the server before sending course data. Keep lesson text and the question bank out of the static client build.
 - [x] Test approval, revocation, logout, direct links, featured notes, practice and draft preservation with simulated accounts at 320, 390 and 1280 px. Run 20 tests, the isolated database suite, type checking and the Pages build.
 - [ ] Verify a real approved sign-in with a designated test account when available. Public repository visibility is independent of site access.
+
+## Public quick notes
+
+- [x] Move the eight short notes to the homepage and remove the duplicate member carousel. Omit book and page references in the public notes. Link each to its matching lesson after sign-in.
+- [x] Check all eight notes on mobile and desktop, simulated pending and approved accounts, draft retention and sign-out. Verify the public build excludes course questions and other lessons. Pass type checking, 21 tests and the isolated permissions suite.

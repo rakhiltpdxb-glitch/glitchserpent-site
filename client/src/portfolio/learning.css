@@ -258,30 +258,18 @@ body:has(.lesson-note[open]) {
 .lesson-note p {
   margin: 14px 0;
 }
-.lesson-note fieldset {
-  display: block;
-  border: 1px solid #c8d6e1;
-  padding: 0 15px 14px;
-  border-radius: 10px;
-  margin: 24px 0 16px;
-  min-width: 0;
+.note-more {
+  border-top: 1px solid #d3dfe8;
+  margin: 20px 0 16px;
+  padding-top: 18px;
+  font-size: 18px;
 }
-.lesson-note legend {
-  font-weight: 700;
-  padding: 0 5px;
-}
-.lesson-note fieldset button {
-  padding: 11px 14px;
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  background: #edf3f8;
-  border-radius: 6px;
-  text-align: left;
+.note-more p {
   font-size: 15px;
+  margin: 5px 0 14px;
 }
-.lesson-note button[aria-pressed="true"] {
-  background: var(--gold);
+.note-more .learning-link {
+  width: 100%;
 }
 .lesson-note small {
   color: #485e73;
@@ -335,14 +323,4 @@ body:has(.lesson-note[open]) {
     500 13px Inter,
     sans-serif;
   letter-spacing: normal;
-}
-.note-slides {
-  display: flex;
-  justify-content: flex-start;
-  margin: 16px 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.note-slides svg {
-  color: #9c6c00;
 }

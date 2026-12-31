@@ -61,15 +61,8 @@ export default function Library({ account }: { account: string }) {
   );
 }
 function LibraryContent() {
-  const {
-    all,
-    featuredCount,
-    chapters,
-    searchLessons,
-    bySlug,
-    topics,
-    drawingLessons,
-  } = useCourse();
+  const { all, chapters, searchLessons, bySlug, topics, drawingLessons } =
+    useCourse();
   const params = new URLSearchParams(useSearch());
   const id = params.get("lesson") ?? "";
   const current = bySlug.get(id);
@@ -230,9 +223,6 @@ function LibraryContent() {
                 )}
                 <button onClick={() => setQuery("")}>Clear search</button>
               </div>
-            )}
-            {!term && chapter === 0 && (
-              <Learning lessons={all.slice(0, featuredCount)} />
             )}
             <p className="library-source">
               Examples are illustrative. Check current requirements with a

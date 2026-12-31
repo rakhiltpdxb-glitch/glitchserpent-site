@@ -1,28 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Info, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info, LockKeyhole, X } from "lucide-react";
 import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
 import { lessonHref, type Lesson } from "./lessons";
 import "./learning.css";
+import { quickNotes, type QuickNote } from "./quickNotes";
 import LiftSketch from "./LiftSketch";
+
+const publicNotes = Object.values(quickNotes);
 
 function Note({
   lesson,
   index,
   close,
 }: {
-  lesson: Lesson & { pages: string };
+  lesson: QuickNote;
   index: number;
   close: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [answer, setAnswer] = useState<number>();
-
-  const result = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (answer !== undefined)
-      result.current?.scrollIntoView({ block: "nearest" });
-  }, [answer]);
   useEffect(() => {
     const el = dialog.current!;
     el.showModal();
@@ -55,48 +51,33 @@ function Note({
           <strong>Common mistake. </strong>
           {lesson.mistake}
         </p>
-        <fieldset>
-          <legend>Check your understanding</legend>
-          <p>{lesson.question}</p>
-          {lesson.choices.map((choice, i) => (
-            <button
-              key={choice}
-              onClick={() => setAnswer(i)}
-              aria-pressed={answer === i}
-            >
-              {choice}
-            </button>
-          ))}
-          <div ref={result} role="status">
-            {answer !== undefined && (
-              <p>
-                <strong>
-                  {answer === lesson.correct ? "Correct. " : "Try again. "}
-                </strong>
-                {lesson.reason}
-              </p>
-            )}
-          </div>
-        </fieldset>
-        <Link className="note-slides" href={lessonHref(lesson)}>
-          Open lesson slides <ArrowRight />
-        </Link>
+        <div className="note-more">
+          <strong>Want to know more?</strong>
+          <p>Sign in with an approved account for the full lesson and quiz.</p>
+          <Link
+            className="primary learning-link"
+            href={lessonHref(lesson)}
+            onClick={close}
+          >
+            <LockKeyhole aria-hidden="true" /> Open Learning{" "}
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
         <small>
-          Further reading · <cite>Appointed Person for Lifting Operations</cite>
-          , {/^\d+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}. For
-          learning only.
+          For study only. Follow the approved lift plan and manufacturer’s
+          instructions.
         </small>
       </div>
     </dialog>
   );
 }
 export default function Learning({
-  lessons,
+  lessons = publicNotes,
   heading,
   label,
   returnTo,
 }: {
-  lessons: Lesson[];
+  lessons?: (Lesson | QuickNote)[];
   heading?: string;
   label?: string;
   returnTo?: string;
@@ -153,8 +134,8 @@ export default function Learning({
   return (
     <section
       className="learning"
-      id={heading ? "learning" : "featured"}
-      aria-labelledby={heading ? "learning-heading" : "featured-heading"}
+      id="learning"
+      aria-labelledby="learning-heading"
       aria-roledescription="carousel"
       onKeyDown={e => {
         if (
@@ -166,12 +147,29 @@ export default function Learning({
         }
       }}
     >
-      <div className="library-panel">
-        <div className="lesson-label">{label ?? "Quick reads"}</div>
-        <h2 id={heading ? "learning-heading" : "featured-heading"}>
-          {heading ?? "Featured notes"}
+      <div className={heading ? "library-panel" : "folio-width"}>
+        <div className="lesson-label">{label ?? "LiftKit / Quick notes"}</div>
+        <h2 id="learning-heading">
+          {heading ?? (
+            <>
+              Lifting fundamentals<span>.</span>
+            </>
+          )}
         </h2>
+        {!heading && (
+          <div className="learning-intro">
+            <p>
+              Read the free notes below. For full lessons, drawings and quizzes,
+              open Learning.
+            </p>
+            <Link className="primary learning-link" href="/learning">
+              <LockKeyhole aria-hidden="true" /> Open Learning{" "}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        )}
         <div className="lesson-tools">
+          {!heading && <strong>Featured notes</strong>}
           <div>
             {heading && lessons.length > 1 && (
               <select
@@ -194,14 +192,14 @@ export default function Learning({
               {range[0] !== range[1] && "–" + range[1]} of {lessons.length}
             </span>
             <button
-              aria-label="Previous lesson"
+              aria-label={heading ? "Previous lesson" : "Previous note"}
               disabled={range[0] === 1}
               onClick={() => move(-1)}
             >
               <ArrowLeft />
             </button>
             <button
-              aria-label="Next lesson"
+              aria-label={heading ? "Next lesson" : "Next note"}
               disabled={range[1] === lessons.length}
               onClick={() => move(1)}
             >

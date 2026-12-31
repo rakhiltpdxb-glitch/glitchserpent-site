@@ -9,5 +9,4 @@ export const course: CourseData = {
   all: [...featured, ...notes, ...drawingLessons],
   topics,
   worked,
-  featuredCount: featured.length,
 };

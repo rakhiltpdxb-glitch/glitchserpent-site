@@ -21,10 +21,11 @@ The Pages Function at `/api/learning` checks Supabase Auth and the current
 profile before returning lesson and quiz data. It needs the same Supabase
 environment settings as the workspace, with no engine binding. Use Pages
 Functions for integration tests. Static Vite preview alone has no API.
-Keep the course data imports out of the client build. Repository access is
+Keep member-only course data out of the client build. Repository access is
 separate from site access, and public source must contain no private files.
 
-The library opens on Chapter 1 and includes the eight featured notes.
+The eight free featured notes appear on the homepage only. Each links to its
+corresponding full lesson after login. The library opens on Chapter 1.
 Each lesson card links to four slides at
 `/learning?lesson=<slug>`. Readers can use the buttons, arrow keys or swipes.
 The lesson title determines its URL. Keep existing URLs in mind when renaming
@@ -38,7 +39,8 @@ Exam answers stay in memory for the attempt and clear on reload or exit.
 Use general study examples. Keep private procedures, files and references
 outside the repository and public build.
 
-In `client/src/portfolio`, edit `featured.ts` for the featured notes and
+In `client/src/portfolio`, edit `quickNotes.ts` for the public notes,
+`featured.ts` for their member-only lesson material and
 `libraryNotes.ts` for the additional notes. Chapter numbers follow the list
 in `courseIndex.ts`. The art index selects an illustration in `Diagram.tsx`.
 `Comparisons.tsx` and `workedData.ts` use lesson slugs for the extra

@@ -25,13 +25,13 @@ export type Lesson = {
   | { art: number; pages: string; drawing?: never }
   | { drawing: Drawing; pages?: never; art?: never }
 );
-export function lessonId(lesson: Lesson) {
+export function lessonId(lesson: Pick<Lesson, "title">) {
   return lesson.title
     .toLowerCase()
     .replace(/’/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/-$/, "");
 }
-export function lessonHref(lesson: Lesson) {
+export function lessonHref(lesson: Pick<Lesson, "title">) {
   return "/learning?lesson=" + lessonId(lesson);
 }

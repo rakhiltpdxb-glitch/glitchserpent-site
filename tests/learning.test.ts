@@ -1,3 +1,4 @@
+import { quickNotes } from "../client/src/portfolio/quickNotes";
 import {
   practiceHref,
   examHref,
@@ -130,4 +131,20 @@ test("the drawing chapter has three linked views with searchable callouts", () =
   assert.ok(searchLessons("drawing exclusion zone").includes(views[0]));
   assert.ok(searchLessons("drawing hook height").includes(views[1]));
   assert.ok(searchLessons("drawing sling angle").includes(views[2]));
+});
+
+test("public notes link to member lessons without exposing references or quiz data", () => {
+  const notes = Object.values(quickNotes);
+  assert.equal(notes.length, 8);
+  for (const note of notes) {
+    assert.deepEqual(Object.keys(note).sort(), [
+      "art",
+      "detail",
+      "example",
+      "mistake",
+      "summary",
+      "title",
+    ]);
+    assert.equal(bySlug.get(lessonId(note))?.title, note.title);
+  }
 });

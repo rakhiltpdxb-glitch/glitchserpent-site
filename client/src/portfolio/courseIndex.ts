@@ -4,7 +4,6 @@ export type CourseData = {
   all: Lesson[];
   topics: Topic[];
   worked: Record<string, [string, string][]>;
-  featuredCount: number;
 };
 export const subjects = [
   "Getting started",
