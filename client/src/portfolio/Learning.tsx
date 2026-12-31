@@ -4,13 +4,14 @@ import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
 import { featured, lessonHref, type Lesson } from "./lessons";
 import "./learning.css";
+import LiftSketch from "./LiftSketch";
 
 function Note({
   lesson,
   index,
   close,
 }: {
-  lesson: Lesson;
+  lesson: Lesson & { pages: string };
   index: number;
   close: () => void;
 }) {
@@ -103,6 +104,7 @@ export default function Learning({
   const [, navigate] = useLocation();
   const row = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number>();
+  const note = active === undefined ? undefined : lessons[active];
   const [range, setRange] = useState([1, 3]);
   useEffect(() => {
     const el = row.current!;
@@ -233,7 +235,13 @@ export default function Learning({
         <div className="lesson-row" ref={row}>
           {lessons.map((l, i) => (
             <article key={l.title}>
-              <Diagram index={l.art} position={i} />
+              {l.drawing ? (
+                <div className="drawing-preview">
+                  <LiftSketch drawing={l.drawing} />
+                </div>
+              ) : (
+                <Diagram index={l.art} position={i} />
+              )}
               <h3>{l.title}</h3>
               <p>{l.summary}</p>
               {heading ? (
@@ -269,9 +277,9 @@ export default function Learning({
           For learning only. Always follow the approved lift plan and
           manufacturer’s data.
         </p>
-        {active !== undefined && (
+        {active !== undefined && note && !note.drawing && (
           <Note
-            lesson={lessons[active]}
+            lesson={note}
             index={active}
             close={() => setActive(undefined)}
           />

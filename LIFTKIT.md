@@ -37,6 +37,12 @@ in `course.ts`. The art index selects an illustration in `Diagram.tsx`.
 examples. Cite the relevant course pages and keep practice values independent
 of the private lifting engine. The course PDF stays outside the public site.
 
+Chapter 11 starts at `/learning?lesson=plan-view`. Its three views use one
+fictional skid move. Edit `liftDrawing.ts` for the lessons and numbered points
+and `LiftSketch.tsx` for the illustrations. Keep the points aligned to the
+440 × 310 viewBox. The drawing lessons use their own sketches as examples
+and have no book page numbers. Keep the study-only label visible.
+
 Only About offers the Download CV button. It serves the approved public PDF
 at `client/pages/Rakhil-TP-CV.pdf`. The owner chose to retain the phone number
 and nationality in this PDF. Its website link and QR code lead to https://glitchserpent.com/.

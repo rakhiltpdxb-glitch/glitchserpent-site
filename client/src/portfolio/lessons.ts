@@ -1,7 +1,16 @@
+export type Drawing = {
+  view: "Plan" | "Elevation" | "Rigging";
+  description: string;
+  points: {
+    pin: [number, number];
+    target: [number, number];
+    title: string;
+    text: string;
+  }[];
+};
+
 export type Lesson = {
   chapter: number;
-  pages: string;
-  art: number;
   title: string;
   summary: string;
   detail: string;
@@ -12,7 +21,10 @@ export type Lesson = {
   choices: [string, string];
   correct: 0 | 1;
   reason: string;
-};
+} & (
+  | { art: number; pages: string; drawing?: never }
+  | { drawing: Drawing; pages?: never; art?: never }
+);
 export function lessonId(lesson: Lesson) {
   return lesson.title
     .toLowerCase()

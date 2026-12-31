@@ -1,0 +1,167 @@
+.library-banner .drawing-shortcut {
+  color: var(--gold);
+  min-height: 44px;
+  margin: 6px 0 -8px;
+  font-weight: 650;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.drawing-shortcut:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.drawing-board,
+.drawing-preview {
+  color: white;
+  background-color: #081e30;
+  background-image:
+    linear-gradient(#64baff12 1px, transparent 1px),
+    linear-gradient(90deg, #64baff12 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.drawing-preview {
+  padding: 4%;
+}
+.lift-sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 1.65;
+}
+.study-slide.drawing-slide {
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  gap: clamp(20px, 2.6vw, 44px);
+}
+.drawing-board {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.drawing-board nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #14314a;
+}
+.drawing-board nav a {
+  min-height: 44px;
+  font-size: 14px;
+  color: #dfedf8;
+}
+.drawing-board nav a:hover {
+  color: var(--gold);
+}
+.drawing-board nav a[aria-current] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.drawing-board nav a:focus-visible {
+  outline-offset: -4px;
+}
+.drawing-paper {
+  position: relative;
+  margin: 2% auto;
+  width: 96%;
+}
+.drawing-paper button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.drawing-paper button span,
+.drawing-guide h2 span {
+  display: grid;
+  place-items: center;
+  font:
+    750 15px/1 Inter,
+    sans-serif;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: white;
+  flex: none;
+}
+.drawing-paper button span {
+  box-shadow:
+    0 0 0 2px #071523,
+    0 0 0 3px #e2f3ff66;
+}
+.drawing-guide h2 span,
+.drawing-paper button[aria-pressed="true"] span,
+.drawing-paper button:hover span {
+  background: var(--gold);
+}
+.drawing-paper button[aria-pressed="true"] span {
+  box-shadow:
+    0 0 0 2px #071523,
+    0 0 0 6px #ffbf2344;
+}
+.drawing-stamp {
+  background: #102b42;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  gap: 4px;
+  color: #d2e6f8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.drawing-stamp span:first-child {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.drawing-guide .lesson-label {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.drawing-guide .lesson-label:before {
+  display: none;
+}
+.drawing-guide .lesson-label svg {
+  color: #986900;
+}
+.drawing-guide #drawing-detail {
+  scroll-margin-block: calc(var(--bar-height) + 8px) 86px;
+  margin-top: 18px;
+  border-top: 1px solid #d4dee7;
+}
+.drawing-guide h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drawing-guide button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: #c18b05;
+  text-underline-offset: 4px;
+  margin-top: 4px;
+}
+.drawing-guide button svg {
+  color: #926500;
+}
+@media (max-width: 850px) {
+  .study-slide.drawing-slide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .drawing-guide #drawing-detail {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .drawing-paper button span {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+  .drawing-stamp {
+    min-height: 28px;
+    font-size: 11px;
+  }
+  .drawing-board nav a {
+    font-size: 13px;
+  }
+}

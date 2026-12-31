@@ -1,8 +1,15 @@
 import { useState, useLayoutEffect, useRef } from "react";
 import { Link, useSearch } from "wouter";
-import { BookOpen, ClipboardCheck, Search } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ClipboardCheck,
+  DraftingCompass,
+  Search,
+} from "lucide-react";
 import Learning from "./Learning";
 import { all, subjects, chapters, searchLessons, bySlug } from "./course";
+import { drawingLessons } from "./liftDrawing";
 import { lessonHref } from "./lessons";
 import Practice, { PracticeList } from "./Practice";
 import {
@@ -85,6 +92,15 @@ export default function Library() {
                 onChange={e => setQuery(e.target.value)}
               />
             </label>
+            {!showPractice && (
+              <Link
+                className="drawing-shortcut"
+                href={lessonHref(drawingLessons[0])}
+              >
+                <DraftingCompass aria-hidden="true" /> Read a lifting plan
+                drawing <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
           </div>
           <Banner />
         </div>

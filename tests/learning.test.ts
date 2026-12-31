@@ -21,8 +21,8 @@ import {
   lessonHref,
 } from "../client/src/portfolio/lessons";
 
-test("all study cards have distinct links, four parts and a course reference", () => {
-  assert.equal(subjects.length, 10);
+test("study cards have distinct links, four parts and a drawing or course reference", () => {
+  assert.equal(subjects.length, 11);
   assert.equal(featured.length, 8);
   assert.equal(bySlug.size, all.length);
   assert.equal(chapters.flat().length, all.length);
@@ -44,6 +44,12 @@ test("all study cards have distinct links, four parts and a course reference", (
         assert.ok(value.trim(), lesson.title);
       assert.equal(new Set(lesson.choices).size, 2);
       assert.ok(lesson.choices[lesson.correct]);
+      if (lesson.chapter === 11) {
+        assert.ok(lesson.drawing);
+        assert.equal(lesson.pages, undefined);
+        continue;
+      }
+      assert.ok(lesson.pages);
       assert.match(lesson.pages, /^\d+(?:[–, ]+\d+)*$/);
       for (const page of lesson.pages.match(/\d+/g) ?? [])
         assert.ok(Number(page) > 0 && Number(page) <= 332);
@@ -99,4 +105,31 @@ test("exam scoring uses exam answers and ignores missing answers", () => {
   assert.equal(examScore(correct), topics.length);
   assert.equal(examScore(correct.map(i => (i + 1) % 3)), 0);
   assert.equal(examScore([0, 1, 0, 0, 1, 2, 0]), 6);
+});
+
+test("the drawing chapter has three linked views with searchable callouts", () => {
+  const views = chapters[10];
+  assert.deepEqual(
+    views.map(l => l.drawing?.view),
+    ["Plan", "Elevation", "Rigging"]
+  );
+  assert.deepEqual(views.map(lessonHref), [
+    "/learning?lesson=plan-view",
+    "/learning?lesson=side-elevation",
+    "/learning?lesson=rigging-detail",
+  ]);
+  for (const lesson of views) {
+    const drawing = lesson.drawing!;
+    assert.equal(drawing.points.length, 4);
+    assert.ok(drawing.description.trim());
+    for (const { title, text, pin, target } of drawing.points) {
+      assert.ok(text.trim());
+      assert.ok(searchLessons(title).includes(lesson));
+      for (const [x, y] of [pin, target])
+        assert.ok(x > 0 && x < 440 && y > 0 && y < 310);
+    }
+  }
+  assert.ok(searchLessons("drawing exclusion zone").includes(views[0]));
+  assert.ok(searchLessons("drawing hook height").includes(views[1]));
+  assert.ok(searchLessons("drawing sling angle").includes(views[2]));
 });

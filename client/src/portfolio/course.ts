@@ -1,5 +1,6 @@
+import { drawingLessons } from "./liftDrawing";
 import { notes } from "./libraryNotes";
-import { featured, lessonId } from "./lessons";
+import { featured, lessonId, type Lesson } from "./lessons";
 export const subjects = [
   "Getting started",
   "Rigging",
@@ -11,8 +12,9 @@ export const subjects = [
   "Lifting plans",
   "Practice",
   "Quick reference",
+  "Reading a lift plan",
 ];
-export const all = [...featured, ...notes];
+export const all: Lesson[] = [...featured, ...notes, ...drawingLessons];
 export const bySlug = new Map(all.map(l => [lessonId(l), l]));
 export const chapters = subjects.map((_, i) =>
   all.filter(l => l.chapter === i + 1)
@@ -30,6 +32,8 @@ export function searchLessons(term: string) {
       l.mistake,
       l.question,
       l.pages,
+      l.drawing && "lifting plan drawing " + l.drawing.description,
+      ...(l.drawing?.points.map(point => point.title + " " + point.text) ?? []),
     ]
       .join(" ")
       .toLowerCase();

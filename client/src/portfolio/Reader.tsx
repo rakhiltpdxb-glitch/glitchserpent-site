@@ -17,6 +17,7 @@ import Diagram from "./Diagram";
 import Comparison, { comparisonFor } from "./Comparisons";
 import { workedExample } from "./WorkedSteps";
 import "./reader.css";
+import { DrawingBoard, DrawingGuide } from "./DrawingBoard";
 
 const steps = ["Idea", "Example", "Mistake", "Quiz"];
 function Quiz({
@@ -67,6 +68,8 @@ function Quiz({
 
 export default function Reader({ lesson }: { lesson: Lesson }) {
   const [step, setStep] = useState(0);
+  const [point, setPoint] = useState(0);
+  const { drawing } = lesson;
   const [answer, setAnswer] = useState<number>();
   const touch = useRef<{ x: number; y: number } | null>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -88,6 +91,17 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
       document.title = title;
     };
   }, [lesson]);
+
+  function showPoint(index: number) {
+    setPoint(index);
+    // The answer can sit below the fold behind the sticky slide controls.
+    requestAnimationFrame(() => {
+      document.getElementById("drawing-detail")?.scrollIntoView({
+        block: "nearest",
+        behavior: "instant",
+      });
+    });
+  }
 
   function go(n: number) {
     if (n < 0 || n >= steps.length || step === n) return;
@@ -140,13 +154,13 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
                 onClick={() => go(i)}
               >
                 <span>0{i + 1}</span>
-                {s}
+                {i === 0 && drawing ? "Drawing" : s}
               </button>
             ))}
           </div>
           <div
             key={step}
-            className="study-slide"
+            className={drawing ? "study-slide drawing-slide" : "study-slide"}
             onTouchStart={e => {
               const t = e.touches[0];
               touch.current =
@@ -166,7 +180,15 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
                 go(step + (dx < 0 ? 1 : -1));
             }}
           >
-            {worked ??
+            {drawing ? (
+              <DrawingBoard
+                drawing={drawing}
+                active={point}
+                select={showPoint}
+                interactive={step === 0}
+              />
+            ) : (
+              (worked ??
               (step === 1 && activity ? (
                 <Comparison activity={activity} />
               ) : lesson.title === "Find a chart cell" && final && activity ? (
@@ -175,24 +197,39 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
                 <div className="reader-board">
                   <Diagram index={lesson.art} />
                 </div>
-              ))}
+              )))
+            )}
             <div className="study-body">
-              <div className="lesson-label">
-                {
-                  [
-                    "The idea",
-                    activity ? "Try it" : worked ? "Worked example" : "Example",
-                    "Watch out",
-                    "Quick check",
-                  ][step]
-                }
-              </div>
-              {step === 0 && (
-                <>
-                  <h2>{lesson.summary}</h2>
-                  <p>{lesson.detail}</p>
-                </>
+              {!(step === 0 && drawing) && (
+                <div className="lesson-label">
+                  {
+                    [
+                      "The idea",
+                      activity
+                        ? "Try it"
+                        : worked
+                          ? "Worked example"
+                          : "Example",
+                      "Watch out",
+                      "Quick check",
+                    ][step]
+                  }
+                </div>
               )}
+              {step === 0 &&
+                (drawing ? (
+                  <DrawingGuide
+                    drawing={drawing}
+                    active={point}
+                    select={showPoint}
+                    intro={lesson.detail}
+                  />
+                ) : (
+                  <>
+                    <h2>{lesson.summary}</h2>
+                    <p>{lesson.detail}</p>
+                  </>
+                ))}
               {step === 1 && (
                 <>
                   <h2>{exampleTitle.replace(/\.$/, "")}.</h2>
@@ -237,6 +274,7 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
                 aria-label="Restart lesson"
                 onClick={() => {
                   setAnswer(undefined);
+                  setPoint(0);
                   go(0);
                 }}
               >
@@ -264,13 +302,15 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
           </div>
         </div>
         <div className="study-foot">
-          <p>
-            <BookOpen />
-            <span>
-              Source · <cite>Appointed Person for Lifting Operations</cite>,{" "}
-              {/^[0-9]+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}
-            </span>
-          </p>
+          {!drawing && (
+            <p>
+              <BookOpen />
+              <span>
+                Source · <cite>Appointed Person for Lifting Operations</cite>,{" "}
+                {/^[0-9]+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}
+              </span>
+            </p>
+          )}
           <p>
             <CircleAlert />
             <span>

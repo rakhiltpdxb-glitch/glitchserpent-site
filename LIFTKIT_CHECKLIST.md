@@ -64,3 +64,9 @@ public CV, login and signup on https://glitchserpent.com after Pages finishes.
 
 - [ ] Only when requested, review the private engine repository. Confirm units, formats, missing inputs, limits and runtime needs. Validate each output with independent engineering cases. No compliance or safety approval is implied.
 - [ ] Implement an isolated private adapter with PDF and Office parsing safeguards and rate limits. Verify the full and drawing-only outputs in staging before connecting the LIFTKIT_ENGINE Service Binding. No engine code belongs in the website repository.
+
+## Reading a lift plan
+
+- [x] Add Chapter 11 with a plan, side elevation and rigging detail for one fictional skid move. Use original diagrams with study-only markings.
+- [x] Add four interactive callouts per view, examples, common mistakes, quizzes, search and direct links.
+- [x] Check 28 screen widths, touch and keyboard controls, direct links, all 12 drawing callouts, quizzes, search and existing lessons. Pass the type check, Pages build, 19 tests and isolated database permissions suite.
