@@ -29,7 +29,8 @@ private lifting repository disconnected until the owner requests integration.
 ## Public portfolio
 
 - [x] Check the owner’s CV, current site and remote main. Preserve the existing 40 MiB PDF, Excel and Word upload workflow.
-- [x] Introduce a public professional profile with the CV photo, experience, credentials and email contact. Keep the original CV and personal phone number private.
+- [x] Introduce a public professional profile with the CV photo, experience, credentials and email contact. The owner approved including the phone number and nationality in the downloadable PDF.
+- [x] Expand About and Experience, verify the QR code and test the About-only download on desktop and mobile.
 - [x] Put Log in and Sign up at the top and verify approved users go directly to LiftKit.
 - [x] Check desktop and phone layouts, navigation, CV download and privacy. Test authentication, approval, recovery, sign-out, draft editing and both plan flows with simulated accounts and engine responses.
 - [x] Integrate the latest equipment PDF workflow. Run type checking, the production build, 13 automated tests and the isolated database permissions suite.

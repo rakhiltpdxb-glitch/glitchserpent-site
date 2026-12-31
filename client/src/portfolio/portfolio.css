@@ -221,12 +221,12 @@
   height: 20px;
   stroke-width: 2.2;
 }
-.cv-link {
+.profile-link {
   border: 1px solid #d6e2eb91;
   background: #091929cc;
   backdrop-filter: blur(10px);
 }
-.cv-link:hover {
+.profile-link:hover {
   background: #ffffff20;
   border-color: white;
 }
@@ -717,7 +717,7 @@
     transform: translateX(125%);
   }
   .portfolio .primary svg,
-  .cv-link svg,
+  .profile-link svg,
   .credit svg,
   .profile-strip svg {
     transition: transform 0.25s ease;
@@ -725,8 +725,8 @@
   .portfolio .primary:hover svg {
     transform: translate(2px, -2px);
   }
-  .cv-link:hover svg {
-    transform: translateY(3px);
+  .profile-link:hover svg {
+    transform: translateX(3px);
   }
   .credit a:hover svg {
     transform: translateY(-3px);

@@ -8,6 +8,9 @@ import {
   GraduationCap,
   HardHat,
   MapPin,
+  Languages,
+  ClipboardCheck,
+  Car,
   Plus,
   ScanLine,
   ShieldCheck,
@@ -32,6 +35,11 @@ const skills = [
     title: "Site supervision & safety",
     text: "I coordinate permits and exclusion zones with site teams, check equipment certificates and lead briefings and dry runs with operators, riggers and banksmen.",
   },
+  {
+    icon: ClipboardCheck,
+    title: "Equipment inspection & certification",
+    text: "I check third-party inspection certificates, colour codes and pre-use condition for cranes, spreader beams, wire rope slings, webbing slings and shackles.",
+  },
 ];
 
 const roles = [
@@ -41,10 +49,10 @@ const roles = [
     company: "NIGM Contracting (NIGM LLC)",
     site: "Abu Dhabi, UAE",
     description:
-      "I review and approve lifting plans for construction and oil and gas projects. I check crane configurations and ground conditions, then coordinate site controls and critical lift rehearsals with the crew.",
+      "I take responsibility for lifting operations on construction and oil and gas sites, from the first engineering review through to the lift itself. For critical lifts, I lead a dry run with the operators, riggers and banksmen.",
     responsibilities: [
-      "Review rigging layouts, lift method statements and job safety analyses.",
-      "Verify third-party inspection certificates for cranes, spreader beams, slings and shackles.",
+      "Prepare and approve lifting plans, method statements, rigging layouts and job safety analyses.",
+      "Check mobile and crawler crane load charts against the planned radius and boom configuration. Calculate the load’s centre of gravity and assess ground bearing pressure and outrigger mat sizes.",
       "Coordinate permits, simultaneous operations and exclusion zones with site teams.",
     ],
   },
@@ -56,9 +64,9 @@ const roles = [
     description:
       "I planned and directed crane operations at the SQM and ASAB fields. I classified lifts by risk and referred high-risk work for additional engineering review and authorisation.",
     responsibilities: [
-      "Prepared load calculations and checked crane capacity and rigging configurations.",
-      "Managed work permits, isolations and pre-job safety checks.",
-      "Directed lifting crews and coordinated inspections with operations and maintenance teams.",
+      "Prepared load calculations and lift method statements. Verified crane capacity, rigging arrangements and exclusion zones.",
+      "Managed permits and isolations with operations and maintenance teams before work began.",
+      "Directed crane operators, riggers and banksmen, and checked the inspection history of cranes and lifting accessories.",
     ],
   },
   {
@@ -67,11 +75,11 @@ const roles = [
     company: "Al Mansoori Wireline Services (now TAQA)",
     site: "Buhasa, BAB & NEB",
     description:
-      "I supervised lifts of wireline and slickline equipment at active ADNOC well sites. I also coordinated the movement of tools and pressure control equipment between the operations base and field crews.",
+      "I supervised the arrival, lifting and removal of wireline and slickline equipment at active ADNOC well sites. My crews handled toolstrings and pressure control equipment. We recorded no lifting incidents during my time in this role.",
     responsibilities: [
       "Checked inspection records for cranes, rigging gear and pressure control equipment.",
-      "Managed equipment movement requests and tracked tools issued to field crews.",
-      "Prepared daily service reports and monthly summaries of field operations.",
+      "Coordinated equipment movement between the operations base and field crews, tracking each tool from issue to return.",
+      "Reported equipment status, operating hours and lifting activity in daily service reports and monthly client summaries.",
     ],
   },
 ];
@@ -120,7 +128,11 @@ const qualifications = [
 
 function DownloadCV() {
   return (
-    <a className="primary" href="/Rakhil-TP-CV.pdf" download>
+    <a
+      className="primary"
+      href="/Rakhil-TP-CV.pdf"
+      download="Rakhil-TP-CV-APLO.pdf"
+    >
       <Download /> Download CV
     </a>
   );
@@ -155,13 +167,19 @@ export function About() {
         <section>
           <h2>My work</h2>
           <p>
-            I’m a mechanical engineer and certified lifting supervisor with over
-            10 years in the UAE oil and gas industry. At NIGM Contracting, I
-            plan and supervise lifts for construction and oil and gas projects.
+            I’m a mechanical engineer, certified Appointed Person for Lifting
+            Operations (APLO) and lifting supervisor based in Abu Dhabi. I’ve
+            spent over 10 years in the UAE working on upstream oil and gas
+            projects and in engineering, procurement and construction.
           </p>
           <p>
-            My work has taken me to ADNOC’s Buhasa, BAB, NEB, SQM and ASAB
-            fields and offshore to Al Omirah Island.
+            I started in wireline operations, moving equipment between the base
+            and active well sites. Today at NIGM Contracting, I review and
+            approve lifting plans and lead crews through critical lifts.
+          </p>
+          <p>
+            My field experience spans ADNOC’s Buhasa, BAB, NEB, SQM and ASAB
+            fields and offshore work on Al Omirah Island.
           </p>
           <div className="bio-actions">
             <DownloadCV />
@@ -183,6 +201,39 @@ export function About() {
             </details>
           ))}
         </section>
+        <section className="profile-facts" aria-label="Professional background">
+          <div>
+            <GraduationCap aria-hidden="true" />
+            <h3>Education</h3>
+            <p>
+              B.E. in Mechanical Engineering, 2009–2013. UAE Ministry of Foreign
+              Affairs attestation and higher education equivalency.
+            </p>
+          </div>
+          <div>
+            <BookOpen aria-hidden="true" />
+            <h3>Standards & guidance</h3>
+            <p>
+              I use ADNOC HSE-OS-ST19, BS 7121, LOLER and LEEA guidance when
+              preparing and reviewing lift plans.
+            </p>
+          </div>
+          <div>
+            <Languages aria-hidden="true" />
+            <h3>Languages</h3>
+            <p>
+              Malayalam is my first language. I use English professionally and
+              speak conversational Hindi and Tamil.
+            </p>
+          </div>
+          <div>
+            <Car aria-hidden="true" />
+            <h3>Driving licences</h3>
+            <p>
+              I hold manual light vehicle driving licences in the UAE and India.
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   );
@@ -199,8 +250,9 @@ export function Experience() {
               Experience<span>.</span>
             </h1>
             <p>
-              I’ve spent over a decade planning and supervising lifts at UAE oil
-              fields and construction sites.
+              From supervising wireline equipment lifts at ADNOC well sites to
+              approving critical lift plans for construction and oil and gas
+              projects.
             </p>
           </div>
         </div>
@@ -219,7 +271,7 @@ export function Experience() {
                 </span>
               </div>
               <p>{role.description}</p>
-              <details>
+              <details open>
                 <summary>
                   Key responsibilities <Plus className="expand-icon" />
                 </summary>
@@ -247,7 +299,9 @@ export function Credentials() {
             <h1>
               Credentials<span>.</span>
             </h1>
-            <DownloadCV />
+            <Link className="primary" href="/about">
+              View profile <ArrowUpRight />
+            </Link>
           </div>
           <img src={crane} alt="" width="460" height="205" />
         </div>

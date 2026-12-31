@@ -10,7 +10,6 @@ import {
   HardHat,
   Check,
   Copy,
-  Download,
   Factory,
   GraduationCap,
   Mail,
@@ -293,10 +292,9 @@ function Home() {
               <a className="primary" href="#contact">
                 Get in touch <ArrowUpRight />
               </a>
-              <a className="cv-link" href="/Rakhil-TP-CV.pdf" download>
-                <Download />
-                Download CV
-              </a>
+              <Link className="profile-link" href="/about">
+                View profile <ArrowRight />
+              </Link>
             </div>
           </div>
         </div>

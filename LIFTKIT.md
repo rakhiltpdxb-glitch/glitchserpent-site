@@ -14,9 +14,10 @@ Contact always leads to `/#contact`. The old section bookmarks still work.
 Keep the Cloudflare Pages single-page app fallback so direct links and
 refreshes reach the React app. The API route remains separate.
 
-The portrait comes from the CV. Only the public copy of the CV belongs in
-`client/pages/Rakhil-TP-CV.pdf`. Keep the original attachment, private contact
-details and telephone links out of the public build.
+Only About offers the Download CV button. It serves the approved public PDF
+at `client/pages/Rakhil-TP-CV.pdf`. The owner chose to retain the phone number
+and nationality in this PDF. Its website link and QR code lead to https://glitchserpent.com/.
+Keep the original attachment outside the public build.
 
 The Blueprint switch in `client/src/portfolio/LiftScene.tsx` reveals a line
 drawing of the same crane. The panorama, drawing and three interactive points
