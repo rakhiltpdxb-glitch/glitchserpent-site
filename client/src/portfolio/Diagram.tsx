@@ -157,8 +157,108 @@ const art = [
     />
     <path d="M245 100l12 12 25-25" stroke={gold} strokeWidth="5" />
   </>,
+  <>
+    <g transform="translate(8 18) scale(.8)">
+      <Crane />
+    </g>
+    <path
+      d="M262 79h43v87h-43zM267 85h33v28h-33zM270 122h27m-27 6h27m-27 6h27m-27 6h27M294 79V39"
+      fill={dark}
+    />
+    <path
+      d="M250 65q-12 12 0 24m-8-33q-21 21 0 42m-8-51q-30 30 0 60"
+      stroke={gold}
+      strokeWidth="3"
+    />
+  </>,
+  <>
+    <Hook x={170} y={35} />
+    <path
+      d="M170 40 91 154h158L170 40M170 40 96 154m74-114 74 114"
+      stroke={gold}
+      strokeWidth="2"
+    />
+    <rect x="54" y="118" width="232" height="32" rx="8" fill={dark} />
+    <path d="M65 126h210M65 142h210M86 118v32m168-32v32M89 121v29m162-29v29" />
+  </>,
+  <>
+    <ellipse
+      cx="169"
+      cy="108"
+      rx="143"
+      ry="77"
+      stroke={gold}
+      strokeDasharray="6 5"
+      strokeWidth="2"
+    />
+    <g transform="translate(47 37) scale(.72)">
+      <Crane />
+    </g>
+    <path d="M53 165h235m-29-9 12-29 12 29zM271 136v10m0 3v3" stroke={gold} />
+  </>,
+  <>
+    <g transform="translate(62 17) scale(.9)">
+      <Crane />
+    </g>
+    <path
+      stroke={gold}
+      strokeWidth="3"
+      d="M37 72h68a16 16 0 1 0-16-16M17 85h128a13 13 0 1 0-13-13M46 98h50a12 12 0 1 1-12 12"
+    />
+  </>,
+  <>
+    <path d="M64 66h145v97H64zM64 66l54-32h145v97l-54 32V66l54-32M64 163l54-32h145M118 131V34" />
+    <path
+      stroke={gold}
+      strokeWidth="2"
+      d="M64 177h145m-145-6v12m145-12v12m-158-114v97m-6-97h12m-12 97h12m218-20-55 33"
+    />
+  </>,
+  <>
+    <path
+      d="M48 165h244L170 35zM170 35v130m0-14h14v14M84 165q0-15-12-25"
+      strokeWidth="2"
+    />
+    <path
+      d="M170 35 292 165M170 181h122m-122-7v14m122-14v14"
+      stroke={gold}
+      strokeWidth="3"
+    />
+  </>,
+  <>
+    <path
+      d="M76 23h190m-176 0v110a40 40 0 0 0 80 0V70a40 40 0 0 1 80 0v98"
+      stroke={gold}
+      strokeWidth="3"
+    />
+    <Wheel x={130} y={133} r={36} />
+    <Wheel x={210} y={70} r={36} />
+    <path d="M210 23v47m-80 63v63m-9-10 9 10 9-10m102-28 9 10 9-10" />
+  </>,
 ];
-export default function Diagram({ index }: { index: number }) {
+export function Banner() {
+  return (
+    <svg
+      className="library-crane"
+      aria-hidden="true"
+      viewBox="0 0 440 210"
+      fill="none"
+      stroke="#d1e6f6"
+    >
+      <Crane />
+      <path stroke={gold} strokeWidth="2" d="M299 113l-57 44m57-44 57 44" />
+      <rect x="210" y="157" width="178" height="36" rx="17" fill={dark} />
+      <path d="M228 157v36m141-36v36m-126-36v36m112-36v36m-134-18h158m-70-18v-9h18v9M196 193h220" />
+    </svg>
+  );
+}
+export default function Diagram({
+  index,
+  position,
+}: {
+  index: number;
+  position: number;
+}) {
   return (
     <svg
       className="lesson-art"
@@ -171,7 +271,7 @@ export default function Diagram({ index }: { index: number }) {
     >
       {art[index]}
       <text x="14" y="32" stroke="none" fill={gold}>
-        0{index + 1}
+        {String(position + 1).padStart(2, "0")}
       </text>
     </svg>
   );

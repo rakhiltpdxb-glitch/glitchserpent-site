@@ -253,3 +253,18 @@ body:has(.lesson-note[open]) {
     margin-bottom: 14px;
   }
 }
+.learning h2 a {
+  font: inherit;
+  color: inherit;
+  display: inline;
+}
+.learning a.lesson-label {
+  display: flex;
+  width: fit-content;
+}
+.learning h2 a:hover,
+.learning a.lesson-label:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 5px;
+}

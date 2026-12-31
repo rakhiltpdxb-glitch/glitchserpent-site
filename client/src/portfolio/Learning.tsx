@@ -1,13 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Info, X } from "lucide-react";
 import Diagram from "./Diagram";
-import { lessons } from "./lessons";
+import { Link } from "wouter";
+import { lessons as originals } from "./lessons";
 import "./learning.css";
 
-function Note({ index, close }: { index: number; close: () => void }) {
+export type Lesson = (typeof originals)[number] & {
+  art: number;
+  chapter: number;
+  mistake: string;
+};
+const chapters = [7, 7, 7, 7, 7, 2, 6, 5];
+const pitfalls = [
+  "Assuming the balance point is the geometric centre.",
+  "Using the full mat area without checking contact.",
+  "Measuring along the boom.",
+  "Mixing up angles from horizontal and vertical.",
+  "Choosing a chart by model alone.",
+  "Relying on colour to identify a rating.",
+  "Assuming the load split stays constant.",
+  "Continuing after site conditions change.",
+];
+export const featured: Lesson[] = originals.map((l, i) => ({
+  ...l,
+  art: i,
+  chapter: chapters[i],
+  mistake: pitfalls[i],
+}));
+function Note({
+  lesson,
+  index,
+  close,
+}: {
+  lesson: Lesson;
+  index: number;
+  close: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [answer, setAnswer] = useState<number>();
-  const lesson = lessons[index];
+
   const result = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (answer !== undefined)
@@ -35,11 +66,15 @@ function Note({ index, close }: { index: number; close: () => void }) {
             <X />
           </button>
         </header>
-        <Diagram index={index} />
+        <Diagram index={lesson.art} position={index} />
         <p>{lesson.detail}</p>
         <p>
           <strong>Example. </strong>
           {lesson.example}
+        </p>
+        <p>
+          <strong>Common mistake. </strong>
+          {lesson.mistake}
         </p>
         <fieldset>
           <legend>Check your understanding</legend>
@@ -67,20 +102,32 @@ function Note({ index, close }: { index: number; close: () => void }) {
         <small>
           Further reading · Nagarajan Subbaiah,{" "}
           <cite>Appointed Person for Lifting Operations</cite>,{" "}
-          {lesson.pages.length === 3 ? "p." : "pp."} {lesson.pages}. For
+          {/^\d+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}. For
           learning only.
         </small>
       </div>
     </dialog>
   );
 }
-export default function Learning() {
+export default function Learning({
+  lessons = featured,
+  heading,
+  label,
+}: {
+  lessons?: Lesson[];
+  heading?: string;
+  label?: string;
+}) {
   const row = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number>();
   const [range, setRange] = useState([1, 3]);
   useEffect(() => {
     const el = row.current!;
     function measure() {
+      if (lessons.length === 1) {
+        setRange([1, 1]);
+        return;
+      }
       const step =
         el.children[1].getBoundingClientRect().left -
         el.children[0].getBoundingClientRect().left;
@@ -97,8 +144,9 @@ export default function Learning() {
       observer.disconnect();
       el.removeEventListener("scroll", measure);
     };
-  }, []);
+  }, [lessons.length]);
   function move(dir: number) {
+    if (lessons.length < 2) return;
     const el = row.current!;
     const step =
       el.children[1].getBoundingClientRect().left -
@@ -121,13 +169,23 @@ export default function Learning() {
         }
       }}
     >
-      <div className="folio-width">
-        <div className="lesson-label">LiftKit / Learning</div>
+      <div className={heading ? "library-panel" : "folio-width"}>
+        {heading ? (
+          <div className="lesson-label">{label}</div>
+        ) : (
+          <Link href="/learning" className="lesson-label">
+            LiftKit / Learning
+          </Link>
+        )}
         <h2 id="learning-heading">
-          Lifting fundamentals<span>.</span>
+          {heading ?? (
+            <Link href="/learning">
+              Lifting fundamentals<span>.</span>
+            </Link>
+          )}
         </h2>
         <div className="lesson-tools">
-          <p>Explore the principles behind a lifting plan.</p>
+          {!heading && <p>Explore the principles behind a lifting plan.</p>}
           <div>
             <span aria-live="polite" aria-atomic="true">
               {range[0]}
@@ -152,7 +210,7 @@ export default function Learning() {
         <div className="lesson-row" ref={row}>
           {lessons.map((l, i) => (
             <article key={l.title}>
-              <Diagram index={i} />
+              <Diagram index={l.art} position={i} />
               <h3>{l.title}</h3>
               <p>{l.summary}</p>
               <button
@@ -165,13 +223,24 @@ export default function Learning() {
             </article>
           ))}
         </div>
+        {heading && (
+          <progress
+            aria-label="Lessons in view"
+            value={range[1]}
+            max={lessons.length}
+          />
+        )}
         <p className="lesson-info">
           <Info size={18} />
           For learning only. Always follow the approved lift plan and
           manufacturer’s data.
         </p>
         {active !== undefined && (
-          <Note index={active} close={() => setActive(undefined)} />
+          <Note
+            lesson={lessons[active]}
+            index={active}
+            close={() => setActive(undefined)}
+          />
         )}
       </div>
     </section>

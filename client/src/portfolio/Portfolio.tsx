@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
 import {
@@ -25,11 +32,20 @@ import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
 const homeTitle = document.title;
+const Library = lazy(() => import("./Library"));
+function LearningPage() {
+  return (
+    <Suspense fallback={<p role="status">Loading lessons…</p>}>
+      <Library />
+    </Suspense>
+  );
+}
 const pages = [
   { label: "Home", path: "/", content: Home },
   { label: "About", path: "/about", content: About },
   { label: "Experience", path: "/experience", content: Experience },
   { label: "Credentials", path: "/credentials", content: Credentials },
+  { label: "Learning", path: "/learning", content: LearningPage },
 ] as const;
 type Page = (typeof pages)[number];
 type Props = { openAccess: (screen: "login" | "signup") => void };
@@ -141,18 +157,20 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
           id="portfolio-links"
           className={expanded ? "expanded" : ""}
         >
-          {pages.map(target => (
-            <Link
-              key={target.path}
-              href={target.path}
-              aria-current={
-                page === target && !contactActive ? "page" : undefined
-              }
-              onClick={() => select(target)}
-            >
-              {target.label}
-            </Link>
-          ))}
+          {pages
+            .filter(target => target.path !== "/learning")
+            .map(target => (
+              <Link
+                key={target.path}
+                href={target.path}
+                aria-current={
+                  page === target && !contactActive ? "page" : undefined
+                }
+                onClick={() => select(target)}
+              >
+                {target.label}
+              </Link>
+            ))}
           {home ? (
             <a
               href="#contact"
@@ -358,7 +376,7 @@ export default function Portfolio({ openAccess }: Props) {
 function PageFooter({ page }: { page: Page }) {
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
-  const next = pages[index + 1];
+  const next = page.path === "/credentials" ? undefined : pages[index + 1];
   return (
     <footer className="page-footer">
       <nav aria-label="More pages" className="folio-width">

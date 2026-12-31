@@ -14,6 +14,14 @@ Contact always leads to `/#contact`. The old section bookmarks still work.
 Keep the Cloudflare Pages single-page app fallback so direct links and
 refreshes reach the React app. The API route remains separate.
 
+Both headings above the eight featured lessons link to the public `/learning`
+library. The library loads on demand and opens on Calculations. In
+`client/src/portfolio`, edit `lessons.ts` for the featured lessons and
+`libraryNotes.ts` for the additional notes. Chapter numbers correspond to the
+subject list in `Library.tsx`. The art index selects an illustration in
+`Diagram.tsx`. Keep examples illustrative and cite the relevant course pages.
+The library contains study summaries and does not serve the course PDF.
+
 Only About offers the Download CV button. It serves the approved public PDF
 at `client/pages/Rakhil-TP-CV.pdf`. The owner chose to retain the phone number
 and nationality in this PDF. Its website link and QR code lead to https://glitchserpent.com/.
