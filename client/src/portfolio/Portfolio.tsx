@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "wouter";
+import { useLocationProperty } from "wouter/use-browser-location";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   BadgeCheck,
   HardHat,
   Check,
-  ShieldCheck,
-  BookOpen,
-  Award,
   Copy,
   Download,
   Factory,
@@ -15,17 +16,32 @@ import {
   Mail,
   MapPin,
   Menu,
-  Plus,
   X,
 } from "lucide-react";
 import { Brand } from "../liftkit/Brand";
-import portrait from "./rakhil.jpg";
-import crane from "../liftkit/crane.svg";
+import { About, Experience, Credentials } from "./ProfilePages";
 import LiftScene from "./LiftScene";
 import "./portfolio.css";
 
 const email = "rakhiltpdxb@gmail.com";
-const sections = ["Home", "About", "Experience", "Credentials", "Contact"];
+const homeTitle = document.title;
+const pages = [
+  { label: "Home", path: "/", content: Home },
+  { label: "About", path: "/about", content: About },
+  { label: "Experience", path: "/experience", content: Experience },
+  { label: "Credentials", path: "/credentials", content: Credentials },
+] as const;
+type Page = (typeof pages)[number];
+type Props = { openAccess: (screen: "login" | "signup") => void };
+
+// Old bookmarks used fragments for the three sections on the homepage.
+function publicPath() {
+  const path = location.pathname.replace(/\/$/, "") || "/";
+  if (path === "/" && /^#(about|experience|credentials)$/.test(location.hash))
+    return "/" + location.hash.slice(1);
+  return path;
+}
+
 const facts = [
   {
     icon: HardHat,
@@ -41,98 +57,35 @@ const facts = [
   },
 ];
 
-const skills = [
-  [
-    "Lift planning & engineering review",
-    "I categorise each lift, review the load weight and centre of gravity, and prepare lifting plans, method statements and job safety analyses for routine, tandem and critical lifts.",
-  ],
-  [
-    "Crane selection & rigging",
-    "I verify mobile and crawler crane load charts against boom length and working radius. I also check ground bearing pressure, outrigger mats and the safe working loads of rigging components.",
-  ],
-  [
-    "Site supervision & safety",
-    "I coordinate permits and exclusion zones with operations teams, check equipment certificates and lead pre-lift briefings and dry runs with operators, riggers and banksmen.",
-  ],
-];
-
-const roles = [
-  {
-    dates: "Jul 2025 – Present",
-    job: "Appointed Person for Lifting Operations",
-    company: "NIGM Contracting (NIGM LLC)",
-    site: "Abu Dhabi, UAE",
-    description:
-      "I approve lifting plans for construction and oil and gas projects. I review crane configurations and ground conditions, then coordinate site controls and critical lift rehearsals with the lifting crew.",
-  },
-  {
-    dates: "2023 – Jul 2025",
-    job: "Appointed Person for Lifting Operations",
-    company: "Al Ahlia Oil Field Development Company",
-    site: "ADNOC Onshore · SQM & ASAB",
-    description:
-      "I planned and directed crane operations at the SQM and ASAB fields. I classified lifts by risk, managed permits and escalated high-risk work for additional engineering review.",
-  },
-  {
-    dates: "2017 – 2023",
-    job: "Operations Support Engineer & Lifting Supervisor",
-    company: "Al Mansoori Wireline Services (now TAQA)",
-    site: "Buhasa, BAB & NEB",
-    description:
-      "I supervised lifts of wireline and slickline equipment at active well sites, checked lifting gear and tracked equipment movements between the operations base and field crews.",
-  },
-];
-
-const credentials = [
-  [
-    GraduationCap,
-    "Education",
-    "B.E. in Mechanical Engineering",
-    "2009 – 2013 · UAE MOFA attestation and MOHESR equivalency certification.",
-  ],
-  [
-    Award,
-    "Certifications",
-    "APLO & Lifting Supervisor",
-    "Certified Appointed Person for Lifting Operations and Lifting Supervisor.",
-  ],
-  [
-    BookOpen,
-    "Heavy lifting",
-    "Larsen & Toubro",
-    "Strategies for Heavy Lifting Specialization and Concepts of Heavy Lifting, completed through Coursera in March 2026.",
-  ],
-  [
-    ShieldCheck,
-    "Field safety",
-    "HSE training",
-    "H₂S Awareness Level 2, confined space entry, safe boat travel, basic firefighting, first aid and ADNOC Safe Driving.",
-  ],
-] as const;
-
-type Props = { openAccess: (screen: "login" | "signup") => void };
-
-function Navigation({ openAccess }: Props) {
+function Navigation({ page, openAccess }: Props & { page: Page }) {
   const [expanded, setExpanded] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [atContact, setAtContact] = useState(false);
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
+  const home = page.path === "/";
   useEffect(() => {
-    const elements = sections.map(section =>
-      document.getElementById(section.toLowerCase())
-    );
-    function trackSection() {
-      const index = elements.findLastIndex(
-        section =>
-          section &&
-          section.getBoundingClientRect().top <=
-            (header.current?.offsetHeight ?? 0) + 60
-      );
-      const bottom =
+    function trackContact() {
+      const atEnd =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2;
-      setActive(bottom ? "Contact" : sections[Math.max(index, 0)]);
+      setAtContact(
+        atEnd && (window.scrollY > 0 || location.hash === "#contact")
+      );
     }
+    if (!home) return;
+    trackContact();
+    window.addEventListener("scroll", trackContact, { passive: true });
+    window.addEventListener("resize", trackContact);
+    window.addEventListener("hashchange", trackContact);
+    return () => {
+      window.removeEventListener("scroll", trackContact);
+      window.removeEventListener("resize", trackContact);
+      window.removeEventListener("hashchange", trackContact);
+    };
+  }, [home]);
+
+  useEffect(() => {
+    if (!expanded) return;
     function closeOutside(event: Event) {
       if (
         event.target instanceof Node &&
@@ -140,22 +93,27 @@ function Navigation({ openAccess }: Props) {
       )
         setExpanded(false);
     }
-    trackSection();
-    window.addEventListener("scroll", trackSection, { passive: true });
-    window.addEventListener("resize", trackSection);
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("focusin", closeOutside);
     return () => {
-      window.removeEventListener("scroll", trackSection);
-      window.removeEventListener("resize", trackSection);
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("focusin", closeOutside);
     };
-  }, []);
+  }, [expanded]);
+
+  function select(target: Page) {
+    setExpanded(false);
+    setAtContact(false);
+    if (target === page) window.scrollTo(0, 0);
+  }
+
+  const contactActive = home && atContact;
   return (
     <header
       ref={header}
-      className={"portfolio-header" + (active !== "Home" ? " scrolled" : "")}
+      className={
+        "portfolio-header" + (contactActive || !home ? " scrolled" : "")
+      }
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) {
           setExpanded(false);
@@ -164,28 +122,43 @@ function Navigation({ openAccess }: Props) {
       }}
     >
       <div className="folio-width portfolio-nav">
-        <a
-          href="#home"
-          onClick={() => setExpanded(false)}
+        <Link
+          href="/"
+          onClick={() => select(pages[0])}
           aria-label="LiftKit Engineering home"
         >
           <Brand />
-        </a>
+        </Link>
         <nav
           aria-label="Portfolio"
           id="portfolio-links"
           className={expanded ? "expanded" : ""}
         >
-          {sections.map(section => (
+          {pages.map(target => (
+            <Link
+              key={target.path}
+              href={target.path}
+              aria-current={
+                page === target && !contactActive ? "page" : undefined
+              }
+              onClick={() => select(target)}
+            >
+              {target.label}
+            </Link>
+          ))}
+          {home ? (
             <a
-              key={section}
-              href={"#" + section.toLowerCase()}
-              aria-current={active === section ? "location" : undefined}
+              href="#contact"
+              aria-current={contactActive ? "location" : undefined}
               onClick={() => setExpanded(false)}
             >
-              {section}
+              Contact
             </a>
-          ))}
+          ) : (
+            <Link href="/#contact" onClick={() => setExpanded(false)}>
+              Contact
+            </Link>
+          )}
         </nav>
         <div className="account-links">
           <button
@@ -213,7 +186,16 @@ function Navigation({ openAccess }: Props) {
             aria-label={expanded ? "Close menu" : "Open menu"}
             aria-controls="portfolio-links"
             aria-expanded={expanded}
-            onClick={() => setExpanded(!expanded)}
+            onClick={event => {
+              setExpanded(!expanded);
+              if (!expanded && event.detail === 0) {
+                requestAnimationFrame(() => {
+                  header.current
+                    ?.querySelector<HTMLAnchorElement>("nav a")
+                    ?.focus({ preventScroll: true });
+                });
+              }
+            }}
           >
             {expanded ? <X /> : <Menu />}
           </button>
@@ -239,7 +221,7 @@ function Contact() {
     }
   }
   return (
-    <footer id="contact">
+    <footer id="contact" tabIndex={-1}>
       <div className="folio-width">
         <div className="contact-main">
           <div>
@@ -278,159 +260,114 @@ function Contact() {
   );
 }
 
-export default function Portfolio({ openAccess }: Props) {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!root.current || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("arrived");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.06 }
-    );
-    root.current
-      .querySelectorAll(".folio-section, .roles article, .contact-main")
-      .forEach(element => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+function Home() {
   return (
-    <div ref={root} className="portfolio" id="home">
-      <Navigation openAccess={openAccess} />
-      <main>
-        <section className="portfolio-hero" aria-labelledby="profile-name">
-          <LiftScene />
-          <div className="folio-width">
-            <div className="intro">
-              <div className="location">
-                <MapPin />
-                Abu Dhabi, UAE
-              </div>
-              <h1 id="profile-name" aria-label="Rakhil TP.">
-                Rakhil <span>TP</span>
-              </h1>
-              <p className="position">
-                Appointed Person for Lifting Operations
-              </p>
-              <p className="summary">
-                I’m a mechanical engineer and certified lifting supervisor with
-                over 10 years in the UAE oil and gas industry.
-              </p>
-              <div className="hero-links">
-                <a className="primary" href="#contact">
-                  Get in touch <ArrowUpRight />
-                </a>
-                <a className="cv-link" href="/Rakhil-TP-CV.pdf" download>
-                  <Download />
-                  Download CV
-                </a>
-              </div>
+    <>
+      <section className="portfolio-hero" aria-labelledby="profile-name">
+        <LiftScene />
+        <div className="folio-width">
+          <div className="intro">
+            <div className="location">
+              <MapPin />
+              Abu Dhabi, UAE
+            </div>
+            <h1 id="profile-name" aria-label="Rakhil TP.">
+              Rakhil <span>TP</span>
+            </h1>
+            <p className="position">Appointed Person for Lifting Operations</p>
+            <p className="summary">
+              I’m a mechanical engineer and certified lifting supervisor with
+              over 10 years in the UAE oil and gas industry.
+            </p>
+            <div className="hero-links">
+              <a className="primary" href="#contact">
+                Get in touch <ArrowUpRight />
+              </a>
+              <a className="cv-link" href="/Rakhil-TP-CV.pdf" download>
+                <Download />
+                Download CV
+              </a>
             </div>
           </div>
-        </section>
-        <div className="profile-strip">
-          <ul className="folio-width">
-            {facts.map(({ icon: Icon, title, detail }) => (
-              <li key={title}>
-                <Icon aria-hidden="true" />
-                <div>
-                  <strong>{title}</strong>
-                  <span>{detail}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
-        <section className="folio-width bio folio-section" id="about">
-          <div className="portrait">
-            <img
-              src={portrait}
-              width="540"
-              height="648"
-              loading="lazy"
-              alt="Rakhil Thayat Pilamoottil"
-            />
-          </div>
-          <div>
-            <span className="eyebrow">About me</span>
-            <h2>Rakhil Thayat Pilamoottil</h2>
-            <p>
-              At NIGM Contracting, I plan and supervise lifts for construction
-              and oil and gas projects. Before a crew starts work, I check the
-              crane’s reach, the ground beneath it and how the load will hang
-              from the rigging.
-            </p>
-            <p>
-              My work has taken me to ADNOC’s Buhasa, BAB, NEB, SQM and ASAB
-              fields and offshore to Al Omirah Island.
-            </p>
-            <div className="skills">
-              {skills.map(([skill, description]) => (
-                <details key={skill}>
-                  <summary>
-                    {skill}
-                    <Plus />
-                  </summary>
-                  <p>{description}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="experience">
-          <div className="folio-width folio-section split-section">
-            <div className="career-heading">
-              <span className="eyebrow">Career</span>
-              <h2>Experience</h2>
-              <img src={crane} alt="" loading="lazy" width="460" height="205" />
-            </div>
-            <div className="roles">
-              {roles.map(role => (
-                <article key={role.company}>
-                  <div className="role-dates">{role.dates}</div>
-                  <h3>{role.job}</h3>
-                  <div className="company">{role.company}</div>
-                  <div className="site">
-                    <MapPin />
-                    {role.site}
-                  </div>
-                  <p>{role.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section
-          id="credentials"
-          className="folio-width folio-section split-section"
-        >
-          <div>
-            <span className="eyebrow">Education & training</span>
-            <h2>Credentials</h2>
-            <a className="credential-link" href="/Rakhil-TP-CV.pdf" download>
-              Download CV <Download />
-            </a>
-          </div>
-          <div className="credentials-list">
-            {credentials.map(([Icon, category, name, description]) => (
-              <div key={category}>
-                <span>
-                  <Icon />
-                  {category}
-                </span>
-                <div>
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                </div>
+      </section>
+      <div className="profile-strip">
+        <ul className="folio-width">
+          {facts.map(({ icon: Icon, title, detail }) => (
+            <li key={title}>
+              <Icon aria-hidden="true" />
+              <div>
+                <strong>{title}</strong>
+                <span>{detail}</span>
               </div>
-            ))}
-          </div>
-        </section>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+export default function Portfolio({ openAccess }: Props) {
+  const path = useLocationProperty(publicPath);
+  const page = pages.find(item => item.path === path) ?? pages[0];
+  const home = page.path === "/";
+  const main = useRef<HTMLElement>(null);
+  const previous = useRef(page);
+
+  useLayoutEffect(() => {
+    if (!home && location.pathname === "/") {
+      history.replaceState(history.state, "", page.path + location.search);
+    }
+    document.title = home
+      ? homeTitle
+      : page.label + " | Rakhil TP | LiftKit Engineering";
+    const target =
+      home && location.hash === "#contact"
+        ? document.getElementById("contact")
+        : null;
+    if (previous.current !== page) {
+      (target ?? main.current)?.focus({ preventScroll: true });
+      previous.current = page;
+    }
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [page, home]);
+
+  return (
+    <div className="portfolio" id="home">
+      <Navigation page={page} openAccess={openAccess} />
+      <main ref={main} tabIndex={-1}>
+        <page.content />
       </main>
-      <Contact />
+      {home ? <Contact /> : <PageFooter page={page} />}
     </div>
+  );
+}
+
+function PageFooter({ page }: { page: Page }) {
+  const index = pages.indexOf(page);
+  const previous = pages[index - 1];
+  const next = pages[index + 1];
+  return (
+    <footer className="page-footer">
+      <nav aria-label="More pages" className="folio-width">
+        <Link
+          href={previous.path}
+          aria-label={`Previous page, ${previous.label}`}
+        >
+          <ArrowLeft /> {previous.label}
+        </Link>
+        {next ? (
+          <Link href={next.path} aria-label={`Next page, ${next.label}`}>
+            {next.label} <ArrowRight />
+          </Link>
+        ) : (
+          <Link href="/#contact">
+            Get in touch <ArrowUpRight />
+          </Link>
+        )}
+      </nav>
+    </footer>
   );
 }

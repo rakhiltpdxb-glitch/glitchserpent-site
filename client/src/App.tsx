@@ -12,7 +12,6 @@ import {
 } from "./liftkit/api";
 const Access = lazy(() => import("./liftkit/Access"));
 const Workspace = lazy(() => import("./liftkit/Workspace"));
-const portfolioTitle = document.title;
 type AccessScreen = "login" | "signup" | "reset";
 
 export default function App() {
@@ -49,18 +48,10 @@ export default function App() {
     return () => window.removeEventListener("session-ended", expired);
   }, []);
   useEffect(() => {
-    document.title = user
-      ? "LiftKit Engineering | Lifting Plan Workspace"
-      : portfolioTitle;
-    if (user === undefined) return;
-    if (user) {
-      if (location.hash) history.replaceState(null, "", location.pathname);
-      window.scrollTo(0, 0);
-    } else {
-      const target = document.getElementById(location.hash.slice(1));
-      target?.scrollIntoView({ behavior: "instant" });
-      return;
-    }
+    if (!user) return;
+    document.title = "LiftKit Engineering | Lifting Plan Workspace";
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    window.scrollTo(0, 0);
     const refresh = () => {
       void profile(user.id).catch(() => {});
     };

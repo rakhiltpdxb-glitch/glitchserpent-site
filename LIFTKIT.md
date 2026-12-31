@@ -4,11 +4,17 @@ The site targets Cloudflare Pages with Supabase Auth and PostgreSQL. The private
 engine is disconnected. The ADNOC CP19 label is a reference only. Drafts and the
 static crane illustration are unchecked and must never be used to perform a lift.
 
-## Public homepage
+## Public portfolio
 
-Signed-out visitors see Rakhil TP’s professional profile, career history,
-credentials and contact information. Edit `client/src/portfolio/Portfolio.tsx`
-to update the page. The portrait comes from the CV. Only the public copy of the CV belongs in
+Signed-out visitors see Rakhil TP’s introduction, the interactive crane and
+Contact on the homepage. Edit `client/src/portfolio/Portfolio.tsx` for the
+homepage and navigation. The three separate pages at `/about`, `/experience`
+and `/credentials` live in `client/src/portfolio/ProfilePages.tsx`.
+Contact always leads to `/#contact`. The old section bookmarks still work.
+Keep the Cloudflare Pages single-page app fallback so direct links and
+refreshes reach the React app. The API route remains separate.
+
+The portrait comes from the CV. Only the public copy of the CV belongs in
 `client/pages/Rakhil-TP-CV.pdf`. Keep the original attachment, private contact
 details and telephone links out of the public build.
 

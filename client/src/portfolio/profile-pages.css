@@ -1,0 +1,717 @@
+/* Shared masthead and reading layout for the three public profile pages. */
+.profile-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(110deg, #061220, #0f3050);
+}
+.profile-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #addaff0f 1px, transparent 1px),
+    linear-gradient(#addaff0f 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-position: var(--folio-edge) center;
+  mask-image: linear-gradient(90deg, black, transparent 78%);
+}
+.profile-banner .folio-width {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(300px, 25.5vw, 435px);
+  padding-block: clamp(42px, 4.1vw, 72px);
+}
+.folio-page .profile-banner .eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.profile-banner h1 {
+  font: 700 clamp(70px, 7.5vw, 128px) / 0.99 var(--display);
+  letter-spacing: -0.024em;
+  text-transform: uppercase;
+  margin-left: -0.03em;
+}
+.profile-banner h1 span {
+  color: var(--gold);
+}
+.profile-banner p {
+  max-width: 29em;
+  color: #d9e4f0;
+  font-size: clamp(17px, 1.35vw, 22px);
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+.page-body {
+  padding-block: clamp(54px, 5.1vw, 88px);
+}
+.page-body h2 {
+  font:
+    800 clamp(21px, 1.75vw, 28px) / 1.3 Manrope,
+    Inter,
+    sans-serif;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+  margin: 0;
+}
+.page-body p,
+.page-body ul {
+  color: #475b71;
+  line-height: 1.75;
+  font-size: 16px;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.page-body ul {
+  padding: 0 0 0 1.2em;
+  margin-bottom: 0;
+}
+.page-body li {
+  padding-left: 0.24em;
+}
+.page-body li + li {
+  margin-top: 6px;
+}
+.page-body li::marker {
+  color: #ac7600;
+}
+.page-body summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-weight: 680;
+  line-height: 1.45;
+}
+.page-body summary::-webkit-details-marker {
+  display: none;
+}
+.page-body summary:hover {
+  color: #345779;
+}
+.page-body .expand-icon {
+  width: 20px;
+  height: 20px;
+}
+.page-body details[open] .expand-icon {
+  transform: rotate(45deg);
+  color: #946200;
+}
+.folio-page .primary {
+  gap: 12px;
+  padding: 0 22px;
+  min-height: 49px;
+  font-size: 15px;
+  border-radius: 6px;
+}
+.page-footer {
+  margin-top: auto;
+  background: #08192a;
+}
+.page-footer nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px;
+}
+.page-footer a {
+  min-height: 44px;
+  color: white;
+  font-size: 16px;
+  gap: 14px;
+}
+.page-footer a:hover,
+.page-footer svg {
+  color: #ffbf23;
+}
+.page-footer svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* About */
+.about-banner {
+  background:
+    linear-gradient(90deg, #061220 2%, #061527f5 34%, #081c32ab 72%, #0612208a),
+    url("./refinery.webp") right 73% / cover;
+}
+.about-banner .folio-width {
+  padding-block: clamp(54px, 4.5vw, 82px);
+}
+.about-banner h1 {
+  font-size: clamp(62px, 6.45vw, 113px);
+}
+.about-banner h1 span {
+  display: block;
+}
+.about-banner p {
+  color: white;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  font-size: clamp(19px, 1.6vw, 26px);
+}
+.profile-location {
+  display: flex;
+  align-items: center;
+  color: #c9d7e5;
+  font-size: 16px;
+  margin-top: 13px;
+  gap: 9px;
+}
+.profile-location svg {
+  color: var(--gold);
+}
+.portrait {
+  position: relative;
+  width: clamp(222px, 20.5vw, 345px);
+  flex-shrink: 0;
+  margin-right: 8.5%;
+  box-shadow: 0 20px 55px #03101d6b;
+}
+.portrait:before {
+  content: "";
+  position: absolute;
+  inset: 7% -10% -8% 15%;
+  background: radial-gradient(#c9e6ff6e 1px, transparent 1.3px) 0 0 / 12px 12px;
+}
+.portrait:after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  background:
+    linear-gradient(var(--gold) 0 0) left top,
+    linear-gradient(var(--gold) 0 0) left top,
+    linear-gradient(var(--gold) 0 0) right bottom,
+    linear-gradient(var(--gold) 0 0) right bottom;
+  background-size:
+    23% 4px,
+    4px 20%,
+    23% 4px,
+    4px 20%;
+  background-repeat: no-repeat;
+}
+.portrait img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+}
+.bio h2 {
+  font: 700 clamp(36px, 3.1vw, 50px) / 1.05 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.bio-actions {
+  display: flex;
+  gap: 26px;
+  margin-top: 28px;
+}
+.bio-actions a:last-child {
+  font-size: 15px;
+}
+.bio-actions a:last-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.skills details {
+  border-top: 1px solid var(--line);
+}
+.skills details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.skills summary {
+  font-size: clamp(16px, 1.18vw, 19px);
+  padding: 22px 0;
+}
+.skills summary svg:first-child {
+  color: #986600;
+  width: 24px;
+  height: 24px;
+}
+.skills .expand-icon {
+  margin-left: auto;
+}
+.skills details p {
+  margin: -3px 6% 22px 38px;
+}
+
+/* Experience */
+.career-banner {
+  background:
+    linear-gradient(
+      90deg,
+      #061220 0%,
+      #061523 36%,
+      #081728be 50%,
+      #08162520 80%
+    ),
+    url("./refinery.webp") right center / auto 100% no-repeat,
+    #061220;
+}
+.career-banner p {
+  max-width: min(30em, 45vw);
+}
+.roles {
+  max-width: 1180px;
+}
+.roles article {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+}
+.role-dates,
+.category {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 730;
+  color: #476079;
+}
+.role-dates {
+  padding-top: 6px;
+}
+.role-copy {
+  position: relative;
+  padding: 0 0 46px clamp(34px, 4vw, 68px);
+  border-left: 1px solid #cdd8e3;
+}
+.role-copy:before {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  left: -6px;
+  top: 10px;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 5px #bbcad9;
+  background: #294560;
+  border-radius: 50%;
+}
+.roles article:first-child .role-copy:before {
+  background: var(--gold);
+  box-shadow:
+    0 0 0 5px #fff0ca,
+    0 0 0 6px #ffca4d;
+}
+.roles article:last-child .role-copy {
+  border-image: linear-gradient(#cdd8e3 16px, transparent 16px) 1;
+  padding-bottom: 0;
+}
+.employer,
+.employer span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.employer {
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+.employer strong {
+  color: #243d55;
+  font-size: 16px;
+  font-weight: 650;
+}
+.employer span {
+  color: #50667b;
+  gap: 5px;
+  font-size: 14px;
+}
+.employer svg {
+  width: 16px;
+  height: 16px;
+}
+.roles details {
+  padding-top: 9px;
+}
+.roles summary {
+  width: fit-content;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 40px;
+  color: #1b4267;
+}
+.roles .expand-icon {
+  width: 17px;
+  height: 17px;
+}
+.roles ul {
+  margin-top: 4px;
+}
+
+/* Credentials */
+.training-banner .folio-width {
+  padding-block: clamp(32px, 3vw, 60px);
+}
+.training-banner img {
+  width: 46%;
+  height: auto;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 9%,
+    black 92%,
+    transparent
+  );
+}
+.training-banner a {
+  margin-top: 28px;
+}
+.qualifications {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px 6%;
+}
+.qualifications article {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(18px, 2vw, 32px);
+}
+.qualifications article:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+}
+.qualification-icon {
+  display: grid;
+  place-items: center;
+  background: #0c2238;
+  color: var(--gold);
+  width: clamp(52px, 4.8vw, 72px);
+  aspect-ratio: 1;
+  flex: none;
+  clip-path: polygon(0 0, 100% 0, 100% 79%, 79% 100%, 0 100%);
+}
+.qualification-icon svg {
+  width: 53%;
+  height: 53%;
+  stroke-width: 1.5;
+}
+.category {
+  display: block;
+  margin: 2px 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.qualification-detail {
+  margin-top: 9px;
+  color: #35516c;
+  line-height: 1.6;
+  font-weight: 570;
+}
+.qualifications ul {
+  font-size: 15px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .bio {
+    gap: 6%;
+  }
+  .portrait {
+    margin-right: 5%;
+  }
+  .qualifications {
+    column-gap: 4%;
+  }
+  .employer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 960px) {
+  .profile-banner .folio-width {
+    gap: 20px;
+  }
+  .profile-banner h1 {
+    font-size: 8.2vw;
+  }
+  .about-banner h1 {
+    font-size: 7.1vw;
+  }
+  .about-banner p {
+    max-width: 19em;
+    text-wrap: balance;
+  }
+  .portrait {
+    width: 25vw;
+  }
+  .career-banner p {
+    max-width: 44vw;
+  }
+  .bio {
+    gap: 5%;
+  }
+  .page-body p,
+  .page-body ul {
+    font-size: 15px;
+  }
+  .skills summary {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .skills details p {
+    margin-left: 0;
+  }
+  .bio-actions {
+    gap: 18px;
+  }
+  .bio-actions a:last-child,
+  .folio-page .primary {
+    font-size: 14px;
+  }
+  .folio-page .primary {
+    padding: 0 17px;
+  }
+  .roles article {
+    grid-template-columns: 26% 1fr;
+  }
+  .role-dates {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .qualifications article {
+    display: block;
+  }
+  .qualification-icon {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .profile-banner .folio-width {
+    min-height: 0;
+    padding-block: 44px;
+  }
+  .profile-banner h1 {
+    font-size: clamp(48px, 13vw, 67px);
+  }
+  .folio-page .profile-banner .eyebrow {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+  .profile-banner p {
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .page-body {
+    padding-block: 40px 46px;
+  }
+  .about-banner:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 45%, #0612208c);
+  }
+  .about-banner .folio-width {
+    display: grid;
+    grid-template-columns: 1fr 30%;
+    column-gap: 4%;
+    row-gap: 15px;
+    padding-right: 2%;
+  }
+  .about-banner .banner-copy {
+    display: contents;
+  }
+  .about-banner .eyebrow,
+  .about-banner h1 {
+    grid-column: 1;
+  }
+  .folio-page .about-banner .eyebrow {
+    align-self: end;
+    margin: 0;
+  }
+  .about-banner h1 {
+    font-size: clamp(35px, 9.2vw, 62px);
+    align-self: start;
+  }
+  .portrait {
+    width: 100%;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .portrait:after {
+    inset: -6px;
+    background-size:
+      24% 3px,
+      3px 20%,
+      24% 3px,
+      3px 20%;
+  }
+  .about-banner p,
+  .profile-location {
+    grid-column: 1/-1;
+    max-width: initial;
+    margin: 0;
+  }
+  .about-banner p {
+    font-size: clamp(17px, 4.65vw, 21px);
+    margin-top: 12px;
+    text-wrap: pretty;
+  }
+  .profile-location {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .bio {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .bio h2 {
+    margin-bottom: 18px;
+    font-size: 32px;
+  }
+  .bio-actions {
+    gap: 26px;
+    margin-top: 22px;
+  }
+  .skills summary {
+    padding: 18px 0;
+    gap: 13px;
+  }
+  .career-banner {
+    background:
+      linear-gradient(0deg, transparent 9vw, #061322bf 36vw, #061322 52vw),
+      url("./refinery.webp") right bottom / 138% auto no-repeat,
+      #061322;
+  }
+  .career-banner .folio-width {
+    padding-block: 40px 40vw;
+  }
+  .career-banner p {
+    max-width: 30em;
+  }
+  .roles article {
+    display: block;
+    position: relative;
+    padding-left: 25px;
+    margin-left: 5px;
+    border-left: 1px solid #cdd8e3;
+  }
+  .role-copy {
+    position: static;
+    padding: 0 0 35px;
+    border: 0;
+  }
+  .roles .role-copy:before {
+    top: 4px;
+  }
+  .roles article:last-child {
+    border-image: linear-gradient(#cdd8e3 9px, transparent 9px) 1;
+  }
+  .role-dates {
+    padding: 0 0 10px;
+    letter-spacing: 0.07em;
+  }
+  .employer strong {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .training-banner .folio-width {
+    display: block;
+    position: relative;
+  }
+  .training-banner img {
+    position: absolute;
+    bottom: 5%;
+    right: -5%;
+    width: min(52%, 244px);
+    z-index: -1;
+  }
+  .training-banner a {
+    margin-top: 36px;
+  }
+  .qualifications {
+    gap: 30px;
+    grid-template-columns: 1fr;
+  }
+  .qualifications article {
+    display: flex;
+    gap: 18px;
+  }
+  .qualifications article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 30px;
+  }
+  .category {
+    font-size: 11px;
+    margin-top: 0;
+  }
+  .qualification-icon {
+    width: 46px;
+    margin: 0;
+  }
+  .page-footer nav {
+    padding-block: 16px;
+  }
+  .page-footer a {
+    font-size: 14px;
+    gap: 9px;
+  }
+}
+@media (max-width: 420px) {
+  .bio-actions {
+    gap: 18px;
+  }
+  .folio-page .primary {
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .training-banner img {
+    bottom: 10%;
+    width: 50%;
+  }
+  .qualifications article {
+    display: block;
+  }
+  .category {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding-left: 13px;
+  }
+  .qualification-icon {
+    float: left;
+    width: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-banner .banner-copy,
+  .portrait,
+  .page-body {
+    animation: rise-in 0.52s ease-out backwards;
+  }
+  .page-body {
+    animation-delay: 0.08s;
+  }
+  .training-banner img {
+    animation: title-in 0.9s ease-out;
+  }
+  .page-body details[open] :is(p, ul) {
+    animation: rise-in 0.26s ease-out;
+  }
+  .expand-icon,
+  .page-footer svg {
+    transition: transform 0.24s;
+  }
+  .page-footer a:last-child:hover svg {
+    transform: translateX(4px);
+  }
+  .page-footer a:first-child:hover svg {
+    transform: translateX(-4px);
+  }
+}
