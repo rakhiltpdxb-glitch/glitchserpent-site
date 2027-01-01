@@ -1,8 +1,8 @@
 # LiftKit Engineering website
 
 The site targets Cloudflare Pages with Supabase Auth and PostgreSQL. The private
-engine is disconnected. The ADNOC CP19 label is a reference only. Drafts and the
-static crane illustration are unchecked and must never be used to perform a lift.
+engine is disconnected. Drafts and the static crane illustration are unchecked
+and must never be used to perform a lift.
 
 ## Public portfolio
 

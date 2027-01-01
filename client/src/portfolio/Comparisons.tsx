@@ -6,31 +6,39 @@ import {
   dimension,
   noteActivity,
 } from "./Comparison";
+// Assumed figures from the course exercise. Keep the two load bases distinct.
+function skidRatio(i: number) {
+  const load = i === 0 ? 21.85 : 16;
+  const label = i === 0 ? "Dynamic hook load" : "Net load";
+  return { load, label, percent: (load / 28) * 100 };
+}
+
 const activities: Record<string, Activity> = {
   "crane-utilisation": {
-    prompt: "Compare demand against an 8 t rating",
-    options: ["2 t", "4 t", "6 t"],
-    figure: i => (
-      <Sketch>
-        <Label x={180} y={48}>
-          Example rating · 8 t
-        </Label>
-        {Array.from({ length: 8 }, (_, j) => (
-          <rect
-            key={j}
-            x={30 + j * 38}
-            y="77"
-            width="33"
-            height="48"
-            fill={j < 2 * (i + 1) ? gold : "#16334d"}
-          />
-        ))}
-        <Label x={180} y={163}>
-          {2 * (i + 1)} t demand
-        </Label>
-      </Sketch>
-    ),
-    result: i => `${2 * (i + 1)} ÷ 8 × 100 = ${25 * (i + 1)}% utilisation`,
+    prompt: "Same 28 t chart capacity · choose the check",
+    options: ["Utilisation", "Weight check"],
+    figure: i => {
+      const { load, label, percent } = skidRatio(i);
+      return (
+        <Sketch>
+          <Label x={180} y={49}>
+            {label} · {load} t
+          </Label>
+          <rect x="30" y="74" width="300" height="34" fill="#16334d" />
+          <rect x="30" y="74" width={3 * percent} height="34" fill={gold} />
+          <Label x={180} y={142}>
+            {percent.toFixed(1)}% of 28 t
+          </Label>
+          <Label x={180} y={171}>
+            {i ? "One classification criterion" : "Crane utilisation"}
+          </Label>
+        </Sketch>
+      );
+    },
+    result: i => {
+      const { load, percent } = skidRatio(i);
+      return `${load} ÷ 28 × 100 ≈ ${percent.toFixed(1)}% · ${i ? "weight check only" : "utilisation"}`;
+    },
   },
   "unequal-load-shares": {
     prompt: "Move a 12 kN force between supports",

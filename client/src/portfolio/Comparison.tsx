@@ -1,4 +1,3 @@
-import "./comparison.css";
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
@@ -184,10 +183,10 @@ const activities: Record<string, Activity> = {
   },
   "sling-angles-and-tension": {
     continuous: true,
-    prompt: "Choose the angle from vertical",
+    prompt: "Static example · angle from vertical",
     options: angles.map(n => n + "°"),
     figure: i => {
-      const degrees = 30 + 15 * i,
+      const degrees = angles[0] + (angles[1] - angles[0]) * i,
         a = (degrees * Math.PI) / 180,
         y = 158 - 76 / Math.tan(a);
       return (
@@ -212,7 +211,7 @@ const activities: Record<string, Activity> = {
             {[-1, 1].map(k => (
               <path
                 key={k}
-                transform={`translate(${k * 38} ${(158 - y) / 2}) rotate(${k * degrees})`}
+                transform={`translate(${k * 38} ${(158 - y) / 2}) rotate(${-k * degrees})`}
                 d={`M${k * 10} 13v-26l-4 7m4-7 4 7`}
                 stroke={gold}
                 strokeWidth="2.4"

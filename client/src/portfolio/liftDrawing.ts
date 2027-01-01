@@ -140,7 +140,7 @@ export const drawingLessons = [
       ],
     },
     example:
-      "Add the gear below the hook. If the gear weighs 0.10 t, the skid and gear together weigh 2.00 + 0.10 = 2.10 t. Check the chart instructions for the hook block and other deductions separately.",
+      "The skid and gear total 2.00 + 0.10 = 2.10 t. This is a mass subtotal only. Check applicable allowances and chart deductions, including how the hook block is treated.",
     mistake: "Treating the 2.00 t label as proof the lift is within capacity.",
     tip: "Verify the load mass, centre of gravity, sling angles, leg forces, equipment ratings and chart deductions. This sketch gives no rated capacity or approval.",
     question: "What does the 37° arc measure?",
@@ -150,6 +150,6 @@ export const drawingLessons = [
     ],
     correct: 1,
     reason:
-      "The arc starts at the vertical centreline. In this symmetric example the angle between the legs is about 74°.",
+      "The arc starts at the vertical centreline. One leg is atan(1.5 ÷ 2) ≈ 36.87° from vertical. The angle between the two legs is about 74°.",
   },
 ] satisfies Lesson[];

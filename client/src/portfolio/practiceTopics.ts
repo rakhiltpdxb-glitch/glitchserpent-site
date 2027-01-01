@@ -47,7 +47,7 @@ export const topics: Topic[] = [
       ],
       correct: 0,
       reason:
-        "Two hooks can share the load unevenly as the geometry changes. A competent planner needs to reassess the method and apply the site’s classification and approval rules.",
+        "The course classifies two cranes lifting one load as non-routine complex. The appointed person must reassess load sharing at each stage and confirm the required approvals.",
     },
     exam: {
       situation:

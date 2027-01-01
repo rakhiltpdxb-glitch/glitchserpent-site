@@ -12,6 +12,7 @@ import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
 import Comparison, { noteActivity } from "./Comparison";
 import { lessonHref, lessonId, type Lesson } from "./lessons";
+import "./comparison.css";
 import "./learning.css";
 import { quickNotes, type QuickNote } from "./quickNotes";
 import LiftSketch from "./LiftSketch";

@@ -218,8 +218,8 @@ export function About() {
             <BookOpen aria-hidden="true" />
             <h3>Standards & guidance</h3>
             <p>
-              I use ADNOC HSE PSW CP19, BS 7121, LOLER and LEEA guidance when
-              preparing and reviewing lift plans.
+              I use applicable ADNOC requirements, BS 7121, LOLER and LEEA
+              guidance when preparing and reviewing lift plans.
             </p>
           </div>
           <div>

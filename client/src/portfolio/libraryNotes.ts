@@ -405,15 +405,15 @@ export const notes: Lesson[] = [
     title: "Lift categories",
     summary: "Why can a light lift require extensive review?",
     detail:
-      "A light load can still have serious consequences if it falls. Site rules determine the category and who must review the plan.",
+      "The course groups lifts as simple, complicated or non-routine complex. Check every applicable criterion and use the highest category triggered.",
     example:
-      "The same valve could move across an open yard or over equipment still in operation. The second route exposes more people and plant to harm.",
+      "Consider a light valve over live process equipment. The course treats that route as non-routine complex regardless of weight. First look for a way to avoid the crossing.",
     mistake: "Classifying by tonnes alone.",
     question: "Which factor can change the category?",
     choices: ["Exposure to live plant", "The plan’s page count"],
     correct: 0,
     reason: "Consequences can affect the required level of review.",
-    tip: "Check the site classification criteria for surroundings, people, equipment and complexity as well as mass.",
+    tip: "In the course example, the weight check uses net load divided by rated capacity. Check all other triggers and approval requirements in the current procedure.",
   },
   {
     chapter: 6,
@@ -493,7 +493,7 @@ export const notes: Lesson[] = [
     title: "Triangles and angles",
     summary: "Where is the angle measured from?",
     detail:
-      "A sling can be measured from a level line or a vertical line. In a right triangle the two angles add up to 90°.",
+      "A sling can be measured from a level line or a vertical line. In a right triangle the two acute angles add up to 90°.",
     example:
       "A leg slopes 30° above horizontal. Subtract 30° from 90° to find its angle from vertical, 60°.",
     mistake: "Using the same angle value after switching axes.",
@@ -510,7 +510,7 @@ export const notes: Lesson[] = [
     title: "Mass from volume",
     summary: "How much material is actually present?",
     detail:
-      "Density tells you how much one cubic metre of material weighs in kilograms. Multiply density by the volume of material to get its mass.",
+      "Density is mass per unit volume, for example kilograms per cubic metre. Multiply density by the volume of material to get its mass.",
     example:
       "Imagine a solid block with a volume of 0.2 m³. Each cubic metre has a mass of 2,000 kg. One fifth of that is 400 kg.",
     mistake: "Applying solid density to an empty box’s outer volume.",
@@ -528,15 +528,17 @@ export const notes: Lesson[] = [
     title: "Suspended mass",
     summary: "Which items travel with the load?",
     detail:
-      "The crane carries the gear hanging with the load too. List each item once, then check what the chart includes.",
+      "Start with net load. Apply the specified weight contingency to get gross load. For the study chart, add rigging and the hook block once to obtain static hook load.",
     example:
-      "A 900 kg object hangs from 100 kg of rigging. The subtotal is 1,000 kg before other items required by the chart.",
+      "The course starts with a calculated 16 t skid. It assumes 10% contingency, 0.60 t of rigging and a 0.80 t block. The resulting 19 t is the static hook load, before the motion allowance.",
     mistake: "Omitting attachments or counting a deduction twice.",
-    question: "What is the subtotal for a 900 kg load and 100 kg rigging?",
-    choices: ["900 kg", "1,000 kg"],
+    question:
+      "Gross load is 17.60 t. Including 0.60 t of rigging and a 0.80 t block, what is the static hook load?",
+    choices: ["18.20 t", "19.00 t"],
     correct: 1,
-    reason: "The rigging also hangs from the crane.",
-    tip: "Read the notes on hook blocks and attachments. Mark each item as included or still to be counted.",
+    reason:
+      "17.60 + 0.60 + 0.80 = 19.00 t. The gross figure already includes contingency.",
+    tip: "Verify the weight source, required contingency and chart notes. If the rating already deducts the block, do not deduct it again. Resolve unclear chart instructions with the manufacturer.",
   },
   {
     chapter: 7,
@@ -558,20 +560,22 @@ export const notes: Lesson[] = [
   },
   {
     chapter: 7,
-    pages: "153–156",
+    pages: "149, 153–156, 244–246",
     art: 3,
     title: "Required sling rating",
     summary: "Why is a leg force different from a sling rating?",
     detail:
-      "Tension is the pull along the sling. The rating tells you how much pull the equipment can take under stated conditions.",
+      "Start with the load each leg supports and account for the sling angle. Apply the specified design factors to the correct load basis. Compare the result with the rating for the actual hitch and arrangement.",
     example:
-      "A sloping sling pulls both up and sideways. The upward part may support half the weight while the full pull is higher.",
+      "Two identical legs support a centred 10 t gross load at 45° from vertical. This study uses 1.15 for motion, 1.0 for skew and 1.3 for consequence. T is the pull in tonne-force (tf). Round up only at the end.",
     mistake: "Comparing only the vertical share with a rating.",
-    question: "Which quantity includes the angled pull?",
-    choices: ["Vertical share alone", "Leg tension"],
+    question:
+      "Which value in this example includes both the angled pull and the consequence factor?",
+    choices: ["Vertical share alone", "Required rating per leg"],
     correct: 1,
-    reason: "The tension acts along the sling.",
-    tip: "Compare the calculated pull with the applicable rating for the actual arrangement. Check the hitch and angle basis.",
+    reason:
+      "The vertical share is only one component. The example applies the angle and design factors to obtain 10.58 t per leg, rounded up.",
+    tip: "Verify the applicable design method, factors, leg sharing and rated assembly. The study values are assumptions. Verify every connector and lifting point separately.",
   },
   {
     chapter: 7,
@@ -582,7 +586,7 @@ export const notes: Lesson[] = [
     detail:
       "A pipe has a hollow centre. Find the area of the outer circle and subtract the opening. Multiply the wall area by length and material density to get mass.",
     example:
-      "A pipe measures 100 mm across the outside. The wall is 10 mm thick on each side. The opening measures 100 − 10 − 10 = 80 mm.",
+      "Consider 1 m of bare steel pipe. The outside diameter is 100 mm and the wall is 10 mm thick. The bore is 80 mm. Use metres for both diameters and a density of 7,850 kg/m³.",
     mistake: "Subtracting the wall thickness only once.",
     question:
       "What is the bore if the outside diameter is 100 mm and each wall is 10 mm thick?",
@@ -600,7 +604,7 @@ export const notes: Lesson[] = [
     detail:
       "Four legs do not always carry four equal shares. Even a small difference in length can leave one leg slack.",
     example:
-      "A rigid frame hangs from four legs. One leg is loose, so the other legs carry the load.",
+      "One leg goes slack on a rigid frame. The other legs may carry unequal loads. Stop safely and have the arrangement reassessed.",
     mistake:
       "Multiplying a single-leg rating by four without checking the assembly.",
     question: "Does a slack leg carry its assumed share?",
@@ -625,7 +629,7 @@ export const notes: Lesson[] = [
     choices: ["Right", "Left"],
     correct: 1,
     reason: "The reactions balance both force and moment.",
-    tip: "Check that the upward forces add to the weight and that the moments balance. Equal shares require a centred load in this model.",
+    tip: "Check both vertical force and moment balance. These are vertical reactions. Angled sling tension also depends on each leg’s angle.",
   },
   {
     chapter: 7,
@@ -695,24 +699,26 @@ export const notes: Lesson[] = [
     choices: ["5 kN", "80 kN"],
     correct: 0,
     reason: "Divide 20 kN by four supporting parts.",
-    tip: "Trace the sections supporting the moving block. A rope that only redirects the pull may not add support. Real systems also have friction.",
+    tip: "Count only supporting parts. Account for the block and friction, and verify reeving, line pull and block limits against the manufacturer’s tables.",
   },
   {
     chapter: 7,
-    pages: "229",
+    pages: "95–98, 141, 229",
     art: 4,
     title: "Crane utilisation",
     summary: "How much of the applicable rating is used?",
     detail:
-      "Utilisation tells you what percentage of the applicable chart capacity the lift uses. Divide demand by capacity and multiply by 100.",
+      "For this course example, crane utilisation is dynamic hook load divided by the applicable chart capacity, multiplied by 100. The weight check for classification uses net load instead.",
     example:
-      "An example demand is 6 t. The matching chart entry is 8 t. Divide 6 by 8 to get 0.75, or 75%.",
+      "The study chart gives 28 t at 10 m radius with a 20 m boom. The skid alone is 16 t. With allowances, rigging and block the dynamic hook load is 21.85 t. Compare the two percentages.",
     mistake:
       "Using the crane’s advertised maximum instead of the applicable chart entry.",
-    question: "What percentage is 6 t of an 8 t capacity?",
-    choices: ["75%", "60%"],
+    question:
+      "For a 21.85 t dynamic hook load and a 28 t chart capacity, what is the utilisation to one decimal place?",
+    choices: ["78.0%", "57.1%"],
     correct: 0,
-    reason: "The denominator is the applicable capacity.",
+    reason:
+      "21.85 ÷ 28 × 100 ≈ 78.0%. The 57.1% figure uses the 16 t net load and only addresses one classification criterion.",
     tip: "Use the rated capacity for that position and setup. A percentage alone cannot tell you whether a lift is permitted.",
   },
   {
@@ -730,7 +736,7 @@ export const notes: Lesson[] = [
     choices: ["The same panel edge-on", "A panel face-on"],
     correct: 1,
     reason: "Orientation changes the area facing the wind.",
-    tip: "Check the exposed area, shape, orientation and applicable wind limits. A light object can still be difficult to control.",
+    tip: "Check projected area, shape, gusts and the manufacturer’s wind assessment for this load. Observe the most restrictive applicable limit. The force ratio alone gives no wind speed limit.",
   },
   {
     chapter: 7,
@@ -751,21 +757,21 @@ export const notes: Lesson[] = [
   },
   {
     chapter: 7,
-    pages: "243–246",
+    pages: "138–142, 243–246",
     art: 12,
     title: "Calculation factors",
     summary: "Which effect does each allowance represent?",
     detail:
-      "A factor is a multiplier. Each one has a purpose, such as allowing for motion or uncertainty in weight.",
+      "Weight contingency covers uncertainty. Dynamic amplification accounts for motion. The crane hook load and each rigging component have different checks.",
     example:
-      "A supplied value already allows for movement. Multiplying it by the same motion factor again would count that effect twice.",
+      "The study assumes an onshore motion factor of 1.15. Applying it once to the 19 t static hook load gives 21.85 t. Using it again on that result would count motion twice.",
     mistake: "Combining factors without checking their definitions.",
     question:
       "Before adding a factor, what do you need to know about the starting value?",
     choices: ["The largest number on the page", "The basis of each input"],
     correct: 1,
     reason: "The basis reveals which effects are already included.",
-    tip: "Record the source and purpose of each factor. Check which allowances the input already includes.",
+    tip: "Verify the lift category, environment, equipment and factor basis. Rigging checks can include skew and consequence factors. Do not transfer them to the crane calculation or reuse study factors by default.",
   },
   {
     chapter: 8,
@@ -927,7 +933,7 @@ export const notes: Lesson[] = [
   },
   {
     chapter: 9,
-    pages: "292",
+    pages: "116, 229, 292",
     art: 12,
     title: "Review your answers",
     summary: "How can a second method catch an error?",
@@ -961,7 +967,7 @@ export const notes: Lesson[] = [
   },
   {
     chapter: 10,
-    pages: "301–304",
+    pages: "116, 247, 301–304",
     art: 4,
     title: "Lifting glossary",
     summary: "How do mass, force and pressure differ?",
@@ -1209,7 +1215,7 @@ export const notes: Lesson[] = [
   },
   {
     chapter: 7,
-    pages: "175–176",
+    pages: "176",
     art: 20,
     title: "A plate with a cut-out",
     summary: "Which way does the balance point move when material is removed?",

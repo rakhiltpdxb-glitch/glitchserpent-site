@@ -29,7 +29,7 @@ export const quickNotes = {
       "A boot heel sinks deeper than a flat sole. The force is the same, but the heel pushes on less ground. Average pressure is force divided by the area that carries it.",
     example:
       "A 60 kN force spread evenly over 2 m² gives an average pressure of 30 kPa. If only 1 m² carries that force, the average rises to 60 kPa.",
-    mistake: "Using the full mat area without checking contact.",
+    mistake: "Assuming the full mat carries the load or treating average pressure as proof the ground is adequate.",
   },
   radius: {
     title: "Working radius",
@@ -50,7 +50,7 @@ export const quickNotes = {
     detail:
       "Each sling leg pulls along its own length. Only part of that pull acts upwards. Flatter legs need a stronger pull to support the same weight.",
     example:
-      "Two identical legs hold a steady, centred 12 kN load. Each leg provides 6 kN upwards. Divide 6 by the cosine of its angle from vertical to find the pull along the leg.",
+      "Two symmetric legs hold a steady 12 kN load. Each provides 6 kN upwards. Divide 6 kN by the cosine of the angle from vertical to get static tension per leg. This alone cannot establish a sling rating or permitted angle.",
     mistake: "Mixing up angles from horizontal and vertical.",
   },
   charts: {
@@ -81,7 +81,7 @@ export const quickNotes = {
       "A lift involving two cranes can change how much weight each crane carries.",
     art: 6,
     detail:
-      "When two cranes handle one load, each crane carries a share. That share can change as the load turns. The site procedure defines which lifts are critical and who must approve them.",
+      "When two cranes handle one load, each crane carries a share. That share can change as the load turns. Check the applicable lift category and approval requirements before planning the move.",
     example:
       "Two cranes raise a long vessel from horizontal to upright. One crane starts near the base. As the vessel turns, the other crane can take more of the weight.",
     mistake: "Assuming the load split stays constant.",
@@ -94,7 +94,7 @@ export const quickNotes = {
     detail:
       "Before a lift, the crew checks the plan against the actual work area. Everyone needs to know their role, the signals, the route and where people must stay clear.",
     example:
-      "A truck parks in the landing area after the briefing. The team stops and reports it. The supervisor reviews the change and briefs the crew before work resumes.",
+      "A truck parks in the landing area after the briefing. The team stops and reports it. The appointed person reviews the change. Any revised plan needs approval and the team needs a fresh briefing before work resumes.",
     mistake: "Continuing after site conditions change.",
   },
 } satisfies Record<string, QuickNote>;

@@ -292,7 +292,7 @@ export default function Reader({
                   {activity && (
                     <p className="study-hint">
                       <Lightbulb />
-                      Choose a different value to see what changes.
+                      Select another option to compare the results.
                     </p>
                   )}
                 </>
@@ -368,7 +368,7 @@ export default function Reader({
             <p>
               <BookOpen />
               <span>
-                Source · <cite>Appointed Person for Lifting Operations</cite>,{" "}
+                Related reading · <cite>Appointed Person for Lifting Operations</cite>,{" "}
                 {/^[0-9]+$/.test(lesson.pages) ? "p." : "pp."} {lesson.pages}
               </span>
             </p>

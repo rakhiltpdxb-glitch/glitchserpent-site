@@ -18,16 +18,16 @@ export const featured: Lesson[] = [
   {
     ...quickNotes.ground,
     example:
-      "Imagine 60 kN pushing down on a mat. Compare three areas that actually carry this force. One kN per square metre equals one kilopascal (kPa).",
+      "Imagine 60 kN pushing down on a mat. Compare three areas that actually carry this force. 1 kN/m² equals 1 kPa. If given mass in tonnes, 1 t corresponds to about 9.81 kN under gravity.",
     question:
       "If the effective area doubles and force stays constant, what happens to average pressure?",
     choices: ["It halves", "It doubles"],
     correct: 0,
     reason:
       "Twice the area gives half the average pressure. That alone cannot establish ground suitability.",
-    pages: "247",
+    pages: "116, 247–253",
     chapter: 7,
-    tip: "A mat can bridge a hollow. Its full area may not carry the force. Soil strength, mat stiffness and the highest support reaction all need review.",
+    tip: "Check the peak reaction for each support, mat strength, effective area and ground report. Distinguish ultimate from allowable pressure and verify which safety factors are already included.",
   },
   {
     ...quickNotes.radius,
@@ -51,9 +51,9 @@ export const featured: Lesson[] = [
     correct: 0,
     reason:
       "Flatter legs need more tension to provide the same upward force. Unequal loads require separate analysis.",
-    pages: "149–150",
+    pages: "149–150, 153–156",
     chapter: 7,
-    tip: "Find the reference line in the drawing first. A leg at 30° from vertical is at 60° from horizontal. The formula must match the reference.",
+    tip: "For equal shares, divide the vertical share by cos β from vertical or sin α from horizontal. Verify angle limits, design factors, hitch and equipment ratings separately.",
   },
   {
     ...quickNotes.charts,
@@ -65,7 +65,7 @@ export const featured: Lesson[] = [
       "The chart must also match the actual configuration and operating conditions.",
     pages: "215–216",
     chapter: 7,
-    tip: "Match the chart to the actual setup, read its notes and account for the items included in the rating. Never borrow a value from another setup.",
+    tip: "Match the crane, boom, supports, counterweight and sector. Check deductions and the full path. A blank cell gives no rating. Follow the maker’s instructions for in-between values.",
   },
   {
     ...quickNotes.accessories,
@@ -74,7 +74,7 @@ export const featured: Lesson[] = [
     correct: 1,
     reason:
       "Identification, manufacturer’s information, condition and inspection records all matter.",
-    pages: "315–317",
+    pages: "40–43, 315–317",
     chapter: 2,
     tip: "Set unidentified equipment aside for competent assessment. Check the actual item against its markings, records and intended direction of pull.",
   },
@@ -87,7 +87,7 @@ export const featured: Lesson[] = [
       "The load share depends on geometry and the centre of gravity at each stage.",
     pages: "95–101, 278–279",
     chapter: 6,
-    tip: "Review both cranes together at each stage. Their load shares, radii and available capacities can all change at different times.",
+    tip: "The course treats two cranes lifting one load as non-routine complex. Verify the approval route and check both cranes’ load shares, radii and ratings at every stage.",
   },
   {
     ...quickNotes.briefing,
@@ -101,6 +101,6 @@ export const featured: Lesson[] = [
       "A changed landing area needs review before the operation proceeds.",
     pages: "87, 90",
     chapter: 5,
-    tip: "Walk through the route again after a change. Resolve any difference from the approved plan before movement.",
+    tip: "Stop and make safe. The appointed person reassesses the change. Confirm approval of any revised plan, the risk assessment and a fresh briefing before resuming.",
   },
 ];

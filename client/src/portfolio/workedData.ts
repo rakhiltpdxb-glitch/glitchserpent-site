@@ -16,19 +16,29 @@ export const worked: Record<string, [string, string][]> = {
     ["Mass", "0.2 × 2,000 = 400 kg"],
   ],
   "suspended-mass": [
-    ["Payload", "900 kg"],
-    ["Rigging", "+ 100 kg"],
-    ["Subtotal", "1,000 kg"],
+    ["Gross load with contingency", "16 × 1.10 = 17.60 t"],
+    ["Rigging and hook block", "0.60 + 0.80 = 1.40 t"],
+    ["Static hook load", "17.60 + 1.40 = 19.00 t"],
+  ],
+  "calculation-factors": [
+    ["Static hook load", "19.00 t"],
+    ["Motion factor in this study", "1.15"],
+    ["Dynamic hook load", "19.00 × 1.15 = 21.85 t"],
+  ],
+  "required-sling-rating": [
+    ["Load with motion allowance", "10 × 1.15 = 11.5 t"],
+    ["Pull per leg · T ≈ 8.132 tf", "T = 11.5 ÷ (2 × cos 45°)"],
+    ["Required per leg · T × 1.0 × 1.3", "10.571… → 10.58 t"],
   ],
   "sling-length": [
     ["Half the span", "6 m ÷ 2 = 3 m"],
-    ["Square the run and rise", "3² + 4² = 25"],
+    ["Square the run and rise", "3² + 4² = 25 m²"],
     ["Length of one leg", "√25 = 5 m"],
   ],
   "hollow-pipe-mass": [
-    ["Outside diameter", "100 mm"],
-    ["Two walls", "2 × 10 = 20 mm"],
-    ["Inside diameter", "100 − 20 = 80 mm"],
+    ["Bore diameter", "100 − 2 × 10 = 80 mm"],
+    ["Steel area in m²", "A = π(0.10² − 0.08²) ÷ 4"],
+    ["Steel mass for 1 m", "A × 1 × 7,850 ≈ 22.20 kg"],
   ],
   "mechanical-advantage": [
     ["Total force", "20 kN"],
@@ -36,13 +46,13 @@ export const worked: Record<string, [string, string][]> = {
     ["Ideal pull in each", "20 ÷ 4 = 5 kN"],
   ],
   "wind-and-exposed-area": [
-    ["Same shape and area", "Force ∝ speed²"],
+    ["Fixed air density, shape and area", "Force ∝ speed²"],
     ["Double the speed", "2 × 2 = 4"],
     ["Relative force", "4 times as much"],
   ],
   "try-a-geometry-problem": [
     ["Run", "8 m ÷ 2 = 4 m"],
-    ["Rise squared", "5² − 4² = 9"],
+    ["Rise squared", "5² − 4² = 9 m²"],
     ["Rise", "√9 = 3 m"],
   ],
   "review-your-answers": [

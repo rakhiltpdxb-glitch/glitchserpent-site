@@ -357,7 +357,7 @@ export default function Workspace({
       <main className="wrap" hidden={learning}>
         <div className="line title">
           <div>
-            <span className="eyebrow">ADNOC CP19</span>
+            <span className="eyebrow">LiftKit Engineering</span>
             <h1>Lifting plans</h1>
           </div>
           <div className="buttons">
