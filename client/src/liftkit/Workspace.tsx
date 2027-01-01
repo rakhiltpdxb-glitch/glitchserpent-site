@@ -350,7 +350,7 @@ export default function Workspace({
       {learning && (
         <main>
           <Suspense fallback={<p role="status">Loading lessons…</p>}>
-            <Library key={user.id} account={user.id} />
+            <Library key={user.id} account={user.id} owner={user.owner} />
           </Suspense>
         </main>
       )}

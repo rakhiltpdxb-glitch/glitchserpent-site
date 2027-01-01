@@ -87,3 +87,46 @@ do $$ begin
 end $$;
 SQL
 echo 'LiftKit database permissions passed'
+
+# Mock only the storage columns the book policies use.
+sql <<'SQL'
+create schema storage;
+create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+create table storage.objects(bucket_id text, name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage to anon,authenticated;
+grant all on storage.objects to anon,authenticated;
+SQL
+sql < book.sql
+sql < book.sql
+sql <<'SQL'
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000001';
+do $$ begin assert public.liftkit_book_ready(); end $$;
+insert into storage.objects values ('liftkit-books','lifting-operations.pdf');
+reset role;
+create policy broad_access on storage.objects for all using(true) with check(true);
+set role anon;
+do $$ begin assert not exists(select from storage.objects); end $$;
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000003';
+do $$ begin
+  assert not public.liftkit_book_ready();
+  assert (select count(*)=1 from storage.objects);
+  begin
+    insert into storage.objects values ('liftkit-books','lifting-operations.pdf');
+    raise exception 'Member uploaded a book';
+  exception when insufficient_privilege then null; end;
+  update storage.objects set name='other.pdf';
+  assert not found;
+  delete from storage.objects;
+  assert not found;
+end $$;
+set request.jwt.claim.sub = '00000000-0000-4000-8000-000000000002';
+do $$ begin assert not exists(select from storage.objects); end $$;
+reset role;
+update public.liftkit_profiles set status='pending' where email='member@example.org';
+set role authenticated;
+do $$ begin assert not exists(select from storage.objects); end $$;
+SQL
+echo 'Book storage permissions passed'

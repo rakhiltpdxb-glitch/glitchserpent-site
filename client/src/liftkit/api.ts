@@ -284,3 +284,49 @@ export async function requestEngine(
   if (response.status === 401 || response.status === 403) return ended();
   return response;
 }
+
+const bookBucket = "liftkit-books";
+const bookPath = "lifting-operations.pdf";
+export async function hasBook(account: string) {
+  await accessToken(account);
+  const { data } = await db()
+    .storage.from(bookBucket)
+    .list("", { search: bookPath });
+  return data?.some(file => file.name === bookPath) ?? false;
+}
+
+export async function fetchBook(account: string, signal: AbortSignal) {
+  const token = await accessToken(account);
+  const response = await fetch(
+    new URL(
+      "/storage/v1/object/authenticated/" + bookBucket + "/" + bookPath,
+      url
+    ),
+    {
+      headers: { Authorization: "Bearer " + token, apikey: key },
+      cache: "no-store",
+      redirect: "error",
+      signal,
+    }
+  );
+  if (!response.ok) throw new Error("Book unavailable");
+  return response.arrayBuffer();
+}
+
+export async function installBook(account: string, file: File) {
+  await accessToken(account);
+  const { data, error } = await db().rpc("liftkit_book_ready");
+  if (error || data !== true)
+    throw new Error(
+      "Run the setup SQL in your LiftKit project and check that you are signed in as the owner."
+    );
+  const result = await db().storage.from(bookBucket).upload(bookPath, file, {
+    contentType: "application/pdf",
+    cacheControl: "0",
+    upsert: false,
+  });
+  if (result.error)
+    throw new Error(
+      "Upload failed. Check your connection or retry opening the book if it was already uploaded."
+    );
+}

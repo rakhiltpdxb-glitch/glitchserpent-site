@@ -333,3 +333,28 @@
     font-size: 12px;
   }
 }
+.library-banner .reading-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 0;
+}
+.library-banner .reading-options .drawing-shortcut {
+  margin: 0;
+}
+.library-banner .open-study-book {
+  font-size: 15px;
+  font-weight: 750;
+  color: #081e30;
+  background: var(--gold);
+  min-height: 44px;
+  border-radius: 7px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.library-banner .open-study-book:hover {
+  background: #ffda66;
+}

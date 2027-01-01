@@ -1,4 +1,4 @@
-import { useEffect, useState, useLayoutEffect, useRef } from "react";
+import { lazy, useEffect, useState, useLayoutEffect, useRef } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -10,7 +10,7 @@ import {
 import { useQuizProgress } from "./useQuizProgress";
 import Learning from "./Learning";
 import { subjects, indexCourse } from "./courseIndex";
-import { requestLearning } from "../liftkit/api";
+import { hasBook, requestLearning } from "../liftkit/api";
 import { CourseContext, useCourse } from "./CourseContext";
 import { lessonHref } from "./lessons";
 import Practice, { PracticeList } from "./Practice";
@@ -20,7 +20,32 @@ import { Banner } from "./Diagram";
 import "./library.css";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
-export default function Library({ account }: { account: string }) {
+const BookReader = lazy(() => import("./BookReader"));
+export default function Library({
+  account,
+  owner,
+}: {
+  account: string;
+  owner: boolean;
+}) {
+  const reading = new URLSearchParams(useSearch()).has("book");
+  const [available, setAvailable] = useState(owner);
+  useEffect(() => {
+    if (!owner && !reading)
+      void hasBook(account)
+        .then(setAvailable)
+        .catch(() => setAvailable(false));
+  }, [account, owner, reading]);
+  if (reading) return <BookReader account={account} owner={owner} />;
+  return <Lessons account={account} available={available} />;
+}
+function Lessons({
+  account,
+  available,
+}: {
+  account: string;
+  available: boolean;
+}) {
   const [course, setCourse] = useState<ReturnType<typeof indexCourse>>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
@@ -57,11 +82,17 @@ export default function Library({ account }: { account: string }) {
     );
   return (
     <CourseContext.Provider value={course}>
-      <LibraryContent account={account} />
+      <LibraryContent account={account} available={available} />
     </CourseContext.Provider>
   );
 }
-function LibraryContent({ account }: { account: string }) {
+function LibraryContent({
+  account,
+  available,
+}: {
+  account: string;
+  available: boolean;
+}) {
   const { all, chapters, searchLessons, bySlug, topics, drawingLessons } =
     useCourse();
   const { passed, record } = useQuizProgress(account, all);
@@ -133,15 +164,23 @@ function LibraryContent({ account }: { account: string }) {
                 onChange={e => setQuery(e.target.value)}
               />
             </label>
-            {!showPractice && (
-              <Link
-                className="drawing-shortcut"
-                href={lessonHref(drawingLessons[0])}
-              >
-                <DraftingCompass aria-hidden="true" /> Read a lifting plan
-                drawing <ArrowRight aria-hidden="true" />
-              </Link>
-            )}
+            <div className="reading-options">
+              {available && (
+                <Link className="open-study-book" href="/learning?book=1">
+                  <BookOpen aria-hidden="true" />
+                  Read a book
+                </Link>
+              )}
+              {!showPractice && (
+                <Link
+                  className="drawing-shortcut"
+                  href={lessonHref(drawingLessons[0])}
+                >
+                  <DraftingCompass aria-hidden="true" /> Read a lifting plan
+                  drawing <ArrowRight aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
           <Banner />
         </div>
