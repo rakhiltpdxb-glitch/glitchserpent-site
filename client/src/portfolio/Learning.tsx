@@ -193,6 +193,27 @@ export default function Learning({
             </Link>
           </div>
         )}
+        {!heading && (
+          <section className="instructor" aria-labelledby="instructor-name">
+            <div className="instructor-body">
+              <article>
+                <small>MEET YOUR INSTRUCTOR</small>
+                <h3 id="instructor-name">
+                  NAGARAJAN SUBBAIAH<span>.</span>
+                </h3>
+                <strong>Senior Appointed Person for Lifting Operations</strong>
+                <p>
+                  Nagarajan created LiftKit Learning to share what he’s learned
+                  in over 10 years of lifting operations at onshore, offshore
+                  and island sites across the UAE.
+                </p>
+              </article>
+              <Link href="/instructor">
+                See his profile <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        )}
         <div className="lesson-tools">
           {!heading && <strong>Featured notes</strong>}
           <div>

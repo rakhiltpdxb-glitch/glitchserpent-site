@@ -23,6 +23,12 @@ import { About, Experience, Credentials } from "./ProfilePages";
 import LiftScene from "./LiftScene";
 import Learning from "./Learning";
 import "./portfolio.css";
+import {
+  InstructorAbout,
+  InstructorExperience,
+  InstructorCredentials,
+} from "./Instructor";
+import "./instructor.css";
 
 const email = "rakhiltpdxb@gmail.com";
 const homeTitle = document.title;
@@ -32,7 +38,27 @@ const pages = [
   { label: "Experience", path: "/experience", content: Experience },
   { label: "Credentials", path: "/credentials", content: Credentials },
 ] as const;
-type Page = (typeof pages)[number];
+const instructorPages = [
+  pages[0],
+  { label: "About", path: "/instructor", content: InstructorAbout },
+  {
+    label: "Experience",
+    path: "/instructor/experience",
+    content: InstructorExperience,
+  },
+  {
+    label: "Credentials",
+    path: "/instructor/credentials",
+    content: InstructorCredentials,
+  },
+] as const;
+type Page = (typeof pages)[number] | (typeof instructorPages)[number];
+function isInstructor(page: Page) {
+  return page.path.startsWith("/instructor");
+}
+function navigation(page: Page): readonly Page[] {
+  return isInstructor(page) ? instructorPages : pages;
+}
 type Props = { openAccess: (screen: "login" | "signup") => void };
 
 // Old bookmarks used fragments for the three sections on the homepage.
@@ -142,7 +168,7 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
           id="portfolio-links"
           className={expanded ? "expanded" : ""}
         >
-          {pages.map(target => (
+          {navigation(page).map(target => (
             <Link
               key={target.path}
               href={target.path}
@@ -154,21 +180,29 @@ function Navigation({ page, openAccess }: Props & { page: Page }) {
               {target.label}
             </Link>
           ))}
-          <Link href="/learning" onClick={() => setExpanded(false)}>
-            Learning <LockKeyhole aria-hidden="true" />
-          </Link>
-          {home ? (
-            <a
-              href="#contact"
-              aria-current={contactActive ? "location" : undefined}
-              onClick={() => setExpanded(false)}
-            >
-              Contact
-            </a>
-          ) : (
-            <Link href="/#contact" onClick={() => setExpanded(false)}>
-              Contact
+          {isInstructor(page) ? (
+            <Link href="/#learning" onClick={() => setExpanded(false)}>
+              Back to Learning
             </Link>
+          ) : (
+            <>
+              <Link href="/learning" onClick={() => setExpanded(false)}>
+                Learning <LockKeyhole aria-hidden="true" />
+              </Link>
+              {home ? (
+                <a
+                  href="#contact"
+                  aria-current={contactActive ? "location" : undefined}
+                  onClick={() => setExpanded(false)}
+                >
+                  Contact
+                </a>
+              ) : (
+                <Link href="/#contact" onClick={() => setExpanded(false)}>
+                  Contact
+                </Link>
+              )}
+            </>
           )}
         </nav>
         <div className="account-links">
@@ -315,13 +349,16 @@ function Home() {
               <MapPin />
               Abu Dhabi, UAE
             </div>
-            <h1 id="profile-name" aria-label="Rakhil TP.">
-              Rakhil <span>TP</span>
+            <h1 id="profile-name" aria-label="Rakhil Thayat Pilamoottil">
+              Rakhil Thayat
+              <br />
+              Pilamoottil<span>.</span>
             </h1>
             <p className="position">Appointed Person for Lifting Operations</p>
             <p className="summary">
-              I’m a mechanical engineer and certified lifting supervisor with
-              over 10 years in the UAE oil and gas industry.
+              I’m a mechanical engineer with over 10 years in UAE oil and gas. I
+              built this website and developed the{" "}
+              <strong>LiftKit Engine</strong> for creating lifting plans.
             </p>
             <div className="hero-links">
               <a className="primary" href="#contact">
@@ -358,7 +395,8 @@ function Home() {
 
 export default function Portfolio({ openAccess }: Props) {
   const path = useLocationProperty(publicPath);
-  const page = pages.find(item => item.path === path) ?? pages[0];
+  const page =
+    [...pages, ...instructorPages].find(item => item.path === path) ?? pages[0];
   const home = page.path === "/";
   const main = useRef<HTMLElement>(null);
   const previous = useRef(page);
@@ -369,10 +407,12 @@ export default function Portfolio({ openAccess }: Props) {
     }
     document.title = home
       ? homeTitle
-      : page.label + " | Rakhil TP | LiftKit Engineering";
+      : page.label +
+        (isInstructor(page) ? " | Nagarajan Subbaiah" : " | Rakhil TP") +
+        " | LiftKit Engineering";
     const target =
-      home && location.hash === "#contact"
-        ? document.getElementById("contact")
+      home && ["#contact", "#learning"].includes(location.hash)
+        ? document.getElementById(location.hash.slice(1))
         : null;
     if (previous.current !== page) {
       (target ?? main.current)?.focus({ preventScroll: true });
@@ -394,9 +434,10 @@ export default function Portfolio({ openAccess }: Props) {
 }
 
 function PageFooter({ page }: { page: Page }) {
+  const pages = navigation(page);
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
-  const next = page.path === "/credentials" ? undefined : pages[index + 1];
+  const next = pages[index + 1];
   return (
     <footer className="page-footer">
       <nav aria-label="More pages" className="folio-width">
@@ -409,6 +450,10 @@ function PageFooter({ page }: { page: Page }) {
         {next ? (
           <Link href={next.path} aria-label={`Next page, ${next.label}`}>
             {next.label} <ArrowRight />
+          </Link>
+        ) : isInstructor(page) ? (
+          <Link href="/#learning">
+            Back to Learning <ArrowRight />
           </Link>
         ) : (
           <Link href="/#contact">
