@@ -7,6 +7,7 @@ import {
   DraftingCompass,
   Search,
 } from "lucide-react";
+import { useQuizProgress } from "./useQuizProgress";
 import Learning from "./Learning";
 import { subjects, indexCourse } from "./courseIndex";
 import { requestLearning } from "../liftkit/api";
@@ -56,13 +57,14 @@ export default function Library({ account }: { account: string }) {
     );
   return (
     <CourseContext.Provider value={course}>
-      <LibraryContent />
+      <LibraryContent account={account} />
     </CourseContext.Provider>
   );
 }
-function LibraryContent() {
+function LibraryContent({ account }: { account: string }) {
   const { all, chapters, searchLessons, bySlug, topics, drawingLessons } =
     useCourse();
+  const { passed, record } = useQuizProgress(account, all);
   const params = new URLSearchParams(useSearch());
   const id = params.get("lesson") ?? "";
   const current = bySlug.get(id);
@@ -103,7 +105,8 @@ function LibraryContent() {
       }
     }
   }, [current, topic, exam, showPractice]);
-  if (current) return <Reader key={id} lesson={current} />;
+  if (current)
+    return <Reader key={id} lesson={current} onPass={() => record(current)} />;
   if (topic || exam) return <Practice key={practice} topic={topic} />;
   function choose(i: number) {
     setChapter(i);
@@ -179,6 +182,17 @@ function LibraryContent() {
         <div className="folio-width library-body">
           <aside aria-label="Subjects">
             <h2>Subjects</h2>
+            <div className="quiz-total">
+              <strong>Lesson quizzes</strong>
+              <progress
+                aria-label="Correct lesson quizzes"
+                value={passed.size}
+                max={all.length}
+              />
+              <span>
+                {passed.size} of {all.length} correct on this device
+              </span>
+            </div>
             {subjects.map((s, i) => (
               <button
                 key={s}
@@ -209,6 +223,7 @@ function LibraryContent() {
               <Learning
                 key={term ? "search:" + term : String(chapter)}
                 returnTo={returnTo}
+                passed={passed}
                 heading={term ? "Search results" : subjects[chapter]}
                 label={term ? "All subjects" : "Chapter " + number(chapter)}
                 lessons={matches}

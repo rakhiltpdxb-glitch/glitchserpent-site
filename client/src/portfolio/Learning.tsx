@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Info, LockKeyhole, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Info,
+  SlidersHorizontal,
+  LockKeyhole,
+  X,
+} from "lucide-react";
 import Diagram from "./Diagram";
 import { Link, useLocation } from "wouter";
-import { lessonHref, type Lesson } from "./lessons";
+import Comparison, { noteActivity } from "./Comparison";
+import { lessonHref, lessonId, type Lesson } from "./lessons";
 import "./learning.css";
 import { quickNotes, type QuickNote } from "./quickNotes";
 import LiftSketch from "./LiftSketch";
@@ -18,6 +27,7 @@ function Note({
   index: number;
   close: () => void;
 }) {
+  const activity = noteActivity(lessonId(lesson));
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = dialog.current!;
@@ -41,7 +51,11 @@ function Note({
             <X />
           </button>
         </header>
-        <Diagram index={lesson.art} position={index} />
+        {activity ? (
+          <Comparison activity={activity} />
+        ) : (
+          <Diagram index={lesson.art} position={index} />
+        )}
         <p>{lesson.detail}</p>
         <p>
           <strong>Example. </strong>
@@ -76,11 +90,13 @@ export default function Learning({
   heading,
   label,
   returnTo,
+  passed,
 }: {
   lessons?: (Lesson | QuickNote)[];
   heading?: string;
   label?: string;
   returnTo?: string;
+  passed?: ReadonlySet<string>;
 }) {
   const [, navigate] = useLocation();
   const row = useRef<HTMLDivElement>(null);
@@ -148,7 +164,15 @@ export default function Learning({
       }}
     >
       <div className={heading ? "library-panel" : "folio-width"}>
-        <div className="lesson-label">{label ?? "LiftKit / Quick notes"}</div>
+        <div className="lesson-label">
+          {label ?? "LiftKit / Quick notes"}
+          {passed && (
+            <span className="quiz-count">
+              {lessons.filter(l => passed.has(lessonId(l))).length}/
+              {lessons.length} quizzes correct
+            </span>
+          )}
+        </div>
         <h2 id="learning-heading">
           {heading ?? (
             <>
@@ -159,8 +183,8 @@ export default function Learning({
         {!heading && (
           <div className="learning-intro">
             <p>
-              Read the free notes below. For full lessons, drawings and quizzes,
-              open Learning.
+              Explore eight free notes. Try the interactive diagrams, or sign in
+              for full lessons and quizzes.
             </p>
             <Link className="primary learning-link" href="/learning">
               <LockKeyhole aria-hidden="true" /> Open Learning{" "}
@@ -226,15 +250,34 @@ export default function Learning({
                   aria-label={"Start lesson on " + l.title}
                 >
                   Start lesson <ArrowRight />
-                  <span>4 slides</span>
+                  {passed?.has(lessonId(l)) ? (
+                    <span className="passed">
+                      <Check aria-hidden="true" />
+                      Quiz correct
+                    </span>
+                  ) : (
+                    <span>4 slides</span>
+                  )}
                 </Link>
               ) : (
                 <button
-                  aria-label={"Read this note on " + l.title}
+                  aria-label={
+                    (noteActivity(lessonId(l))
+                      ? "Try the example on "
+                      : "Read this note on ") + l.title
+                  }
                   aria-haspopup="dialog"
                   onClick={() => setActive(i)}
                 >
-                  Read this note <ArrowRight />
+                  {noteActivity(lessonId(l)) ? (
+                    <>
+                      <SlidersHorizontal aria-hidden="true" />
+                      Try the example
+                    </>
+                  ) : (
+                    "Read this note"
+                  )}{" "}
+                  <ArrowRight />
                 </button>
               )}
             </article>

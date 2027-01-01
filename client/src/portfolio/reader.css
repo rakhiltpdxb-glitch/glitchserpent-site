@@ -247,49 +247,6 @@
 .study-foot svg {
   margin-top: 1px;
 }
-.comparison {
-  background: #081e30;
-  border-radius: 10px;
-  color: white;
-  overflow: hidden;
-}
-.comparison .reader-board {
-  min-height: 0;
-  border-radius: 0;
-}
-.comparison fieldset {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  padding: 10px 12px 14px;
-}
-.comparison legend {
-  color: #deedff;
-  font-size: 14px;
-  text-align: center;
-  padding: 5px 0 0;
-}
-.comparison button {
-  font-size: 14px;
-  border: 1px solid #547489;
-  border-radius: 6px;
-  min-height: 42px;
-  flex: 1;
-}
-.comparison button[aria-pressed="true"] {
-  color: #061220;
-  background: var(--gold);
-  border-color: var(--gold);
-}
-.comparison output {
-  padding: 14px;
-  background: #153449;
-  text-align: center;
-  display: block;
-  font-size: 15px;
-  line-height: 1.35;
-  font-weight: 600;
-}
 .study-chart {
   border-collapse: collapse;
   width: 88%;
@@ -581,5 +538,46 @@
   }
   .study-slide {
     gap: 14px;
+  }
+}
+.study-top span {
+  margin-left: auto;
+}
+.study-top .expand-study {
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid #cad6e0;
+  background: white;
+}
+.study-top .expand-study:hover {
+  background: #fff1bd;
+}
+.member-learning:has(.study[data-expanded="true"]) .member-header {
+  display: none;
+}
+.study[data-expanded="true"] {
+  min-height: 100dvh;
+}
+.study:fullscreen {
+  overflow-y: auto;
+}
+@media (min-width: 1000px) and (min-height: 780px) {
+  .study[data-expanded="true"] .folio-width {
+    max-width: 1460px;
+  }
+  .study[data-expanded="true"] .study-slide {
+    min-height: 49dvh;
+  }
+  .study[data-expanded="true"] .reader-board :is(.lesson-art, .study-sketch) {
+    height: auto;
+    max-height: 39dvh;
+  }
+}
+@media (max-width: 500px) {
+  .study-top {
+    gap: 6px;
   }
 }

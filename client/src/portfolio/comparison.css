@@ -1,0 +1,65 @@
+.comparison {
+  background: #081e30;
+  border-radius: 10px;
+  color: white;
+  overflow: hidden;
+}
+.comparison .reader-board {
+  min-height: 0;
+  border-radius: 0;
+}
+.comparison fieldset {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 10px 12px 14px;
+}
+.comparison legend {
+  color: #deedff;
+  font-size: 14px;
+  text-align: center;
+  padding: 5px 0 0;
+}
+.comparison button {
+  font-size: 14px;
+  border: 1px solid #547489;
+  border-radius: 6px;
+  min-height: 42px;
+  flex: 1;
+}
+.comparison button[aria-pressed="true"] {
+  color: #061220;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.comparison output {
+  padding: 14px;
+  background: #153449;
+  text-align: center;
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.lesson-note .comparison .reader-board {
+  display: grid;
+  place-items: center;
+  background-image:
+    linear-gradient(#64baff13 1px, transparent 1px),
+    linear-gradient(90deg, #64baff13 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.lesson-note .study-sketch {
+  width: 100%;
+  height: clamp(148px, 25svh, 230px);
+}
+.comparison button:hover {
+  border-color: var(--gold);
+}
+.comparison legend {
+  padding-inline: 6px;
+}
+.comparison output {
+  font-variant-numeric: tabular-nums;
+}

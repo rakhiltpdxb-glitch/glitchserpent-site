@@ -324,3 +324,29 @@ body:has(.lesson-note[open]) {
     sans-serif;
   letter-spacing: normal;
 }
+.lesson-row .lesson-art,
+.role-dates .lesson-art {
+  background-image:
+    linear-gradient(#64baff13 1px, transparent 1px),
+    linear-gradient(90deg, #64baff13 1px, transparent 1px),
+    radial-gradient(ellipse at 55% 42%, #143754, transparent 75%);
+  background-size:
+    18px 18px,
+    18px 18px,
+    100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-row article,
+  .lesson-tools button {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s,
+      background 0.2s;
+  }
+  .lesson-row .lucide-arrow-right {
+    transition: transform 0.2s;
+  }
+  .lesson-row article:is(:hover, :focus-within) .lucide-arrow-right {
+    transform: translateX(4px);
+  }
+}

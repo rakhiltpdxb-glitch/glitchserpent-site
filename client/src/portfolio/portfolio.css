@@ -914,3 +914,34 @@
     font-size: clamp(84px, 8.6vw, 148px);
   }
 }
+.profile-strip strong b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.profile-strip {
+  background: linear-gradient(105deg, #0a1c2e, #102b44 52%, #091b2d);
+}
+@media (min-width: 761px) {
+  #contact {
+    background:
+      linear-gradient(90deg, #061321 3%, #061322e0 47%, #061321de),
+      url("./refinery.webp") right 75% / cover;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-nav a,
+  .email-block :is(button, a),
+  .account-links button,
+  .profile-link {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  .email-block a:hover svg {
+    transform: translateY(-2px);
+  }
+  .email-block a svg {
+    transition: transform 0.2s;
+  }
+}

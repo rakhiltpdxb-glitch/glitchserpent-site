@@ -1237,3 +1237,20 @@ dialog input[type="file"] {
     font-size: 13px;
   }
 }
+.access-heading {
+  background:
+    linear-gradient(90deg, #08192b 30%, #0a1d300d 66%, #08192b 90%),
+    url("./liftkit/crane.svg") right 19% center / auto 93% no-repeat,
+    #0a2136;
+  border-bottom: 2px solid var(--gold);
+}
+.auth h2 {
+  letter-spacing: -0.035em;
+}
+@media (max-width: 380px) {
+  .access-heading {
+    background-size:
+      auto,
+      auto 70%;
+  }
+}

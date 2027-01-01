@@ -46,7 +46,7 @@ function publicPath() {
 const facts = [
   {
     icon: HardHat,
-    title: "10+ years",
+    years: 10,
     detail: "UAE oil & gas experience",
   },
   { icon: BadgeCheck, title: "Certified APLO", detail: "Lifting supervisor" },
@@ -247,13 +247,13 @@ function Contact() {
           </div>
           <div className="email-block">
             <a href={"mailto:" + email}>
-              <Mail />
+              <Mail aria-hidden="true" />
               {email}
             </a>
             <button
+              title={feedback || "Copy email address"}
               onClick={copyEmail}
               aria-label="Copy email address"
-              title="Copy email address"
             >
               {feedback === "Email copied" ? <Check /> : <Copy />}
             </button>
@@ -271,6 +271,36 @@ function Contact() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function ExperienceYears({ total }: { total: number }) {
+  const [years, setYears] = useState(total);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame: number;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      function tick(now: number) {
+        const t = Math.max(0, Math.min(1, (now - start) / 850));
+        setYears(Math.floor(total * t * (2 - t)));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    });
+    observer.observe(ref.current!);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [total]);
+  return (
+    <strong ref={ref} aria-label={`${total}+ years`}>
+      <b aria-hidden="true">{years}+ years</b>
+    </strong>
   );
 }
 
@@ -306,11 +336,15 @@ function Home() {
       </section>
       <div className="profile-strip">
         <ul className="folio-width">
-          {facts.map(({ icon: Icon, title, detail }) => (
-            <li key={title}>
+          {facts.map(({ icon: Icon, title, detail, years }) => (
+            <li key={detail}>
               <Icon aria-hidden="true" />
               <div>
-                <strong>{title}</strong>
+                {years ? (
+                  <ExperienceYears total={years} />
+                ) : (
+                  <strong>{title}</strong>
+                )}
                 <span>{detail}</span>
               </div>
             </li>

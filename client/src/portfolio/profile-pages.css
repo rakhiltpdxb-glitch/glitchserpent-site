@@ -765,3 +765,57 @@
     margin: 0;
   }
 }
+.portrait {
+  isolation: isolate;
+  background: linear-gradient(145deg, #edf4fa, #c0d3e3);
+  border-radius: 8px;
+}
+.portrait:before {
+  z-index: -1;
+  mask-image: linear-gradient(120deg, transparent 50%, black);
+}
+.portrait img {
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+}
+.portrait:after {
+  border-radius: 5px;
+}
+.role-dates .lesson-art {
+  display: none;
+}
+@media (min-width: 761px) {
+  .role-dates .lesson-art {
+    display: block;
+    margin-top: 20px;
+    width: 81%;
+    max-width: 236px;
+    border-radius: 9px;
+    box-shadow: 0 6px 15px #11273d12;
+  }
+}
+.qualifications {
+  gap: clamp(16px, 2vw, 30px);
+}
+.qualifications article,
+.qualifications article:nth-child(n + 3),
+.qualifications article + article {
+  border: 1px solid #d4e0ea;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff 50%, #f4f8fc);
+  box-shadow: 0 4px 18px #12335209;
+  padding: clamp(18px, 2.2vw, 36px);
+}
+.qualification-icon {
+  background: linear-gradient(145deg, #173959, #07172b);
+  border-radius: 6px;
+}
+@media (max-width: 420px) {
+  .qualifications .category {
+    min-height: 42px;
+    margin-bottom: 15px;
+  }
+  .qualifications article h2 {
+    clear: both;
+  }
+}

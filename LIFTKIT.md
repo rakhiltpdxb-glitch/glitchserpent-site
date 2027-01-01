@@ -29,7 +29,14 @@ corresponding full lesson after login. The library opens on Chapter 1.
 Each lesson card links to four slides at
 `/learning?lesson=<slug>`. Readers can use the buttons, arrow keys or swipes.
 The lesson title determines its URL. Keep existing URLs in mind when renaming
-a title. Search and quiz answers stay in memory.
+a title. Search and quiz answers stay in memory. The browser stores only
+the lesson IDs of passed quizzes per account for progress tracking. These
+marks do not grant access or certify training. Full screen uses in-page
+viewing on devices without the Fullscreen API.
+
+Four homepage notes have interactive examples for balance, ground pressure,
+working radius and sling angles. Keep public examples in Comparison.tsx and
+additional lesson activities in Comparisons.tsx.
 
 The separate practice section at `/learning?practice=all` contains original
 scenarios and a self-assessment at `/learning?practice=exam`. Edit the cases

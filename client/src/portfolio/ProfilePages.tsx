@@ -15,6 +15,7 @@ import {
   ScanLine,
   ShieldCheck,
 } from "lucide-react";
+import Diagram from "./Diagram";
 import portrait from "./rakhil.jpg";
 import crane from "../liftkit/crane.svg";
 import "./profile-pages.css";
@@ -45,6 +46,7 @@ const skills = [
 const roles = [
   {
     dates: "Jul 2025 – Present",
+    art: 2,
     job: "Appointed Person for Lifting Operations",
     company: "NIGM Contracting (NIGM LLC)",
     site: "Abu Dhabi, UAE",
@@ -58,6 +60,7 @@ const roles = [
   },
   {
     dates: "2023 – Jul 2025",
+    art: 1,
     job: "Appointed Person for Lifting Operations",
     company: "Al Ahlia Oil Field Development Company",
     site: "ADNOC Onshore · SQM & ASAB",
@@ -71,6 +74,7 @@ const roles = [
   },
   {
     dates: "2017 – 2023",
+    art: 0,
     job: "Operations Support Engineer & Lifting Supervisor",
     company: "Al Mansoori Wireline Services (now TAQA)",
     site: "Buhasa, BAB & NEB",
@@ -260,7 +264,10 @@ export function Experience() {
       <div className="folio-width page-body roles">
         {roles.map(role => (
           <article key={role.company}>
-            <div className="role-dates">{role.dates}</div>
+            <div className="role-dates">
+              {role.dates}
+              <Diagram index={role.art} />
+            </div>
             <div className="role-copy">
               <h2>{role.job}</h2>
               <div className="employer">

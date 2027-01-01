@@ -7,16 +7,19 @@ import "./scene.css";
 const points = [
   {
     part: "boom",
+    label: "Lattice boom",
     title: "Boom configuration",
     text: "I check the crane’s load chart for the planned boom length and working radius.",
   },
   {
     part: "rigging",
+    label: "Rigging",
     title: "Rigging & balance",
     text: "I check sling angles and the load’s centre of gravity.",
   },
   {
     part: "tracks",
+    label: "Ground support",
     title: "Ground support",
     text: "I check whether the ground can support the load under each track.",
   },
@@ -101,10 +104,25 @@ export default function LiftScene() {
         <div className="scene-lights" />
         <div className="scene-plan">
           <div className="scene-print">
-            <img src={blueprint} width="1838" height="856" alt="" />
+            <img
+              key={String(drawing)}
+              src={blueprint}
+              width="1838"
+              height="856"
+              alt=""
+            />
           </div>
         </div>
         <Guides />
+        <svg
+          className="scene-leaders"
+          viewBox="0 0 1838 856"
+          fill="none"
+          stroke="#ffdb84"
+          strokeWidth="1.6"
+        >
+          <path d="M1219 306l117-117h87M1004 437l-83-83h-61M1540 728l-88-88h-112" />
+        </svg>
       </div>
       <button
         type="button"
@@ -123,7 +141,7 @@ export default function LiftScene() {
           if (event.target === event.currentTarget) setActive(null);
         }}
       >
-        {points.map(({ part, title, text }) => (
+        {points.map(({ part, title, text, label }) => (
           <div key={part} className={"lift-point " + part}>
             <button
               type="button"
@@ -133,6 +151,9 @@ export default function LiftScene() {
               onClick={() => setActive(active === part ? null : part)}
             >
               <Plus />
+              <span className="part-label" aria-hidden="true">
+                {label}
+              </span>
             </button>
             <div
               id={"note-" + part}

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -10,12 +10,15 @@ import {
   CircleAlert,
   Lightbulb,
   RotateCcw,
+  Maximize,
+  Minimize,
 } from "lucide-react";
 import { lessonHref, lessonId, type Lesson } from "./lessons";
 import { subjects } from "./courseIndex";
 import { useCourse } from "./CourseContext";
 import Diagram from "./Diagram";
-import Comparison, { comparisonFor } from "./Comparisons";
+import Comparison from "./Comparison";
+import { comparisonFor } from "./Comparisons";
 import { workedExample } from "./WorkedSteps";
 import "./reader.css";
 import { DrawingBoard, DrawingGuide } from "./DrawingBoard";
@@ -67,7 +70,41 @@ function Quiz({
   );
 }
 
-export default function Reader({ lesson }: { lesson: Lesson }) {
+export default function Reader({
+  lesson,
+  onPass,
+}: {
+  lesson: Lesson;
+  onPass: () => void;
+}) {
+  const view = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const sync = () => setExpanded(document.fullscreenElement === view.current);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  async function toggleView() {
+    const el = view.current!;
+    if (expanded) {
+      if (document.fullscreenElement === el)
+        await document.exitFullscreen().catch(() => {});
+      setExpanded(false);
+    } else {
+      // On phones without element fullscreen, hide the workspace toolbar instead.
+      if (el.requestFullscreen) {
+        try {
+          await el.requestFullscreen();
+          return;
+        } catch {
+          /* use in-page focus mode */
+        }
+      }
+      setExpanded(true);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
   const [step, setStep] = useState(0);
   const [point, setPoint] = useState(0);
   const { drawing } = lesson;
@@ -109,11 +146,19 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
     if (n < 0 || n >= steps.length || step === n) return;
     setStep(n);
     panel.current?.focus({ preventScroll: true });
+    if (view.current) view.current.scrollTop = 0;
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return (
-    <div className="study">
+    <div
+      className="study"
+      ref={view}
+      data-expanded={expanded}
+      onKeyDown={e => {
+        if (e.key === "Escape" && expanded) void toggleView();
+      }}
+    >
       <div className="folio-width">
         <div className="study-top">
           <Link href="/learning" replace>
@@ -123,6 +168,14 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
           <span>
             {subjects[chapter]} · {index + 1} of {group.length}
           </span>
+          <button
+            className="expand-study"
+            onClick={toggleView}
+            aria-label={expanded ? "Exit full screen" : "Full screen"}
+            title={expanded ? "Exit full screen" : "Full screen"}
+          >
+            {expanded ? <Minimize /> : <Maximize />}
+          </button>
         </div>
         <div className="study-title">
           <h1>{lesson.title}</h1>
@@ -257,7 +310,14 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
                 </>
               )}
               {final && (
-                <Quiz lesson={lesson} answer={answer} onAnswer={setAnswer} />
+                <Quiz
+                  lesson={lesson}
+                  answer={answer}
+                  onAnswer={choice => {
+                    setAnswer(choice);
+                    if (choice === lesson.correct) onPass();
+                  }}
+                />
               )}
             </div>
           </div>

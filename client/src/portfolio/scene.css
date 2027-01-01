@@ -459,3 +459,48 @@
     translate: -58% 0;
   }
 }
+/* Leaders share the panorama coordinate system so they track the image at laptop zoom levels. */
+.part-label,
+.scene-leaders {
+  display: none;
+}
+@media (min-width: 1120px) and (aspect-ratio > 6/5) {
+  .lift-scene[data-drawing="false"]:not(:has([aria-expanded="true"]))
+    :is(.part-label, .scene-leaders) {
+    display: block;
+  }
+  .scene-leaders {
+    filter: drop-shadow(0 1px 2px #001220);
+  }
+  .part-label {
+    position: absolute;
+    background: #05182bed;
+    color: #fff;
+    border-left: 2px solid var(--gold);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px #02112329;
+    padding: 7px 10px;
+    white-space: nowrap;
+    font:
+      600 clamp(10px, 0.8vw, 13px) ui-monospace,
+      monospace;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    translate: 0 -50%;
+  }
+  .lift-point button:is(:hover, :focus-visible) .part-label {
+    color: var(--gold);
+  }
+  .boom .part-label {
+    left: calc(50% + var(--panorama) * 0.11);
+    top: calc(50% - var(--panorama) * 0.0636);
+  }
+  .rigging .part-label {
+    right: calc(50% + var(--panorama) * 0.077);
+    top: calc(50% - var(--panorama) * 0.0452);
+  }
+  .tracks .part-label {
+    right: calc(50% + var(--panorama) * 0.108);
+    top: calc(50% - var(--panorama) * 0.048);
+  }
+}

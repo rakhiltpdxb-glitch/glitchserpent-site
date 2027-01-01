@@ -46,8 +46,16 @@
     <circle cx="1453" cy="307" r="10" fill="#0c223b"/><circle cx="1453" cy="307" r="5"/>
   </g>
   <!-- Hook and lifting accessories -->
+  <path stroke="#ffd064" stroke-width="2" d="M992 131V250M999 136V250M1011 144V250M1016 141V250"/>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #hoist { animation: raise 1.2s .9s ease-in-out 2 alternate; }
+      @keyframes raise { to { transform: translateY(-26px); } }
+    }
+  </style>
+  <g id="hoist">
   <g stroke="#ffd064" stroke-width="2">
-    <path d="M992 131v233m7-228v226m12-218v218m5-221v223" />
+    <path d="M992 250V364M999 250V362M1011 250V362M1016 250V364" />
     <path d="m992 362 26-1 5 8-4 26-8 11h-13l-8-13-3-23z" fill="url(#stripes)"/>
     <path d="M1000 406v8c-13 13 7 26 16 11l-5 1c-11 9-13-5-4-7v-13M1000 426l-50 124m54-124-50 126m56-126 52 125m-47-125 51 123"/>
     <path d="m947 560 5-13 5 4-7 14zm115-11 5-3 5 13-6 3z"/>
@@ -59,6 +67,7 @@
     <path d="M951 633h21v-4h-3v-20h-12v20zM1047 633h21v-4h-3v-20h-12v20z"/>
     <path d="M990 566q12 26 0 60m7-60q12 26 0 60m42-60q11 26 0 60M919 595h174" stroke-width="1" stroke-dasharray="5 3"/>
     <use href="#flange" x="1059" y="590"/><ellipse cx="918" cy="595" rx="4" ry="10"/>
+  </g>
   </g>
   <!-- Slewing frame, operator cab and counterweights -->
   <g stroke="#dbf3ff" stroke-width="2.2" fill="#0e2b46">
