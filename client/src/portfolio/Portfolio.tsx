@@ -357,8 +357,8 @@ function Home() {
             <p className="position">Appointed Person for Lifting Operations</p>
             <p className="summary">
               I’m a mechanical engineer with over 10 years in UAE oil and gas. I
-              built this website and developed the{" "}
-              <strong>LiftKit Engine</strong> for creating lifting plans.
+              built this website and developed the LiftKit Engine for creating
+              lifting plans.
             </p>
             <div className="hero-links">
               <a className="primary" href="#contact">

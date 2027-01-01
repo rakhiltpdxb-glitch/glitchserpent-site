@@ -79,9 +79,6 @@
   max-width: 28em;
   text-wrap: pretty;
 }
-.intro .summary strong {
-  color: white;
-}
 .intro .location {
   letter-spacing: 0.18em;
 }
