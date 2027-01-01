@@ -17,14 +17,17 @@ export const subjects = [
   "Practice",
   "Quick reference",
   "Reading a lift plan",
+  "Non-standard rigging",
 ];
 
 export function indexCourse(data: CourseData) {
   const { all } = data;
   const bySlug = new Map(all.map(l => [lessonId(l), l]));
   const chapters = subjects.map((_, i) => all.filter(l => l.chapter === i + 1));
+  const normalize = (text: string) =>
+    text.toLowerCase().replace(/non[- ]?standard/g, "nonstandard");
   function searchLessons(term: string) {
-    const words = term.trim().toLowerCase().split(/\s+/);
+    const words = normalize(term.trim()).split(/\s+/);
     return all.filter(l => {
       const text = [
         subjects[l.chapter - 1],
@@ -35,14 +38,14 @@ export function indexCourse(data: CourseData) {
         l.tip,
         l.mistake,
         l.question,
+        ...(data.worked[lessonId(l)] ?? []).flat(),
         l.pages,
         l.drawing && "lifting plan drawing " + l.drawing.description,
         ...(l.drawing?.points.map(point => point.title + " " + point.text) ??
           []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return words.every(word => text.includes(word));
+      ].join(" ");
+      const haystack = normalize(text);
+      return words.every(word => haystack.includes(word));
     });
   }
 

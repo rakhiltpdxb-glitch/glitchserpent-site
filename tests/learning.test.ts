@@ -15,7 +15,7 @@ import { lessonHref, lessonId } from "../client/src/portfolio/lessons";
 const { all, topics, chapters, bySlug, searchLessons } = indexCourse(course);
 
 test("study cards have distinct links, four parts and a drawing or course reference", () => {
-  assert.equal(subjects.length, 11);
+  assert.equal(subjects.length, 12);
   assert.equal(featured.length, 8);
   assert.equal(bySlug.size, all.length);
   assert.equal(chapters.flat().length, all.length);

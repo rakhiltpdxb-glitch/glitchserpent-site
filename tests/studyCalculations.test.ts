@@ -88,3 +88,88 @@ test("worked examples follow the stated geometry and units", () => {
       .reason.includes(((Math.atan2(1.5, 2) * 180) / Math.PI).toFixed(2) + "°")
   );
 });
+
+test("non-standard rigging is searchable with or without the hyphen", () => {
+  const { chapters, searchLessons } = indexCourse(course);
+  assert.equal(chapters[11].length, 10);
+  for (const name of ["non standard", "non-standard", "nonstandard"]) {
+    assert.deepEqual(searchLessons(name + " rigging"), chapters[11]);
+  }
+  for (const lesson of chapters[11]) {
+    assert.ok(lesson.pages);
+    assert.ok(lesson.art !== undefined);
+  }
+});
+
+test("two unequal legs balance horizontal force, vertical force and moments at every position", () => {
+  const lesson = bySlug.get("unequal-sling-tensions")!;
+  const demo = lesson.demo!;
+  const view = comparisonFor("unequal-sling-tensions", demo)!;
+  assert.deepEqual(view.options, ["2 m", "3 m", "4 m"]);
+  demo.cases.forEach(({ caption, position }, i) => {
+    const x = 2 + i;
+    assert.equal(position, x / 6);
+    const [a, b] = view
+      .result(i)
+      .match(/[\d.]+/g)!
+      .map(Number);
+    const alpha = Math.atan(x / 4),
+      beta = Math.atan((6 - x) / 4);
+    const va = a * Math.cos(alpha),
+      vb = b * Math.cos(beta);
+    // Values displayed to 0.01 kN.
+    assert.ok(Math.abs(va + vb - 12) < 0.01);
+    assert.ok(Math.abs(a * Math.sin(alpha) - b * Math.sin(beta)) < 0.01);
+    assert.ok(Math.abs(va * x - vb * (6 - x)) < 0.03);
+    assert.equal(
+      caption,
+      `Vertical shares · ${Math.round(va)} kN left / ${Math.round(vb)} kN right`
+    );
+  });
+  assert.match(correctAnswer("unequal-sling-tensions"), /left/);
+});
+
+test("spreader top legs include beam weight and compression uses one end", () => {
+  const demo = bySlug.get("spreader-compression")!.demo!;
+  const view = comparisonFor("spreader-compression", demo)!;
+  assert.deepEqual(view.options, ["30°", "40°", "45°"]);
+  demo.cases.forEach(({ caption, position }, i) => {
+    const angle = ((30 + [0, 10, 15][i]) * Math.PI) / 180;
+    const pull = Number(caption.match(/[\d.]+/)![0]);
+    assert.ok(Math.abs(2 * pull * Math.cos(angle) - (16 + 2)) < 0.01);
+    assert.ok(Math.abs(Math.atan(position) - angle) < 1e-10);
+    const compression = Number(view.result(i).split("≈ ")[1].split(" ")[0]);
+    assert.ok(Math.abs(pull * Math.sin(angle) - compression) < 0.01);
+  });
+  assert.equal(correctAnswer("spreader-compression"), "9 kN");
+});
+
+test("rigging geometry, bend ratios and rating comparisons use their stated inputs", () => {
+  const angle = (Math.atan(2 / (3.6 - 1.2 - 0.4)) * 180) / Math.PI;
+  assert.equal(correctAnswer("restricted-headroom"), Math.round(angle) + "°");
+  const left = (10 * (1.5 / 2)) / (1.5 / 2 + 1.5 / 3);
+  const right = 10 - left;
+  assert.equal((left * 1.5) / 3, (right * 1.5) / 2);
+  assert.ok(result("lugs-at-different-heights").endsWith(right + " kN"));
+  assert.ok(
+    correctAnswer("lugs-at-different-heights").includes(
+      Math.hypot(left, 3).toFixed(2)
+    )
+  );
+  assert.ok(
+    result("four-corners-in-3d").endsWith(
+      Math.hypot(2, 1.5, 2.5).toFixed(2) + " m"
+    )
+  );
+  assert.ok(
+    result("slack-legs-on-a-long-frame").endsWith(
+      (5 - Math.hypot(1, 4)).toFixed(2) + " m"
+    )
+  );
+  assert.ok(result("bending-around-a-trunnion").endsWith("= " + 240 / 20));
+  assert.equal(correctAnswer("hitch-specific-ratings"), (9 / 12) * 100 + "%");
+  assert.ok(
+    result("check-each-connection").endsWith(((12 / 14) * 100).toFixed(1) + "%")
+  );
+  assert.equal(correctAnswer("check-each-connection"), "The shackle");
+});

@@ -1,3 +1,4 @@
+import { riggingArt } from "./RiggingSketch";
 import { ClipboardCheck, FileCheck2 } from "lucide-react";
 
 const gold = "#ffc328";
@@ -387,6 +388,7 @@ const art = [
       <path key={i} d={`M${30 + i * 9} 117l-16 29m${265 + i} -29 -16 29`} />
     ))}
   </g>,
+  ...riggingArt,
 ];
 export function Banner() {
   return (

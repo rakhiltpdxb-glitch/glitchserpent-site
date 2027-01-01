@@ -116,7 +116,7 @@ export default function Reader({
   const group = chapters[chapter];
   const index = group.indexOf(lesson);
   const next = group[index + 1] ?? chapters[chapter + 1]?.[0];
-  const activity = comparisonFor(lessonId(lesson));
+  const activity = comparisonFor(lessonId(lesson), lesson.demo);
   const worked = step === 1 ? workedExample(examples, lessonId(lesson)) : null;
   const [exampleTitle, ...explanation] = lesson.example.split(". ");
   const final = step === steps.length - 1;

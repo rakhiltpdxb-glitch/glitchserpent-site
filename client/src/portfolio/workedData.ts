@@ -1,5 +1,40 @@
 // Show the units at each step so readers can repeat a calculation on paper.
 export const worked: Record<string, [string, string][]> = {
+  "restricted-headroom": [
+    ["Available rise", "3.6 − 1.2 − 0.4 = 2 m"],
+    ["Run per leg", "4 ÷ 2 = 2 m"],
+    ["Angle from vertical", "arctan(2 ÷ 2) = 45°"],
+  ],
+  "lugs-at-different-heights": [
+    ["Run ÷ rise · left and right", "1.5 ÷ 3 = 0.50 · 1.5 ÷ 2 = 0.75"],
+    ["Left vertical share", "10 × 0.75 ÷ (0.50 + 0.75) = 6 kN"],
+    ["Right vertical share", "10 − 6 = 4 kN"],
+  ],
+  "four-corners-in-3d": [
+    ["Horizontal offsets", "4 ÷ 2 = 2 m · 3 ÷ 2 = 1.5 m"],
+    ["Run in plan", "√(2² + 1.5²) = 2.5 m"],
+    ["Corner leg distance", "√(2.5² + 2.5²) ≈ 3.54 m"],
+  ],
+  "slack-legs-on-a-long-frame": [
+    ["Outer distance", "√(3² + 4²) = 5 m"],
+    ["Inner distance", "√(1² + 4²) ≈ 4.12 m"],
+    ["Excess inner length", "5 − √17 ≈ 0.88 m"],
+  ],
+  "bending-around-a-trunnion": [
+    ["Rope diameter", "d = 20 mm"],
+    ["120 mm support", "D/d = 120 ÷ 20 = 6"],
+    ["240 mm support", "D/d = 240 ÷ 20 = 12"],
+  ],
+  "hitch-specific-ratings": [
+    ["Design demand", "9 kN"],
+    ["Matching choke rating", "12 kN"],
+    ["Hitch utilisation", "9 ÷ 12 × 100 = 75%"],
+  ],
+  "check-each-connection": [
+    ["Master link", "18 ÷ 24 × 100 = 75%"],
+    ["Sling leg", "12 ÷ 16 × 100 = 75%"],
+    ["Shackle", "12 ÷ 14 × 100 ≈ 85.7%"],
+  ],
   "units-and-checks": [
     ["Convert one side", "500 ÷ 1,000 = 0.5 m"],
     ["Multiply both sides", "0.5 m × 0.5 m"],

@@ -1,3 +1,5 @@
+import type { RiggingDemo } from "./lessons";
+import { OffsetSketch, SpreaderSketch } from "./RiggingSketch";
 import {
   type Activity,
   gold,
@@ -109,6 +111,31 @@ const activities: Record<string, Activity> = {
       `${6 + 2 * i} m radius and 16 m boom meet at cell ${"BEH"[i]}.`,
   },
 };
-export function comparisonFor(id: string) {
+export function comparisonFor(
+  id: string,
+  demo?: RiggingDemo
+): Activity | undefined {
+  if (demo) {
+    return {
+      prompt: demo.prompt,
+      options: demo.cases.map(c => c.option),
+      figure: i => {
+        const { position } = demo.cases[i];
+        return (
+          <Sketch>
+            <g transform="translate(10 0)">
+              {demo.kind === "offset" ? (
+                <OffsetSketch position={position} />
+              ) : (
+                <SpreaderSketch slope={position} />
+              )}
+            </g>
+          </Sketch>
+        );
+      },
+      caption: i => demo.cases[i].caption,
+      result: i => demo.cases[i].result,
+    };
+  }
   return Object.hasOwn(activities, id) ? activities[id] : noteActivity(id);
 }

@@ -9,7 +9,14 @@ export type Drawing = {
   }[];
 };
 
+export type RiggingDemo = {
+  kind: "offset" | "spreader";
+  prompt: string;
+  cases: { option: string; position: number; caption: string; result: string }[];
+};
+
 export type Lesson = {
+  demo?: RiggingDemo;
   chapter: number;
   title: string;
   summary: string;

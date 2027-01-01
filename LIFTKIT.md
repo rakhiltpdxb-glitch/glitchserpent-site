@@ -54,6 +54,10 @@ in `courseIndex.ts`. The art index selects an illustration in `Diagram.tsx`.
 examples. Cite the relevant course pages and keep practice values independent
 of the private lifting engine. The course PDF stays outside the public site.
 
+Chapter 12 covers non-standard rigging. Its notes, quizzes and fixed comparison
+cases live in `riggingLessons.ts` behind member access. The drawings illustrate
+static models only. Keep the practice data separate from equipment selection.
+
 Chapter 11 starts at `/learning?lesson=plan-view`. Its three views use one
 fictional skid move. Edit `liftDrawing.ts` for the lessons and numbered points
 and `LiftSketch.tsx` for the illustrations. Keep the points aligned to the

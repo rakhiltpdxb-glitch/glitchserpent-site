@@ -7,6 +7,7 @@ export type Activity = {
   options: string[];
   figure: (i: number) => ReactNode;
   result: (i: number) => string;
+  caption?: (i: number) => string;
   continuous?: boolean;
 };
 export const gold = "#ffbf23";
@@ -278,7 +279,10 @@ export default function Comparison({ activity }: { activity: Activity }) {
           </button>
         ))}
       </fieldset>
-      <output aria-live="polite">{activity.result(i)}</output>
+      <output aria-live="polite">
+        {activity.caption && <span>{activity.caption(i)}</span>}
+        {activity.result(i)}
+      </output>
     </div>
   );
 }

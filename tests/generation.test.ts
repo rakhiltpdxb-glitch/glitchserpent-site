@@ -363,7 +363,7 @@ test("learning verifies each request without an engine and never caches lessons"
   await read(403);
   profile.status = "approved";
   const result = await (await read(200)).json();
-  assert.equal(result.all.length, 83);
+  assert.equal(result.all.length, 93);
   assert.equal(result.topics.length, 7);
   profile.status = "denied";
   await read(403);

@@ -63,3 +63,12 @@
 .comparison output {
   font-variant-numeric: tabular-nums;
 }
+.comparison output span {
+  display: block;
+  margin-bottom: 5px;
+  color: #c7e3f6;
+  font-weight: 500;
+}
+.comparison output {
+  text-wrap: balance;
+}
