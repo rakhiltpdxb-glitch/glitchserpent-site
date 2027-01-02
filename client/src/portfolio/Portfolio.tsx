@@ -75,7 +75,7 @@ const facts = [
     years: 10,
     detail: "UAE oil & gas experience",
   },
-  { icon: BadgeCheck, title: "Certified APLO", detail: "Lifting supervisor" },
+  { icon: BadgeCheck, title: "Certified Lifting Supervisor", detail: "Lifting operations" },
   { icon: Factory, title: "ADNOC", detail: "Onshore & offshore" },
   {
     icon: GraduationCap,
@@ -354,7 +354,7 @@ function Home() {
               <br />
               Pilamoottil<span>.</span>
             </h1>
-            <p className="position">Appointed Person for Lifting Operations</p>
+            <p className="position">Lifting Supervisor</p>
             <p className="summary">
               I’m a mechanical engineer with over 10 years in UAE oil and gas. I
               built this website and developed the LiftKit Engine for creating
