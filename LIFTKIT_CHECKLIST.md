@@ -82,3 +82,9 @@ public CV, login and signup on https://glitchserpent.com after Pages finishes.
 
 - [x] Move the eight short notes to the homepage and remove the duplicate member carousel. Omit book and page references in the public notes. Link each to its matching lesson after sign-in.
 - [x] Check all eight notes on mobile and desktop, simulated pending and approved accounts, draft retention and sign-out. Verify the public build excludes course questions and other lessons. Pass type checking, 21 tests and the isolated permissions suite.
+
+## Lifting Supervisor CV
+
+- [x] Replace the public CV with the owner's Lifting Supervisor PDF, unchanged, and serve it as Rakhil-TP-CV.pdf. Confirm its QR code leads to https://glitchserpent.com/.
+- [x] Match the About text, role titles and job dates to that CV. Leave the instructor profile and course wording as they are.
+- [x] Check About and Experience at 500 and 1366 px on the branch preview. Pass the type check, 32 tests, the database suite and the Pages build in GitHub Actions.
