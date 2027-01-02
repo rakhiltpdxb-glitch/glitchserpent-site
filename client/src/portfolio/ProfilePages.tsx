@@ -47,13 +47,13 @@ const roles = [
   {
     dates: "Jul 2025 – Present",
     art: 2,
-    job: "Appointed Person for Lifting Operations",
+    job: "Lifting Supervisor",
     company: "NIGM Contracting (NIGM LLC)",
     site: "Abu Dhabi, UAE",
     description:
       "I take responsibility for lifting operations on construction and oil and gas sites, from the first engineering review through to the lift itself. For critical lifts, I lead a dry run with the operators, riggers and banksmen.",
     responsibilities: [
-      "Prepare and approve lifting plans, method statements, rigging layouts and job safety analyses.",
+      "Assist in preparing and reviewing lifting plans, method statements, rigging layouts and job safety analyses.",
       "Check mobile and crawler crane load charts against the planned radius and boom configuration. Calculate the load’s centre of gravity and assess ground bearing pressure and outrigger mat sizes.",
       "Coordinate permits, simultaneous operations and exclusion zones with site teams.",
     ],
@@ -102,9 +102,8 @@ const qualifications = [
   {
     icon: Award,
     category: "Lifting certifications",
-    title: "APLO & Lifting Supervisor",
+    title: "Lifting Supervisor",
     items: [
-      "Appointed Person for Lifting Operations (APLO)",
       "Lifting Supervisor",
     ],
   },
@@ -135,7 +134,7 @@ function DownloadCV() {
     <a
       className="primary"
       href="/Rakhil-TP-CV.pdf"
-      download="Rakhil-TP-CV-APLO.pdf"
+      download="Rakhil-TP-CV.pdf"
     >
       <Download /> Download CV
     </a>
@@ -152,7 +151,7 @@ export function About() {
             <h1>
               Rakhil Thayat <span>Pilamoottil</span>
             </h1>
-            <p>Appointed Person for Lifting Operations</p>
+            <p>Lifting Supervisor</p>
             <div className="profile-location">
               <MapPin /> Abu Dhabi, UAE
             </div>
@@ -171,15 +170,14 @@ export function About() {
         <section>
           <h2>My work</h2>
           <p>
-            I’m a mechanical engineer, certified Appointed Person for Lifting
-            Operations (APLO) and lifting supervisor based in Abu Dhabi. I’ve
+            I’m a mechanical engineer, certified lifting supervisor based in Abu Dhabi. I’ve
             spent over 10 years in the UAE working on upstream oil and gas
             projects and in engineering, procurement and construction.
           </p>
           <p>
             I started in wireline operations, moving equipment between the base
             and active well sites. Today at NIGM Contracting, I review and
-            approve lifting plans and lead crews through critical lifts.
+            implement approved lifting plans and lead crews through critical lifts.
           </p>
           <p>
             My field experience spans ADNOC’s Buhasa, BAB, NEB, SQM and ASAB
@@ -255,7 +253,7 @@ export function Experience() {
             </h1>
             <p>
               From supervising wireline equipment lifts at ADNOC well sites to
-              approving critical lift plans for construction and oil and gas
+              supervising critical lifts for construction and oil and gas
               projects.
             </p>
           </div>
