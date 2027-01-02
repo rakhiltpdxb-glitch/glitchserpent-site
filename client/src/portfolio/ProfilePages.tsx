@@ -45,7 +45,7 @@ const skills = [
 
 const roles = [
   {
-    dates: "Jul 2025 – Present",
+    dates: "2026 – Present",
     art: 2,
     job: "Lifting Supervisor",
     company: "NIGM Contracting (NIGM LLC)",
@@ -59,9 +59,9 @@ const roles = [
     ],
   },
   {
-    dates: "2023 – Jul 2025",
+    dates: "2023 – 2026",
     art: 1,
-    job: "Appointed Person for Lifting Operations",
+    job: "Lifting Supervisor",
     company: "Al Ahlia Oil Field Development Company",
     site: "ADNOC Onshore · SQM & ASAB",
     description:
@@ -75,7 +75,7 @@ const roles = [
   {
     dates: "2017 – 2023",
     art: 0,
-    job: "Operations Support Engineer & Lifting Supervisor",
+    job: "Operations Support Engineer – Lifting Supervisor",
     company: "Al Mansoori Wireline Services (now TAQA)",
     site: "Buhasa, BAB & NEB",
     description:
@@ -170,14 +170,20 @@ export function About() {
         <section>
           <h2>My work</h2>
           <p>
-            I’m a mechanical engineer, certified lifting supervisor based in Abu Dhabi. I’ve
-            spent over 10 years in the UAE working on upstream oil and gas
-            projects and in engineering, procurement and construction.
+            I’m a certified lifting supervisor and mechanical engineer based in
+            Abu Dhabi. I’ve spent over 10 years in the UAE working in upstream
+            oil and gas and in engineering, procurement and construction.
+          </p>
+          <p>
+            I specialise in the supervision, planning and engineering review of
+            routine, non-routine, tandem and critical lifts, onshore and
+            offshore.
           </p>
           <p>
             I started in wireline operations, moving equipment between the base
-            and active well sites. Today at NIGM Contracting, I review and
-            implement approved lifting plans and lead crews through critical lifts.
+            and active well sites. Today at NIGM Contracting, I supervise
+            lifting on construction and oil and gas sites, review and implement
+            approved lifting plans and lead crews through critical lifts.
           </p>
           <p>
             My field experience spans ADNOC’s Buhasa, BAB, NEB, SQM and ASAB
@@ -216,8 +222,8 @@ export function About() {
             <BookOpen aria-hidden="true" />
             <h3>Standards & guidance</h3>
             <p>
-              I use applicable ADNOC requirements, BS 7121, LOLER and LEEA
-              guidance when preparing and reviewing lift plans.
+              I follow ADNOC HSE PSW CP 19, BS 7121, LOLER and LEEA guidance
+              when supervising, planning and reviewing lifts.
             </p>
           </div>
           <div>

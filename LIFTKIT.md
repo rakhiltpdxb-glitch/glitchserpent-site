@@ -66,8 +66,9 @@ and have no book page numbers. Keep the study-only label visible.
 
 Only About offers the Download CV button. It serves the approved public PDF
 at `client/pages/Rakhil-TP-CV.pdf`. The owner chose to retain the phone number
-and nationality in this PDF. Its website link and QR code lead to https://glitchserpent.com/.
-Keep the original attachment outside the public build.
+and nationality in this PDF. It is the owner's Lifting Supervisor CV from
+2 January 2027, unchanged. Its QR code leads to https://glitchserpent.com/.
+The phone, email and website in the PDF are plain text.
 
 The Blueprint switch in `client/src/portfolio/LiftScene.tsx` reveals a line
 drawing of the same crane. The panorama, drawing and three interactive points
